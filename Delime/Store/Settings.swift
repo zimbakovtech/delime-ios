@@ -60,6 +60,13 @@ enum Settings {
         rates = all
     }
 
+    /// Rates are typed against home, so they're entered again after a change; saved purchases keep
+    /// their locked rates.
+    static func changeHomeCurrency(to code: String) {
+        homeCurrency = code.uppercased()
+        rates = [:]
+    }
+
     /// While home is MKD, EUR falls back to 61.5 again.
     static func removeRate(for code: String) {
         var stored = defaults.dictionary(forKey: Key.rates) as? [String: String] ?? [:]

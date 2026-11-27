@@ -381,18 +381,36 @@ struct RateRow: View {
 
     var body: some View {
         ViewThatFits(in: .horizontal) {
-            HStack(spacing: Spacing.xs) { parts(.trailing) }
-            VStack(alignment: .leading, spacing: Spacing.xs) { parts(.leading) }
+            HStack(spacing: Spacing.xs) {
+                Text(verbatim: "1 \(from) =")
+                field(.trailing)
+                unit
+            }
+            // Large text: the rate and its unit stay together on the second line, the field as wide as
+            // what's typed.
+            VStack(alignment: .leading, spacing: Spacing.xs) {
+                Text(verbatim: "1 \(from) =")
+                HStack(spacing: Spacing.s) {
+                    Text(verbatim: text.isEmpty ? String(localized: "Rate") : text)
+                        .hidden()
+                        .padding(.trailing, Spacing.xs)
+                        .overlay(alignment: .leading) { field(.leading) }
+                    unit
+                }
+            }
         }
         .monospacedDigit()
     }
 
-    @ViewBuilder private func parts(_ alignment: TextAlignment) -> some View {
-        Text(verbatim: "1 \(from) =")
+    private func field(_ alignment: TextAlignment) -> some View {
         TextField("Rate", text: $text, prompt: Text("Rate"))
             .keyboardType(.decimalPad)
             .multilineTextAlignment(alignment)
             .accessibilityLabel(Text("\(to) for 1 \(from)"))
-        Text(verbatim: to)
+    }
+
+    /// Denars read "ден", as in every amount.
+    private var unit: some View {
+        Text(verbatim: to == "MKD" ? "ден" : to).accessibilityHidden(true)
     }
 }

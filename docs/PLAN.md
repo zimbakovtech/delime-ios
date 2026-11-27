@@ -87,8 +87,9 @@ Evidence: 38 app tests (fallback reads the sample's Vision text: €49.00 and th
 
 ## M9 — Settings
 Acceptance: home currency (asks, clears rates), show home currency, exchange rates editor, Face ID lock modes with privacy cover and cold-launch lock, delete all data (asks, turns auto backup off), About.
-- [ ] Settings, Exchange rates, Face ID lock, Delete all data, About
-- [ ] Screens screenshotted and reviewed
+- [x] Settings, Exchange rates, Face ID lock, Delete all data, About — `SettingsTests` (lock policy for all three modes, home currency change clears rates and the MKD→EUR default, a saved purchase keeps its rate); delete all shipped in M7 (`BackupTests`)
+- [x] Screens screenshotted and reviewed — m9-settings, m9-settings-bottom (AX5), m9-rates, m9-lock (over the Settings sheet), m9-cover; ui-reviewer fixes: lock window tinted petrol and below the status bar, rate and "ден" stay on one line at AX5 (also in the purchase editor), an unreadable rate says so in red, no mixed row icons, Face ID as an inline picker (the menu truncated at AX5), shorter rates footer
+  - Not taken: Home currency as a pushed screen; the value-and-chevron row opening the searchable picker sheet is the same pattern as the purchase editor's currency and the backup folder rows. Keeping an unreadable rate after leaving the screen; it's flagged in red when the field loses focus.
 
 ## M10 — Polish and handoff
 - [ ] Empty, loading and error states everywhere; accessibility pass (labels, AX5, Increase Contrast, Reduce Motion); haptics

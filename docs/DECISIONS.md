@@ -67,3 +67,6 @@ Calls made by Claude ("your call" or not covered by `KICKOFF.md`), with the reas
 | 61 | 2026-11-27 | The sample receipt for DEBUG is drawn in code rather than bundled | Release then carries no sample image; the result is the same for the scan flow. |
 | 62 | 2026-11-27 | "Scan receipt" is in the trip's add button long-press menu (and its VoiceOver actions) and in the add sheet; a tap on the add button still adds a purchase | Adding stays one tap (goal 2); scanning is one long-press away. |
 
+| 63 | 2026-11-27 | "On launch" locks on every return from the background, "After 5 minutes away" after 300 s; both lock a cold launch, and becoming inactive (Control Center, a notification) never locks | Tally's `LockPolicy`; SPEC §5.9 names the modes but not what "away" means. |
+| 64 | 2026-11-27 | The lock screen and app-switcher cover are a separate window just above the app's window (below the status bar), modal for VoiceOver and tinted on its own | A view overlay can't cover sheets, full-screen covers or alerts, so amounts would show behind it; the app presents those in its own window, which the lock window sits above. |
+| 65 | 2026-11-27 | Exchange rates save when a field loses focus or the screen closes; emptying a rate removes that currency | There's no Save button on a settings list; a half-typed rate that doesn't read is kept on screen and not saved. |

@@ -21,6 +21,7 @@ struct RootView: View {
             case .scan(let trip): ScanFlowSheet(tripID: trip)
             }
         }
+        .lockGate()
         .fullScreenCover(item: $router.cover) { cover in
             switch cover {
             case .receipts(let names): ReceiptViewer(item: ReceiptViewerItem(fileNames: names, index: 0))
@@ -74,7 +75,7 @@ struct DestinationView: View {
         case .people(let id): PeopleView(tripID: id)
         case .settle(let id): SettleUpView(tripID: id)
         case .categories: CategoriesView()
-        case .exchangeRates: Text("Exchange rates")
+        case .exchangeRates: ExchangeRatesView()
         case .backup: BackupView()
         case .debugMenu:
             #if DEBUG

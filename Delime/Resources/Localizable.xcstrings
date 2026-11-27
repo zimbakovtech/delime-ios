@@ -11,6 +11,16 @@
         }
       }
     },
+    "%@ (%@)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ (%2$@)"
+          }
+        }
+      }
+    },
     "%@ and %lld more purchases" : {
       "localizations" : {
         "en" : {
@@ -159,6 +169,9 @@
     "A payment needs one payer and one receiver" : {
 
     },
+    "About" : {
+
+    },
     "About %@ each; the first get the extra %@" : {
       "localizations" : {
         "en" : {
@@ -178,10 +191,16 @@
     "Activities" : {
 
     },
+    "Add a currency, or type a rate the first time a purchase uses one." : {
+
+    },
     "Add a rate for %@" : {
 
     },
     "Add by hand" : {
+
+    },
+    "Add currency" : {
 
     },
     "Add everyone who shares costs on this trip." : {
@@ -215,6 +234,9 @@
 
     },
     "Adds up to %@%%" : {
+
+    },
+    "After 5 minutes away" : {
 
     },
     "All currencies" : {
@@ -350,6 +372,12 @@
     "Category: %@" : {
 
     },
+    "Change the home currency?" : {
+
+    },
+    "Change to %@" : {
+
+    },
     "Check against the receipt" : {
 
     },
@@ -470,13 +498,22 @@
     "Deleted · %@" : {
 
     },
+    "Delime" : {
+
+    },
     "Delime backup %@" : {
 
     },
     "Delime couldn't open its data. Changes won't be saved. Restart the app." : {
 
     },
+    "Delime is locked" : {
+
+    },
     "Delime keeps the last 14 days and the first backup of each month for a year, with receipt photos in a Receipts folder beside them. To use one, tap Restore from backup." : {
+
+    },
+    "Delime never downloads rates. A saved purchase keeps its rate when you change one here." : {
 
     },
     "Delime reads the name, total and date. Nothing is saved until you tap Save." : {
@@ -545,6 +582,9 @@
     "Everything now in Delime is replaced." : {
 
     },
+    "Everything stays on this iPhone. Delime has no account and sends nothing anywhere." : {
+
+    },
     "Exact" : {
 
     },
@@ -555,6 +595,15 @@
 
     },
     "Export backup" : {
+
+    },
+    "Face ID" : {
+
+    },
+    "Face ID or your passcode opens Delime." : {
+
+    },
+    "Face ID or your passcode opens Delime. While the lock is on, the app switcher shows a cover instead of your trips." : {
 
     },
     "Family" : {
@@ -639,6 +688,9 @@
 
     },
     "Home & bills" : {
+
+    },
+    "Home currency" : {
 
     },
     "Household" : {
@@ -762,6 +814,9 @@
     "No rate for %@; add one here or in Settings" : {
 
     },
+    "No rates yet" : {
+
+    },
     "No total found" : {
 
     },
@@ -781,6 +836,12 @@
 
     },
     "OK" : {
+
+    },
+    "Off" : {
+
+    },
+    "On launch" : {
 
     },
     "Open Delime to choose the backup folder again." : {
@@ -877,6 +938,9 @@
 
     },
     "Rate" : {
+
+    },
+    "Rates are typed against the home currency, so you’ll type them again against %@. Saved purchases keep their rates." : {
 
     },
     "Reading the receipt…" : {
@@ -997,6 +1061,9 @@
 
     },
     "Shopping" : {
+
+    },
+    "Show home currency" : {
 
     },
     "Shows the keypad" : {
@@ -1195,6 +1262,9 @@
     "Trips & fun" : {
 
     },
+    "Trips in another currency show their totals in %@ too, at the rates you typed." : {
+
+    },
     "Trips, people, purchases, payments, receipt photos, categories and typed rates are removed, and automatic backup turns off. Your preferences stay." : {
 
     },
@@ -1213,6 +1283,9 @@
     "Type" : {
 
     },
+    "Type a rate like %@" : {
+
+    },
     "Type an amount" : {
 
     },
@@ -1228,6 +1301,12 @@
     "Unknown kind “%@”; use purchase or settlement" : {
 
     },
+    "Unlock" : {
+
+    },
+    "Unlock Delime" : {
+
+    },
     "Use the sample receipt" : {
 
     },
@@ -1235,6 +1314,9 @@
 
     },
     "Vegetables" : {
+
+    },
+    "Version" : {
 
     },
     "Water" : {
