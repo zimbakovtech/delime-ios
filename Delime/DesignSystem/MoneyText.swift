@@ -17,13 +17,13 @@ struct MoneyText: View {
     }
 
     var body: some View {
-        Text(text).monospacedDigit()
-    }
-
-    private var text: String {
-        let main = money.formatted(locale: locale)
-        guard showsHome, let home = homeValue else { return main }
-        return main + " · " + home.formatted(locale: locale)
+        if showsHome, let home = homeValue {
+            // The home value reads as secondary, like the hero's line under the amount.
+            Text("\(Text(money.formatted(locale: locale))) \(Text("· \(home.formatted(locale: locale))").foregroundStyle(.secondary))")
+                .monospacedDigit()
+        } else {
+            Text(money.formatted(locale: locale)).monospacedDigit()
+        }
     }
 
     private var homeValue: Money? {

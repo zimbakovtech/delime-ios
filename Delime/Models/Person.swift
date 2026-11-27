@@ -20,8 +20,10 @@ final class Person {
         self.sortIndex = sortIndex
     }
 
+    var initials: String { Self.initials(of: name) }
+
     /// First letters of the first and last word, at most two, uppercased.
-    var initials: String {
+    static func initials(of name: String) -> String {
         let words = name.split(whereSeparator: \.isWhitespace)
         guard let first = words.first?.first else { return "?" }
         guard words.count > 1, let last = words.last?.first else { return String(first).uppercased() }

@@ -65,7 +65,7 @@ struct DestinationView: View {
     var body: some View {
         switch destination {
         case .trip(let id): TripScreen(tripID: id)
-        case .people(let id): Text(verbatim: "People \(id)")
+        case .people(let id): PeopleView(tripID: id)
         case .settle(let id): Text(verbatim: "Settle \(id)")
         case .categories: Text("Categories")
         case .exchangeRates: Text("Exchange rates")
@@ -87,12 +87,3 @@ private struct PurchasePlaceholder: View {
     var body: some View { Text("Purchase") }
 }
 
-struct TripScreen: View {
-    let tripID: UUID
-    var body: some View { Text("Trip") }
-}
-
-struct TripEditorSheet: View {
-    let tripID: UUID?
-    var body: some View { Text("Trip editor") }
-}

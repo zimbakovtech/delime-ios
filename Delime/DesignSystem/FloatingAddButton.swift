@@ -22,7 +22,7 @@ struct FloatingAddButton: View {
                 .contentShape(.circle)
         }
         .buttonStyle(.plain)
-        .glassEffect(.regular.tint(.accentColor).interactive(), in: .circle)
+        .glassEffect(.regular.tint(.brand).interactive(), in: .circle)
         // Fixed 56 pt control: cap the glyph and offer the Large Content Viewer instead.
         .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
         .accessibilityLabel(Text("Add purchase"))

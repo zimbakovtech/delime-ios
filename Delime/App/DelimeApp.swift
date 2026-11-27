@@ -18,6 +18,7 @@ struct DelimeApp: App {
     var body: some Scene {
         WindowGroup {
             RootView()
+                .tint(.brand)
                 .environment(router)
                 .onOpenURL { router.open(url: $0) }
         }

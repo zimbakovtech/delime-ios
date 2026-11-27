@@ -1,5 +1,12 @@
 import CoreGraphics
 
+import SwiftUI
+
+extension Color {
+    /// Petrol blue (#0B6F8A light, #43B8D4 dark), set explicitly: the global accent didn't reach the views.
+    static let brand = Color("AccentColor")
+}
+
 enum Spacing {
     static let xs: CGFloat = 4
     static let s: CGFloat = 8

@@ -8,9 +8,13 @@ struct PersonAvatar: View {
     var size: CategoryBadge.Size = .regular
 
     init(_ person: Person, size: CategoryBadge.Size = .regular) {
-        self.name = person.name
-        self.initials = person.initials
-        self.colorIndex = person.colorIndex
+        self.init(name: person.name, colorIndex: person.colorIndex, size: size)
+    }
+
+    init(name: String, colorIndex: Int, size: CategoryBadge.Size = .regular) {
+        self.name = name
+        self.initials = Person.initials(of: name)
+        self.colorIndex = colorIndex
         self.size = size
     }
 

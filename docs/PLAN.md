@@ -36,10 +36,12 @@ Evidence: 102 DelimeCore tests (17 receipt fixtures), golden check green on the 
 
 ## M2 — Trips and people
 Acceptance: create/edit/archive/unarchive/delete (asks) a trip; currency locked once used; rows show dates, people, total, to settle; empty state; people add (suggested names), rename, colour, delete blocked with names; screenshots reviewed.
-- [ ] Trips list with active/archived sections, rows, empty state
-- [ ] Trip editor (name, type, currency, dates, colour), currency lock with reason
-- [ ] People screen and person editor; least-used colour; delete blocked message
-- [ ] Screens screenshotted (light, dark, AX5) and reviewed
+Evidence: 12 app tests (Ledger, date order, inflection), 0 warnings; trips, empty, trip, people, new and edit trip shot in light, dark and AX5; review found 12 items (accent not applied, AX5 clipping, US date order, wrapping, separators, copy), all fixed and re-shot.
+- [x] Trips list with active/archived sections, rows, empty state; archive with undo; delete asks
+- [x] Trip editor (name, type, currency, dates, colour, people for a new trip), currency lock with reason, draft kept on swipe
+- [x] Trip summary (to settle first, home value, total, people) and toolbar menu (edit, people, archive, delete)
+- [x] People screen and person editor; least-used colour; suggestions from other trips; delete blocked with names, undo otherwise
+- [x] Screens screenshotted (light, dark, AX5) and reviewed
 
 ## M3 — Purchases
 Acceptance: typical purchase in amount + name + Save; all split modes reconcile; multi-payer with live remainder; foreign currency with inline rate and locked rate; editable date; draft survives swipe-dismiss; trip screen grouped by day with search; delete with undo; receipts add/view/zoom/share/delete with undo; screenshots reviewed.

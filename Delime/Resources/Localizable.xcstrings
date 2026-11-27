@@ -1,16 +1,82 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "%@ %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ %2$@"
+          }
+        }
+      }
+    },
+    "%@ and %lld more purchases" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ and %2$lld more purchases"
+          }
+        }
+      }
+    },
+    "%@ can’t be deleted" : {
+
+    },
+    "%@ is in %@. Take them out of those first." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ is in %2$@. Take them out of those first."
+          }
+        }
+      }
+    },
+    "%@ to settle" : {
+
+    },
     "%@. Undo available." : {
+
+    },
+    "Add everyone who shares costs on this trip." : {
+
+    },
+    "Add one, or bring trips in from a CSV file or a backup." : {
+
+    },
+    "Add people" : {
+
+    },
+    "Add person" : {
 
     },
     "Add purchase" : {
 
     },
+    "Add the people on this trip" : {
+
+    },
+    "All currencies" : {
+
+    },
     "Amber" : {
 
     },
+    "Archive" : {
+
+    },
+    "Archived" : {
+
+    },
+    "Archived · %@" : {
+
+    },
     "Backup and data" : {
+
+    },
+    "Balances and the settle-up plan are in this currency. Each purchase can be in any currency." : {
 
     },
     "Blue" : {
@@ -19,13 +85,43 @@
     "Brown" : {
 
     },
+    "Cancel" : {
+
+    },
     "Categories" : {
+
+    },
+    "Close" : {
+
+    },
+    "Colour" : {
 
     },
     "Couldn't save" : {
 
     },
+    "Couple" : {
+
+    },
+    "Currency" : {
+
+    },
     "Cyan" : {
+
+    },
+    "Dates" : {
+
+    },
+    "Delete" : {
+
+    },
+    "Delete trip" : {
+
+    },
+    "Delete “%@”?" : {
+
+    },
+    "Deleted · %@" : {
 
     },
     "Delime couldn't open its data. Changes won't be saved. Restart the app." : {
@@ -37,19 +133,61 @@
     "Done" : {
 
     },
+    "Edit person" : {
+
+    },
+    "Edit trip" : {
+
+    },
+    "End" : {
+
+    },
+    "Event" : {
+
+    },
+    "Everyone is settled" : {
+
+    },
     "Exchange rates" : {
+
+    },
+    "From other trips" : {
 
     },
     "Green" : {
 
     },
+    "Household" : {
+
+    },
     "Import" : {
+
+    },
+    "Import from CSV" : {
+
+    },
+    "In ^[%lld purchase](inflect: true)" : {
 
     },
     "Indigo" : {
 
     },
     "Lime" : {
+
+    },
+    "More" : {
+
+    },
+    "Name" : {
+
+    },
+    "Name or code" : {
+
+    },
+    "New trip" : {
+
+    },
+    "No purchases yet" : {
 
     },
     "Nothing was changed. Try again." : {
@@ -61,7 +199,13 @@
     "Orange" : {
 
     },
+    "Other" : {
+
+    },
     "Payment" : {
+
+    },
+    "People" : {
 
     },
     "Pink" : {
@@ -70,10 +214,22 @@
     "Purchase" : {
 
     },
+    "Purchases are split between them." : {
+
+    },
     "Purple" : {
 
     },
     "Red" : {
+
+    },
+    "Rename or change colour" : {
+
+    },
+    "Restore a backup" : {
+
+    },
+    "Save" : {
 
     },
     "Seed demo data" : {
@@ -82,25 +238,80 @@
     "Settings" : {
 
     },
+    "Settled" : {
+
+    },
+    "Someone on this trip already has that name." : {
+
+    },
+    "Start" : {
+
+    },
     "Start your first trip" : {
+
+    },
+    "Suggested" : {
 
     },
     "Teal" : {
 
     },
-    "Trip" : {
+    "That name is taken" : {
 
     },
-    "Trip editor" : {
+    "The currency can’t change once the trip has purchases or payments." : {
+
+    },
+    "This deletes ^[%lld purchase](inflect: true), ^[%lld payment](inflect: true) and their receipt photos. It can’t be undone." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "This deletes ^[%1$lld purchase](inflect: true), ^[%2$lld payment](inflect: true) and their receipt photos. It can’t be undone."
+          }
+        }
+      }
+    },
+    "This trip was deleted" : {
+
+    },
+    "To settle" : {
+
+    },
+    "Total spent" : {
+
+    },
+    "Trip name" : {
 
     },
     "Trips" : {
 
     },
+    "Type" : {
+
+    },
+    "Unarchive" : {
+
+    },
+    "Unarchived · %@" : {
+
+    },
     "Undo" : {
 
     },
+    "Vacation" : {
+
+    },
     "Wipe data" : {
+
+    },
+    "You can add more people later." : {
+
+    },
+    "^[%lld person](inflect: true)" : {
+
+    },
+    "^[%lld recorded payment](inflect: true)" : {
 
     },
     "gets back %@" : {
@@ -110,6 +321,9 @@
 
     },
     "settled" : {
+
+    },
+    "· %@" : {
 
     }
   },
