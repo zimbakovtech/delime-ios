@@ -16,8 +16,13 @@ struct RootView: View {
             switch sheet {
             case .settings: SettingsSheet()
             case .tripEditor(let id): TripEditorSheet(tripID: id)
-            case .purchase(let trip, let purchase): PurchasePlaceholder(tripID: trip, purchaseID: purchase)
+            case .purchase(let trip, let purchase): PurchaseEditorSheet(tripID: trip, purchaseID: purchase)
             case .importFile: Text("Import")
+            }
+        }
+        .fullScreenCover(item: $router.cover) { cover in
+            switch cover {
+            case .receipts(let names): ReceiptViewer(item: ReceiptViewerItem(fileNames: names, index: 0))
             }
         }
     }
@@ -80,10 +85,4 @@ struct DestinationView: View {
     }
 }
 
-/// Stand-ins until their milestones land.
-private struct PurchasePlaceholder: View {
-    let tripID: UUID
-    let purchaseID: UUID?
-    var body: some View { Text("Purchase") }
-}
 

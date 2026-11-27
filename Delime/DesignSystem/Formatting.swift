@@ -49,6 +49,7 @@ extension Trip {
 final class Drafts {
     static let shared = Drafts()
     var trips: [String: TripEditorDraft] = [:]
+    var purchases: [String: PurchaseForm] = [:]
 }
 
 struct TripEditorDraft: Equatable {

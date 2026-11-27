@@ -21,8 +21,31 @@
         }
       }
     },
+    "%@ and ^[%lld other](inflect: true) paid" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ and ^[%2$lld other](inflect: true) paid"
+          }
+        }
+      }
+    },
     "%@ can’t be deleted" : {
 
+    },
+    "%@ each" : {
+
+    },
+    "%@ for 1 %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ for 1 %2$@"
+          }
+        }
+      }
     },
     "%@ is in %@. Take them out of those first." : {
       "localizations" : {
@@ -34,10 +57,45 @@
         }
       }
     },
+    "%@ left to assign" : {
+
+    },
+    "%@ over" : {
+
+    },
+    "%@ paid" : {
+
+    },
     "%@ to settle" : {
 
     },
+    "%@, %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, %2$@"
+          }
+        }
+      }
+    },
     "%@. Undo available." : {
+
+    },
+    "0" : {
+
+    },
+    "About %@ each; the first get the extra %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "About %1$@ each; the first get the extra %2$@"
+          }
+        }
+      }
+    },
+    "Add a rate for %@" : {
 
     },
     "Add everyone who shares costs on this trip." : {
@@ -46,7 +104,13 @@
     "Add one, or bring trips in from a CSV file or a backup." : {
 
     },
+    "Add payer" : {
+
+    },
     "Add people" : {
+
+    },
+    "Add people to this trip first" : {
 
     },
     "Add person" : {
@@ -58,10 +122,16 @@
     "Add the people on this trip" : {
 
     },
+    "Adds up to %@%%" : {
+
+    },
     "All currencies" : {
 
     },
     "Amber" : {
+
+    },
+    "Amount" : {
 
     },
     "Archive" : {
@@ -85,16 +155,37 @@
     "Brown" : {
 
     },
+    "Can't save yet: %@" : {
+
+    },
     "Cancel" : {
 
     },
     "Categories" : {
 
     },
+    "Category" : {
+
+    },
+    "Choose photos" : {
+
+    },
+    "Choose who paid" : {
+
+    },
+    "Choose who shares it" : {
+
+    },
+    "Clear" : {
+
+    },
     "Close" : {
 
     },
     "Colour" : {
+
+    },
+    "Couldn't add the photo" : {
 
     },
     "Couldn't save" : {
@@ -106,13 +197,28 @@
     "Currency" : {
 
     },
+    "Currency, %@" : {
+
+    },
     "Cyan" : {
+
+    },
+    "Date" : {
 
     },
     "Dates" : {
 
     },
+    "Decimal separator" : {
+
+    },
     "Delete" : {
+
+    },
+    "Delete photo" : {
+
+    },
+    "Delete purchase" : {
 
     },
     "Delete trip" : {
@@ -136,16 +242,25 @@
     "Edit person" : {
 
     },
+    "Edit purchase" : {
+
+    },
     "Edit trip" : {
 
     },
     "End" : {
 
     },
+    "Equal" : {
+
+    },
     "Event" : {
 
     },
     "Everyone is settled" : {
+
+    },
+    "Exact" : {
 
     },
     "Exchange rates" : {
@@ -157,6 +272,9 @@
     "Green" : {
 
     },
+    "Has receipt photos" : {
+
+    },
     "Household" : {
 
     },
@@ -164,6 +282,9 @@
 
     },
     "Import from CSV" : {
+
+    },
+    "In %@" : {
 
     },
     "In ^[%lld purchase](inflect: true)" : {
@@ -178,16 +299,28 @@
     "More" : {
 
     },
+    "More categories" : {
+
+    },
     "Name" : {
 
     },
     "Name or code" : {
 
     },
+    "Name, note, category or person" : {
+
+    },
+    "New purchase" : {
+
+    },
     "New trip" : {
 
     },
     "No purchases yet" : {
+
+    },
+    "Note" : {
 
     },
     "Nothing was changed. Try again." : {
@@ -202,10 +335,34 @@
     "Other" : {
 
     },
+    "Paid by" : {
+
+    },
+    "Paid by: %@ left to assign" : {
+
+    },
+    "Paid by: %@ over" : {
+
+    },
+    "Paid by: check the amounts" : {
+
+    },
     "Payment" : {
 
     },
     "People" : {
+
+    },
+    "Percent" : {
+
+    },
+    "Percentages add up to %@%%" : {
+
+    },
+    "Photo deleted" : {
+
+    },
+    "Pinch or double-tap to zoom" : {
 
     },
     "Pink" : {
@@ -220,7 +377,32 @@
     "Purple" : {
 
     },
+    "Rate" : {
+
+    },
+    "Receipt" : {
+
+    },
+    "Receipt %lld of %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Receipt %1$lld of %2$lld"
+          }
+        }
+      }
+    },
+    "Receipt photo" : {
+
+    },
+    "Receipts" : {
+
+    },
     "Red" : {
+
+    },
+    "Remove" : {
 
     },
     "Rename or change colour" : {
@@ -241,7 +423,28 @@
     "Settled" : {
 
     },
+    "Shares" : {
+
+    },
+    "Shows the keypad" : {
+
+    },
     "Someone on this trip already has that name." : {
+
+    },
+    "Split" : {
+
+    },
+    "Split between" : {
+
+    },
+    "Split: %@ left to assign" : {
+
+    },
+    "Split: %@ over" : {
+
+    },
+    "Split: check the numbers" : {
 
     },
     "Start" : {
@@ -253,6 +456,12 @@
     "Suggested" : {
 
     },
+    "Take photo" : {
+
+    },
+    "Tap + to add what was bought and who paid." : {
+
+    },
     "Teal" : {
 
     },
@@ -260,6 +469,9 @@
 
     },
     "The currency can’t change once the trip has purchases or payments." : {
+
+    },
+    "The rate is kept with this purchase. Changing rates in Settings later doesn't change it." : {
 
     },
     "This deletes ^[%lld purchase](inflect: true), ^[%lld payment](inflect: true) and their receipt photos. It can’t be undone." : {
@@ -278,7 +490,13 @@
     "To settle" : {
 
     },
+    "Today" : {
+
+    },
     "Total spent" : {
+
+    },
+    "Touch and hold to clear" : {
 
     },
     "Trip name" : {
@@ -287,7 +505,13 @@
     "Trips" : {
 
     },
+    "Try another photo." : {
+
+    },
     "Type" : {
+
+    },
+    "Type an amount" : {
 
     },
     "Unarchive" : {
@@ -302,7 +526,13 @@
     "Vacation" : {
 
     },
+    "What was it?" : {
+
+    },
     "Wipe data" : {
+
+    },
+    "Yesterday" : {
 
     },
     "You can add more people later." : {
@@ -321,6 +551,12 @@
 
     },
     "settled" : {
+
+    },
+    "share" : {
+
+    },
+    "shares" : {
 
     },
     "· %@" : {

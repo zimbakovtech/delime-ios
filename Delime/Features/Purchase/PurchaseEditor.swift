@@ -1,0 +1,348 @@
+import DelimeCore
+import PhotosUI
+import SwiftData
+import SwiftUI
+
+/// The one add/edit sheet (SPEC §5.4): amount first on the keypad, then name, category, paid by,
+/// split, date, note and receipts. With the defaults a purchase takes the amount, a name and Save.
+struct PurchaseEditorSheet: View {
+    let tripID: UUID
+    let purchaseID: UUID?
+    var prefill: PurchaseForm?
+    @Query private var trips: [Trip]
+    @Query private var purchases: [Purchase]
+
+    init(tripID: UUID, purchaseID: UUID?, prefill: PurchaseForm? = nil) {
+        self.tripID = tripID
+        self.purchaseID = purchaseID
+        self.prefill = prefill
+        _trips = Query(filter: #Predicate<Trip> { $0.id == tripID })
+        let id = purchaseID ?? UUID()
+        _purchases = Query(filter: #Predicate<Purchase> { $0.id == id })
+    }
+
+    var body: some View {
+        if let trip = trips.first {
+            PurchaseEditor(trip: trip, purchase: purchases.first, prefill: prefill)
+        } else {
+            ContentUnavailableView("This trip was deleted", systemImage: "suitcase")
+        }
+    }
+}
+
+extension Drafts {
+    static func purchaseKey(trip: UUID, purchase: UUID?) -> String {
+        purchase.map { "purchase-\($0.uuidString)" } ?? "new-purchase-\(trip.uuidString)"
+    }
+}
+
+private struct PurchaseEditor: View {
+    let trip: Trip
+    let purchase: Purchase?
+    @Environment(\.modelContext) private var context
+    @Environment(\.dismiss) private var dismiss
+    @Environment(Router.self) private var router
+    @State private var form: PurchaseForm
+    @State private var initial: PurchaseForm
+    @State private var keypadShown: Bool
+    @State private var picksCurrency = false
+    @State private var picksCategory = false
+    @State private var saveFailed = false
+    @State private var finished = false
+    @State private var saves = 0
+    @State private var undo: UndoItem?
+    @FocusState private var focus: PurchaseEditorField?
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    init(trip: Trip, purchase: Purchase?, prefill: PurchaseForm?) {
+        self.trip = trip
+        self.purchase = purchase
+        let start: PurchaseForm
+        if let purchase {
+            start = PurchaseForm(purchase)
+        } else {
+            let people = trip.sortedPeople.map(\.id)
+            let lastPayer = trip.purchases.max { $0.createdAt < $1.createdAt }?.payers.first?.personID
+            var form = PurchaseForm(currency: trip.currencyCode, payer: lastPayer.flatMap { id in people.contains(id) ? id : nil } ?? people.first,
+                                    people: people)
+            if let prefill {
+                form.amountText = prefill.amountText
+                form.currency = prefill.currency
+                form.name = prefill.name
+                form.date = prefill.date
+                form.receiptFileNames = prefill.receiptFileNames
+                form.source = prefill.source
+            }
+            start = form
+        }
+        _initial = State(initialValue: start)
+        let saved = prefill == nil ? Drafts.shared.purchases[Drafts.purchaseKey(trip: trip.id, purchase: purchase?.id)] : nil
+        _form = State(initialValue: saved ?? start)
+        _keypadShown = State(initialValue: purchase == nil && (saved ?? start).amountText.isEmpty)
+    }
+
+    private var tripContext: PurchaseForm.Context {
+        PurchaseForm.Context(people: trip.sortedPeople.map(\.id), currency: trip.currencyCode, rates: Settings.rateTable)
+    }
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                amountSection
+                Section {
+                    TextField("What was it?", text: $form.name, axis: .vertical)
+                        .lineLimit(1...3)
+                        .focused($focus, equals: .name)
+                        .textInputAutocapitalization(.sentences)
+                        .submitLabel(.done)
+                    CategoryRow(selection: $form.categoryID, picked: $form.categoryPicked, showsMore: $picksCategory)
+                }
+                PaidBySection(form: $form, trip: trip, focus: $focus)
+                SplitSection(form: $form, trip: trip, context: tripContext, focus: $focus)
+                Section {
+                    DatePicker("Date", selection: $form.date, displayedComponents: [.date, .hourAndMinute])
+                    TextField("Note", text: $form.note, axis: .vertical)
+                        .focused($focus, equals: .note)
+                }
+                ReceiptsSection(fileNames: $form.receiptFileNames, undo: $undo)
+                if let purchase {
+                    Section {
+                        Button("Delete purchase", role: .destructive) { delete(purchase) }
+                    }
+                }
+            }
+            .navigationTitle(purchase == nil ? "New purchase" : "Edit purchase")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar { toolbar }
+            .safeAreaInset(edge: .bottom) { bottomBar }
+            .onChange(of: focus) { _, field in if field != nil { keypadShown = false } }
+            .sheet(isPresented: $picksCurrency) {
+                CurrencyPicker(selection: currencySelection,
+                               suggested: [trip.currencyCode, Settings.homeCurrency, "EUR"] + Settings.recentCurrencies)
+            }
+            .sheet(isPresented: $picksCategory) {
+                CategoryPickerSheet(selection: $form.categoryID) { form.categoryPicked = true }
+            }
+            .saveErrorAlert(isPresented: $saveFailed)
+            .sensoryFeedback(.success, trigger: saves)
+            .undoToast($undo)
+            .onDisappear(perform: keepDraft)
+        }
+        .presentationDetents([.large])
+    }
+
+    // MARK: - Amount
+
+    private var amountSection: some View {
+        Section {
+            // Amount and currency chip side by side; stacked at accessibility sizes.
+            let layout = typeSize.isAccessibilitySize
+                ? AnyLayout(VStackLayout(alignment: .leading, spacing: Spacing.s))
+                : AnyLayout(HStackLayout(alignment: .center, spacing: Spacing.s))
+            layout {
+                Button {
+                    focus = nil
+                    keypadShown = true
+                } label: {
+                    Text(amountDisplay)
+                        .font(.system(.largeTitle, weight: .bold))
+                        .monospacedDigit()
+                        .foregroundStyle(form.amountText.isEmpty ? .secondary : .primary)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.5)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .contentShape(.rect)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(Text("Amount"))
+                .accessibilityValue(Text(amountDisplay))
+                .accessibilityHint(Text("Shows the keypad"))
+                Button {
+                    picksCurrency = true
+                } label: {
+                    Text(verbatim: form.currency)
+                        .font(.headline)
+                        .padding(.horizontal, Spacing.m)
+                        .frame(minHeight: 44)
+                }
+                .buttonStyle(.bordered)
+                .buttonBorderShape(.capsule)
+                .accessibilityLabel(Text("Currency, \(form.currency)"))
+            }
+            ForEach(form.missingHomeRates(tripContext), id: \.self) { code in
+                RateRow(from: code, to: Settings.homeCurrency, text: homeRateBinding(code))
+                    .focused($focus, equals: .homeRate(code))
+            }
+            if form.currency != trip.currencyCode, form.missingHomeRates(tripContext).isEmpty {
+                let inverted = form.rateIsInverted(tripContext)
+                RateRow(from: inverted ? trip.currencyCode : form.currency, to: inverted ? form.currency : trip.currencyCode, text: rateBinding)
+                    .focused($focus, equals: .rate)
+                if let converted = form.tripAmount(tripContext) {
+                    LabeledContent("In \(trip.currencyCode)") { MoneyText(converted) }
+                }
+            }
+        } footer: {
+            if form.currency != trip.currencyCode {
+                Text("The rate is kept with this purchase. Changing rates in Settings later doesn't change it.")
+            }
+        }
+    }
+
+    private var amountDisplay: String {
+        guard let amount = form.amount else {
+            return form.amountText.isEmpty ? Money.zero(form.currency).formatted() : form.amountText
+        }
+        // Keep a trailing separator or zero visible while typing ("12." or "12.50").
+        if form.amountText.contains(".") {
+            let typed = form.amountText.split(separator: ".", omittingEmptySubsequences: false).last.map(String.init) ?? ""
+            if typed.count < CurrencyInfo.digits(for: form.currency) {
+                return form.amountText.replacingOccurrences(of: ".", with: Locale.current.decimalSeparator ?? ".") + " " + form.currency
+            }
+        }
+        return amount.formatted()
+    }
+
+    private var currencySelection: Binding<String> {
+        Binding(get: { form.currency }, set: { code in
+            form.currency = code
+            form.amountText = AmountKeypad.clamp(form.amountText, fractionDigits: CurrencyInfo.digits(for: code))
+            form.lockedRate = nil
+            form.rateInput = nil
+        })
+    }
+
+    private var rateBinding: Binding<String> {
+        Binding(get: {
+            form.rateInput ?? form.rateDisplay(tripContext)
+        }, set: { form.rateInput = $0 })
+    }
+
+    private func homeRateBinding(_ code: String) -> Binding<String> {
+        Binding(get: { form.homeRateTexts[code] ?? "" }, set: { form.homeRateTexts[code] = $0 })
+    }
+
+    // MARK: - Bottom bar, toolbar
+
+    @ViewBuilder private var bottomBar: some View {
+        let problem = form.problem(tripContext).flatMap { $0 == .noAmount && form.amountText.isEmpty ? nil : $0 }
+        if problem != nil || keypadShown {
+        VStack(spacing: Spacing.s) {
+            if let problem {
+                Text(Self.message(problem))
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .accessibilityLabel(Text("Can't save yet: \(Self.message(problem))"))
+            }
+            if keypadShown {
+                AmountKeypad(text: $form.amountText, fractionDigits: form.digits)
+            }
+        }
+        .padding(.horizontal, Spacing.l)
+        .padding(.vertical, Spacing.s)
+        .background(.bar)
+        }
+    }
+
+    @ToolbarContentBuilder private var toolbar: some ToolbarContent {
+        ToolbarItem(placement: .cancellationAction) {
+            Button("Cancel") {
+                Drafts.shared.purchases[Drafts.purchaseKey(trip: trip.id, purchase: purchase?.id)] = nil
+                finished = true
+                dismiss()
+            }
+        }
+        ToolbarItem(placement: .confirmationAction) {
+            Button("Save", action: save).disabled(form.problem(tripContext) != nil)
+        }
+        ToolbarItemGroup(placement: .keyboard) {
+            Spacer()
+            Button("Done") { focus = nil }
+        }
+    }
+
+    static func message(_ problem: PurchaseForm.Problem) -> String {
+        switch problem {
+        case .noPeople: String(localized: "Add people to this trip first")
+        case .noAmount: String(localized: "Type an amount")
+        case .missingRate(let code): String(localized: "Add a rate for \(code)")
+        case .noPayer: String(localized: "Choose who paid")
+        case .payersLeft(let money): String(localized: "Paid by: \(money.formatted()) left to assign")
+        case .payersOver(let money): String(localized: "Paid by: \(money.formatted()) over")
+        case .payersUnreadable: String(localized: "Paid by: check the amounts")
+        case .nobodyInSplit: String(localized: "Choose who shares it")
+        case .splitLeft(let money): String(localized: "Split: \(money.formatted()) left to assign")
+        case .splitOver(let money): String(localized: "Split: \(money.formatted()) over")
+        case .splitUnreadable: String(localized: "Split: check the numbers")
+        case .percentTotal(let bp): String(localized: "Percentages add up to \(PurchaseForm.percentText(bp))%")
+        }
+    }
+
+    // MARK: - Save
+
+    private func save() {
+        let context = tripContext
+        guard let draft = form.draft(context) else { return }
+        let ledger = Ledger(context: self.context)
+        do {
+            for (code, text) in form.homeRateTexts {
+                if let rate = CurrencyConverter.parseRate(text) { Settings.setRate(rate, for: code) }
+            }
+            if let purchase {
+                try ledger.updatePurchase(purchase, with: draft)
+            } else {
+                try ledger.addPurchase(draft, to: trip)
+            }
+            Drafts.shared.purchases[Drafts.purchaseKey(trip: trip.id, purchase: purchase?.id)] = nil
+            finished = true
+            saves += 1
+            dismiss()
+        } catch {
+            saveFailed = true
+        }
+    }
+
+    private func delete(_ purchase: Purchase) {
+        let ledger = Ledger(context: context)
+        do {
+            let name = purchase.name
+            if let snapshot = try ledger.deletePurchase(purchase) {
+                router.undo = UndoItem(id: UUID(), message: String(localized: "Deleted · \(name)")) { try ledger.restore(snapshot) }
+            }
+            Drafts.shared.purchases[Drafts.purchaseKey(trip: trip.id, purchase: purchase.id)] = nil
+            finished = true
+            dismiss()
+        } catch {
+            saveFailed = true
+        }
+    }
+
+    private func keepDraft() {
+        guard !finished else { return }
+        Drafts.shared.purchases[Drafts.purchaseKey(trip: trip.id, purchase: purchase?.id)] = form == initial ? nil : form
+    }
+}
+
+/// "1 USD = [0.9268] EUR".
+struct RateRow: View {
+    let from: String
+    let to: String
+    @Binding var text: String
+
+    var body: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: Spacing.xs) { parts(.trailing) }
+            VStack(alignment: .leading, spacing: Spacing.xs) { parts(.leading) }
+        }
+        .monospacedDigit()
+    }
+
+    @ViewBuilder private func parts(_ alignment: TextAlignment) -> some View {
+        Text(verbatim: "1 \(from) =")
+        TextField("Rate", text: $text, prompt: Text("Rate"))
+            .keyboardType(.decimalPad)
+            .multilineTextAlignment(alignment)
+            .accessibilityLabel(Text("\(to) for 1 \(from)"))
+        Text(verbatim: to)
+    }
+}

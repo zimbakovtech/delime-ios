@@ -16,6 +16,14 @@ final class Router {
         var id: Self { self }
     }
 
+    /// Full-screen presentations (DEBUG screenshots of the receipt viewer).
+    enum Cover: Identifiable, Hashable {
+        case receipts([String])
+        var id: Self { self }
+    }
+
+    var cover: Cover?
+
     var path: [Destination] = []
     var settingsPath: [Destination] = []
     var sheet: Sheet?
@@ -32,8 +40,10 @@ final class Router {
         case .newTrip: sheet = .tripEditor(nil)
         case .editTrip: sheet = trip.map { .tripEditor($0) }
         case .purchase, .scan: if let trip { show([.trip(trip)]); sheet = .purchase(trip: trip, purchase: nil) }
-        case .editPurchase, .receipt:
+        case .editPurchase:
             if let trip { show([.trip(trip)]); sheet = .purchase(trip: trip, purchase: firstPurchase(in: trip)) }
+        case .receipt:
+            if let trip { show([.trip(trip)]); cover = .receipts(receiptFiles(in: trip)) }
         case .settings: openSettings([])
         case .categories, .newCategory: openSettings([.categories])
         case .rates: openSettings([.exchangeRates])
@@ -72,10 +82,24 @@ final class Router {
         return (try? context.fetch(descriptor))?.first?.id
     }
 
+    /// The purchase named by `-DelimePurchase <name>` (DEBUG), else the newest one with photos.
     private func firstPurchase(in tripID: UUID) -> UUID? {
+        let purchases = tripPurchases(tripID)
+        #if DEBUG
+        if let name = UserDefaults.standard.string(forKey: "DelimePurchase"), let match = purchases.first(where: { $0.name == name }) {
+            return match.id
+        }
+        #endif
+        return (purchases.first { !$0.receipts.isEmpty } ?? purchases.first)?.id
+    }
+
+    private func receiptFiles(in tripID: UUID) -> [String] {
+        tripPurchases(tripID).first { !$0.receipts.isEmpty }?.receipts.map(\.fileName) ?? []
+    }
+
+    private func tripPurchases(_ tripID: UUID) -> [Purchase] {
         let context = DelimeContainer.shared.mainContext
         let trip = try? context.fetch(FetchDescriptor<Trip>(predicate: #Predicate { $0.id == tripID })).first
-        let purchases = trip?.purchases.sorted { $0.date > $1.date } ?? []
-        return (purchases.first { !$0.receipts.isEmpty } ?? purchases.first)?.id
+        return trip?.purchases.sorted { $0.date > $1.date } ?? []
     }
 }

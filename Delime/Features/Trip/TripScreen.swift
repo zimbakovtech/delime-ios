@@ -27,10 +27,41 @@ private struct TripContent: View {
     @Environment(\.modelContext) private var context
     @State private var tripToDelete: Trip?
     @State private var saveFailed = false
+    @State private var query = ""
+    @State private var deletions = 0
 
     var body: some View {
+        let days = PurchaseDay.groups(trip.purchases.filter { $0.matches(query, in: trip) })
         List {
-            TripSummarySection(trip: trip)
+            if query.isEmpty { TripSummarySection(trip: trip) }
+            ForEach(days) { day in
+                Section {
+                    ForEach(day.purchases) { purchase in
+                        Button {
+                            router.sheet = .purchase(trip: trip.id, purchase: purchase.id)
+                        } label: {
+                            PurchaseRow(purchase: purchase, trip: trip)
+                        }
+                        .tint(.primary)
+                        .swipeActions {
+                            Button("Delete", systemImage: "trash", role: .destructive) { delete(purchase) }
+                        }
+                    }
+                } header: {
+                    DayHeader(day: day.day, total: day.total(currency: trip.currencyCode))
+                }
+            }
+            if !query.isEmpty, days.isEmpty {
+                ContentUnavailableView.search(text: query).listRowBackground(Color.clear)
+            } else if trip.purchases.isEmpty, !trip.people.isEmpty {
+                Section {
+                    ContentUnavailableView {
+                        Label("No purchases yet", systemImage: "cart")
+                    } description: {
+                        Text("Tap + to add what was bought and who paid.")
+                    }
+                }
+            }
             if trip.people.isEmpty {
                 Section {
                     ContentUnavailableView {
@@ -44,11 +75,35 @@ private struct TripContent: View {
             }
         }
         .navigationTitle(trip.name)
+        // In the navigation bar, so the bottom stays free for the add button.
+        .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .automatic), prompt: Text("Name, note, category or person"))
+        .contentMargins(.bottom, trip.people.isEmpty ? 0 : 80, for: .scrollContent)
+        .overlay(alignment: .bottomTrailing) {
+            if !trip.people.isEmpty {
+                FloatingAddButton { router.sheet = .purchase(trip: trip.id, purchase: nil) }
+                    .padding(.trailing, Spacing.l)
+                    .padding(.bottom, Spacing.s)
+            }
+        }
+        .sensoryFeedback(.impact(weight: .light), trigger: deletions)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) { menu }
         }
         .deleteTripDialog($tripToDelete) { router.path = [] }
         .saveErrorAlert(isPresented: $saveFailed)
+    }
+
+    private func delete(_ purchase: Purchase) {
+        let ledger = Ledger(context: context)
+        do {
+            let name = purchase.name.isEmpty ? (purchase.category?.name ?? "") : purchase.name
+            if let snapshot = try ledger.deletePurchase(purchase) {
+                deletions += 1
+                router.undo = UndoItem(id: UUID(), message: String(localized: "Deleted · \(name)")) { try ledger.restore(snapshot) }
+            }
+        } catch {
+            saveFailed = true
+        }
     }
 
     private var menu: some View {
@@ -76,7 +131,14 @@ struct TripSummarySection: View {
                 NavigationLink(value: Destination.settle(trip.id)) { hero }
             }
             LabeledContent("Total spent") {
-                MoneyText(trip.total, showsHome: true).foregroundStyle(.primary)
+                if typeSize.isAccessibilitySize {
+                    VStack(alignment: .leading, spacing: 2) {
+                        MoneyText(trip.total).foregroundStyle(.primary)
+                        HomeValueText(money: trip.total)
+                    }
+                } else {
+                    MoneyText(trip.total, showsHome: true).foregroundStyle(.primary)
+                }
             }
             NavigationLink(value: Destination.people(trip.id)) { people }
         }

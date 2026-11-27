@@ -45,10 +45,11 @@ Evidence: 12 app tests (Ledger, date order, inflection), 0 warnings; trips, empt
 
 ## M3 — Purchases
 Acceptance: typical purchase in amount + name + Save; all split modes reconcile; multi-payer with live remainder; foreign currency with inline rate and locked rate; editable date; draft survives swipe-dismiss; trip screen grouped by day with search; delete with undo; receipts add/view/zoom/share/delete with undo; screenshots reviewed.
-- [ ] Purchase editor (keypad, currency chip + picker, inline rate, rate row, name, category row, paid by, split modes, date, note, receipts), draft store
-- [ ] Trip screen (summary, day groups, day totals, rows, search, swipe delete + undo, toolbar menu, add button)
-- [ ] Receipt photos (camera, library, JPEG ≤ 2048 px, file names only, viewer, undo)
-- [ ] Screens screenshotted and reviewed
+Evidence: 18 app tests (incl. 7 purchase-form tests: defaults, problems, every split mode, payer outside the split, rates locked/typed/inverted, imported equal split kept), 0 warnings; trip, new purchase, 5 edit states and the receipt viewer shot in light, dark and AX5; review found 12 items (AX5 overlaps and wrapping, rate shown with 10 decimals, dark viewer title, chip row clipping), all fixed and re-shot.
+- [x] Purchase editor (keypad, currency chip + picker, inline rate, rate row, name, category row, paid by, split modes, date, note, receipts), draft store
+- [x] Trip screen (summary, day groups, day totals, rows, search, swipe delete + undo, toolbar menu, add button)
+- [x] Receipt photos (camera, library, JPEG ≤ 2048 px, file names only, viewer with zoom and share, delete with undo)
+- [x] Screens screenshotted and reviewed
 
 ## M4 — Settle up
 Acceptance: balances with words; plan on/off remembered per trip; mark as paid (partial, date, note); history with swipe delete + undo; "Everyone is settled"; home-currency values; screenshots reviewed.

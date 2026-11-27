@@ -112,7 +112,7 @@ extension Decimal {
     }
 
     /// Rounds half away from zero to `digits` significant digits (positive values).
-    func rounded(significantDigits digits: Int) -> Decimal {
+    public func rounded(significantDigits digits: Int) -> Decimal {
         guard self > 0 else { return self }
         var magnitude = 0 // 10^magnitude <= self < 10^(magnitude+1)
         var probe = self
