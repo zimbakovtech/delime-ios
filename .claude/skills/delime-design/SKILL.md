@@ -15,7 +15,7 @@ Native first. Use system components (`NavigationStack` with Trips at the root, `
 | Radii | `control 12`, `tile 16` (grid cells, keypad keys), `card 22` (sections outside List). Use `.rect(cornerRadius:style: .continuous)`. |
 | Tap target | ≥ 44 × 44 pt everywhere |
 | Accent | petrol blue `#0B6F8A` light / `#43B8D4` dark (`Color.accentColor`, asset `AccentColor`); ≥ 4.5:1 wherever it colours text |
-| Balances | gets back = system `.green`, owes = system `.red`; always paired with words ("gets back €12.00", "owes €8.50") |
+| Balances | gets back = palette green (`CategoryPalette.fill(4)`: `#15803D` / `#3FB868`), owes = palette red (`fill(0)`: `#C62828` / `#E5534B`); ≥ 4.5:1 in both modes (system green is 2.2:1 on white); always paired with words ("gets back €12.00", "owes €8.50") |
 
 Palette (12; `CategoryPalette`, indexed by `colorIndex`) for categories, people and trips. Light: fill + white glyph. Dark: lighter fill + black glyph. All pairs ≥ 4.5:1. New people get the least-used colour in their trip.
 

@@ -33,6 +33,7 @@ struct MoneyText: View {
 }
 
 /// A balance in words and colour, never colour alone: "gets back €12.00", "owes €8.50", "settled".
+/// Green and red are the palette's (≥ 4.5:1 on both backgrounds); system green is 2.2:1 on white.
 struct BalanceText: View {
     let net: Money
     var showsHome = false
@@ -40,9 +41,9 @@ struct BalanceText: View {
     var body: some View {
         Group {
             if net.minorUnits > 0 {
-                Text("gets back \(Text(MoneyText.string(net)))").foregroundStyle(.green)
+                Text("gets back \(Text(MoneyText.string(net)))").foregroundStyle(CategoryPalette.fill(4))
             } else if net.minorUnits < 0 {
-                Text("owes \(Text(MoneyText.string(-net)))").foregroundStyle(.red)
+                Text("owes \(Text(MoneyText.string(-net)))").foregroundStyle(CategoryPalette.fill(0))
             } else {
                 Text("settled").foregroundStyle(.secondary)
             }

@@ -53,8 +53,9 @@ Evidence: 18 app tests (incl. 7 purchase-form tests: defaults, problems, every s
 
 ## M4 — Settle up
 Acceptance: balances with words; plan on/off remembered per trip; mark as paid (partial, date, note); history with swipe delete + undo; "Everyone is settled"; home-currency values; screenshots reviewed.
-- [ ] Settle up screen, Mark as paid sheet, history
-- [ ] Screens screenshotted and reviewed
+Evidence: 20 app tests (simplify per trip, partial payment), the ported Flutter settle-up logic in DelimeCore; settle, direct, settled, history and Mark as paid shot in light, dark and AX5; review found 12 items (44 pt targets, home values, balances not adding up after payments, AX layouts, VoiceOver labels, over-payment footer, docs), all fixed and re-shot.
+- [x] Settle up screen (plan with Mark as paid, Simplify debts per trip, balances in words, history with swipe delete and undo, "Everyone is settled" with the total), Mark as paid sheet (partial and over-payments explained)
+- [x] Screens screenshotted and reviewed
 
 ## M5 — Categories and suggestions
 Acceptance: categories CRUD, reorder, archive, delete-in-use moves purchases (undo); suggestions from history, word list, model (stubbed in tests), preselected until the owner picks.

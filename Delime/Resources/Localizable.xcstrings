@@ -60,11 +60,41 @@
     "%@ left to assign" : {
 
     },
+    "%@ more than %@ owes. %@ will owe it back." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ more than %2$@ owes. %3$@ will owe it back."
+          }
+        }
+      }
+    },
     "%@ over" : {
 
     },
     "%@ paid" : {
 
+    },
+    "%@ paid %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ paid %2$@"
+          }
+        }
+      }
+    },
+    "%@ pays %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ pays %2$@"
+          }
+        }
+      }
     },
     "%@ to settle" : {
 
@@ -83,6 +113,9 @@
 
     },
     "0" : {
+
+    },
+    "A partial payment. The rest stays in the plan." : {
 
     },
     "About %@ each; the first get the extra %@" : {
@@ -146,6 +179,9 @@
     "Backup and data" : {
 
     },
+    "Balances" : {
+
+    },
     "Balances and the settle-up plan are in this currency. Each purchase can be in any currency." : {
 
     },
@@ -159,6 +195,9 @@
 
     },
     "Cancel" : {
+
+    },
+    "Cash, Revolut…" : {
 
     },
     "Categories" : {
@@ -239,6 +278,9 @@
     "Done" : {
 
     },
+    "Each person pays back the people they owe, netted only between the two." : {
+
+    },
     "Edit person" : {
 
     },
@@ -275,6 +317,9 @@
     "Has receipt photos" : {
 
     },
+    "History" : {
+
+    },
     "Household" : {
 
     },
@@ -295,6 +340,19 @@
     },
     "Lime" : {
 
+    },
+    "Mark as paid" : {
+
+    },
+    "Mark as paid, %@, %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Mark as paid, %1$@, %2$@"
+          }
+        }
+      }
     },
     "More" : {
 
@@ -333,6 +391,9 @@
 
     },
     "Other" : {
+
+    },
+    "Paid %@" : {
 
     },
     "Paid by" : {
@@ -420,6 +481,9 @@
     "Settings" : {
 
     },
+    "Settle up" : {
+
+    },
     "Settled" : {
 
     },
@@ -427,6 +491,9 @@
 
     },
     "Shows the keypad" : {
+
+    },
+    "Simplify debts" : {
 
     },
     "Someone on this trip already has that name." : {
@@ -462,6 +529,9 @@
     "Tap + to add what was bought and who paid." : {
 
     },
+    "Tap the amount to change it for a partial payment." : {
+
+    },
     "Teal" : {
 
     },
@@ -469,6 +539,9 @@
 
     },
     "The currency can’t change once the trip has purchases or payments." : {
+
+    },
+    "The fewest payments that settle everyone. Turn off to pay each person back directly." : {
 
     },
     "The rate is kept with this purchase. Changing rates in Settings later doesn't change it." : {
@@ -529,6 +602,9 @@
     "What was it?" : {
 
     },
+    "Who pays whom" : {
+
+    },
     "Wipe data" : {
 
     },
@@ -550,13 +626,25 @@
     "owes %@" : {
 
     },
+    "paid back %@" : {
+
+    },
+    "received %@" : {
+
+    },
     "settled" : {
 
     },
     "share" : {
 
     },
+    "share %@" : {
+
+    },
     "shares" : {
+
+    },
+    "spent" : {
 
     },
     "· %@" : {

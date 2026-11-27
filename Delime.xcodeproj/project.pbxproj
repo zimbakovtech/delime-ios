@@ -30,6 +30,7 @@
 		6BCA05FE6A0E752AEFAE8B0B /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 784B59B0DC33FED123D40744 /* SettingsView.swift */; };
 		6CCB60A02881A7505B208B37 /* CategoryRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFC22C5DCD097A574F5579BF /* CategoryRow.swift */; };
 		6E2D40857119CBBD765E1766 /* PurchaseList.swift in Sources */ = {isa = PBXBuildFile; fileRef = 531DE53AF613E86C9FCF1CCC /* PurchaseList.swift */; };
+		72EC44CFA3DB434C31D01863 /* SettleUpView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE54CD18221FEDBA20C7DA87 /* SettleUpView.swift */; };
 		75B077D30867933EE933AE94 /* PurchaseEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC29E15D4F64401FFD9C1018 /* PurchaseEditor.swift */; };
 		7DB04AE558318DF9D86318C2 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 59C5DB335571E0D8B51E6465 /* Assets.xcassets */; };
 		7E4AA7199254690C2B1337EC /* DelimeCore in Frameworks */ = {isa = PBXBuildFile; productRef = 8EA6BDE2995C1AE19CA6EDD3 /* DelimeCore */; };
@@ -105,6 +106,7 @@
 		BDB45BF671BFA8AFAB666331 /* Payment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Payment.swift; sourceTree = "<group>"; };
 		C4BCF6172A80C4B0FE0AAB45 /* TripsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TripsView.swift; sourceTree = "<group>"; };
 		C86A340DEA93F31036EA750D /* Person.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Person.swift; sourceTree = "<group>"; };
+		CE54CD18221FEDBA20C7DA87 /* SettleUpView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettleUpView.swift; sourceTree = "<group>"; };
 		CFFB1895B4D91913699A7015 /* Receipts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Receipts.swift; sourceTree = "<group>"; };
 		D4EEA16C74A0FEB35EA44BE8 /* DelimeCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = DelimeCore; path = Packages/DelimeCore; sourceTree = SOURCE_ROOT; };
 		D4F6C7BD30FEF6BD1812E55F /* Ledger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Ledger.swift; sourceTree = "<group>"; };
@@ -355,6 +357,7 @@
 		D8EFA31D6BB344901706527B /* SettleUp */ = {
 			isa = PBXGroup;
 			children = (
+				CE54CD18221FEDBA20C7DA87 /* SettleUpView.swift */,
 			);
 			path = SettleUp;
 			sourceTree = "<group>";
@@ -524,6 +527,7 @@
 				B3DA11514A4CE91DA1EE0D82 /* SaveErrorAlert.swift in Sources */,
 				98DA6048981A5E83A6225CA3 /* Settings.swift in Sources */,
 				6BCA05FE6A0E752AEFAE8B0B /* SettingsView.swift in Sources */,
+				72EC44CFA3DB434C31D01863 /* SettleUpView.swift in Sources */,
 				E3BAB6352112EE8353331649 /* Tokens.swift in Sources */,
 				993023938BB76A9F929944C5 /* Trip.swift in Sources */,
 				1F23C9CA4622DE6D65973844 /* TripEditorView.swift in Sources */,

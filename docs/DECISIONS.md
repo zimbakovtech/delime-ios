@@ -44,4 +44,7 @@ Calls made by Claude ("your call" or not covered by `KICKOFF.md`), with the reas
 | 38 | 2026-11-27 | The trip screen's search sits in the navigation bar drawer | iOS 27 puts search at the bottom, where it collided with the floating add button. |
 | 39 | 2026-11-27 | Exact, Percent and Shares leave out people with an empty or zero value; Equal uses the people switched in | The split lists only who shares the cost, so balances and the CSV don't carry zero portions. |
 | 40 | 2026-11-27 | Editable numbers use the device's decimal separator; "." and "," are both accepted when typed | The keypad and the locale show ","; a pasted or typed "." must still work. |
+| 41 | 2026-11-27 | Balances use the palette's green and red (`#15803D`/`#3FB868`, `#C62828`/`#E5534B`) instead of system green and red; SPEC §8 and the design skill updated | System green text is 2.2:1 on white; the palette pairs measure 4.6–6.7:1 in both modes. |
+| 42 | 2026-11-27 | Settle up: the plan comes first, "Simplify debts" sits in its own section right under it with the explanation; balances show what was paid back or received so the numbers add up | The first row is the action the owner came for; after recorded payments "Paid · share" alone didn't explain a settled balance. |
+| 43 | 2026-11-27 | Mark as paid accepts more than the plan's amount and says so ("€12.00 more than Eva owes. Ana will owe it back.") | Overpaying happens (rounding up in cash); refusing it would mean typing a fake amount, and the plan then shows the reverse payment. |
 

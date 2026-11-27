@@ -150,3 +150,26 @@ import Testing
         for trip in trips { #expect(trip.balances.reduce(0) { $0 + $1.net } == 0, "\(trip.name)") }
     }
 }
+
+@MainActor @Suite(.serialized) struct SettleUpLedgerTests {
+    @Test func simplifyDebtsIsRememberedPerTrip() throws {
+        let ledger = try makeLedger()
+        let first = try ledger.addTrip(.init(name: "One", currencyCode: "EUR"))
+        let second = try ledger.addTrip(.init(name: "Two", currencyCode: "EUR"))
+        #expect(first.simplifyDebts && second.simplifyDebts, "on by default")
+        try ledger.setSimplifyDebts(first, false)
+        #expect(!first.simplifyDebts)
+        #expect(second.simplifyDebts)
+    }
+
+    @Test func aPartialPaymentLeavesTheRestInThePlan() throws {
+        let ledger = try makeLedger()
+        let trip = try ledger.addTrip(.init(name: "Trip", currencyCode: "EUR"))
+        let ana = try ledger.addPerson(named: "Ana", to: trip), marko = try ledger.addPerson(named: "Marko", to: trip)
+        try ledger.addPurchase(draft(eur(2000), payers: [(ana, 2000)], splits: [(ana, 1000), (marko, 1000)]), to: trip)
+        try ledger.addPayment(from: marko, to: ana, amountMinor: 400, date: .now, note: "cash", in: trip)
+        #expect(trip.plan == [Transfer(from: marko.id, to: ana.id, amountMinor: 600)])
+        #expect(trip.toSettle == eur(600))
+        #expect(trip.balances.map(\.net) == [600, -600])
+    }
+}
