@@ -28,7 +28,11 @@ struct CategoryRow: View {
                         CategoryBadge(symbol: category.symbol, colorIndex: category.colorIndex, size: .small)
                         Text(category.name)
                         Spacer(minLength: 0)
-                        if category.id == selection { Image(systemName: "checkmark").fontWeight(.semibold).foregroundStyle(.tint) }
+                        if category.id == selection {
+                            Image(systemName: "checkmark").fontWeight(.semibold).foregroundStyle(.tint)
+                                .imageScale(.small)
+                                .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+                        }
                     }
                     .contentShape(.rect)
                 }
@@ -37,33 +41,27 @@ struct CategoryRow: View {
             }
             Button("More categories", systemImage: "ellipsis.circle") { showsMore = true }
         } else {
-            HStack(spacing: Spacing.s) {
-                ScrollView(.horizontal) {
-                    HStack(spacing: Spacing.s) {
-                        ForEach(shown) { category in
-                            CategoryChip(category: category, isSelected: category.id == selection) {
-                                selection = category.id
-                                picked = true
-                            }
-                        }
+            // Wraps instead of scrolling, so every choice and More are in view.
+            FlowLayout {
+                ForEach(shown) { category in
+                    CategoryChip(category: category, isSelected: category.id == selection) {
+                        selection = category.id
+                        picked = true
                     }
-                    .padding(.vertical, Spacing.xs)
                 }
-                .scrollIndicators(.hidden)
-                .contentMargins(.leading, Spacing.l, for: .scrollContent)
-                // "More" stays on screen however many chips there are.
                 Button {
                     showsMore = true
                 } label: {
-                    Image(systemName: "ellipsis")
-                        .frame(width: 44, height: 44)
+                    Label("More", systemImage: "ellipsis")
+                        .padding(.horizontal, Spacing.m)
+                        .frame(minHeight: 44)
+                        .foregroundStyle(.primary)
+                        .background(Color(.tertiarySystemFill), in: .capsule)
                 }
-                .buttonStyle(.bordered)
-                .buttonBorderShape(.circle)
+                .buttonStyle(.plain)
                 .accessibilityLabel(Text("More categories"))
-                .padding(.trailing, Spacing.l)
             }
-            .listRowInsets(EdgeInsets())
+            .padding(.vertical, Spacing.xs)
         }
     }
 
@@ -73,8 +71,8 @@ struct CategoryRow: View {
         func add(_ id: UUID?) { if let id, !ids.contains(id) { ids.append(id) } }
         add(selection)
         add(suggestion)
-        for purchase in recentPurchases.prefix(60) where ids.count < 5 { add(purchase.category?.id) }
-        for category in categories where ids.count < 5 { add(category.id) }
+        for purchase in recentPurchases.prefix(60) where ids.count < 4 { add(purchase.category?.id) }
+        for category in categories where ids.count < 4 { add(category.id) }
         return ids.compactMap { id in categories.first { $0.id == id } }
     }
 }
@@ -111,6 +109,8 @@ struct CategoryChip: View {
 struct CategoryPickerSheet: View {
     @Binding var selection: UUID?
     let onPick: () -> Void
+    @State private var creates = false
+    @Query(sort: \Category.sortIndex) private var everyCategory: [Category]
     @Environment(\.dismiss) private var dismiss
     @Environment(\.dynamicTypeSize) private var typeSize
     @Query(filter: #Predicate<Category> { !$0.isArchived }, sort: \Category.sortIndex) private var categories: [Category]
@@ -143,6 +143,18 @@ struct CategoryPickerSheet: View {
                     }
                 }
                 .padding(Spacing.l)
+                Button("New category…", systemImage: "plus") { creates = true }
+                    .buttonStyle(.bordered)
+                    .buttonBorderShape(.capsule)
+                    .controlSize(.large)
+                    .padding(.bottom, Spacing.xl)
+            }
+            .sheet(isPresented: $creates) {
+                CategoryEditorSheet(category: nil, newColor: CategoriesView.leastUsedColor(everyCategory)) { created in
+                    selection = created.id
+                    onPick()
+                    dismiss()
+                }
             }
             .navigationTitle("Category")
             .navigationBarTitleDisplayMode(.inline)

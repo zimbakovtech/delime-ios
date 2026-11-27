@@ -68,6 +68,16 @@ enum DemoData {
                 split: .shares([(ana, 1), (marko, 1), (eva, 1), (ivan, 2)]))
         try add(thassos, "Sunbeds", .activities, cents(2000, "EUR"), date: day(-2, 11), payers: [(eva, 2000)], split: .equal([eva, ivan]))
         try add(thassos, "Gift for Eva's mother", .shopping, cents(1550, "EUR"), date: day(-1, 17), payers: [(ana, 1550)], split: .exact([(eva, 1550)]))
+        let souvenirs = try ledger.addCategory(name: "Souvenirs", symbol: "gift.fill", colorIndex: 2)
+        var magnets = Ledger.PurchaseDraft(amount: cents(800, "EUR"))
+        magnets.name = "Magnets"
+        magnets.date = day(-1, 16)
+        magnets.payers = [Portion(personID: eva.id, amountMinor: 800)]
+        magnets.splits = Split.equal([ana, eva]).portions(total: 800)
+        magnets.categoryID = souvenirs.id
+        try ledger.addPurchase(magnets, to: thassos)
+        let ski = try ledger.addCategory(name: "Ski passes", symbol: "mountain.2.fill", colorIndex: 7)
+        try ledger.setArchived(ski, true)
         try ledger.addPayment(from: ivan, to: marko, amountMinor: 2000, date: day(-1, 20), note: "cash", in: thassos)
 
         // Skopje flat: MKD household.

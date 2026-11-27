@@ -59,9 +59,10 @@ Evidence: 20 app tests (simplify per trip, partial payment), the ported Flutter 
 
 ## M5 — Categories and suggestions
 Acceptance: categories CRUD, reorder, archive, delete-in-use moves purchases (undo); suggestions from history, word list, model (stubbed in tests), preselected until the owner picks.
-- [ ] Categories list + editor (symbol and colour pickers) + move sheet; "New category…" from the editor
-- [ ] `CategorySuggester` service (debounced; model behind a protocol)
-- [ ] Screens screenshotted and reviewed
+Evidence: 25 app tests (unique names, delete moving purchases with undo, built-ins protected, reorder, suggestion order history → word list → model with stubs); the on-device model answered in the simulator; categories, new category, move-on-delete and a live suggestion ("Бензин" → Transport) shot in light, dark and AX5; review found 10 items (chip row clipping, More styling, glass move sheet, copy, colours), 9 fixed, 1 rejected (the "Th…" at the sheet edge is the trip screen behind the sheet corner).
+- [x] Categories list + editor (symbol and colour pickers) + move sheet; archive and unarchive with undo; "New category…" from the editor's More
+- [x] `CategorySuggester` (history, word list, then the on-device model after a pause; model behind a protocol), preselected until the owner picks
+- [x] Screens screenshotted and reviewed
 
 ## M6 — CSV import and export
 Acceptance: preview by trip with balances; fix/duplicate/to-import states; row editor; suggest categories with revert; one-write import; done summary; export all and per trip; Open in Delime; golden check passes on real files.

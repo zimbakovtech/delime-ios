@@ -6,6 +6,11 @@ struct SettingsView: View {
 
     var body: some View {
         List {
+            Section {
+                NavigationLink(value: Destination.categories) {
+                    Label("Categories", systemImage: "square.grid.2x2")
+                }
+            }
             #if DEBUG
             Section {
                 NavigationLink("Developer", value: Destination.debugMenu)

@@ -128,6 +128,15 @@
         }
       }
     },
+    "Accessories" : {
+
+    },
+    "Accommodation" : {
+
+    },
+    "Activities" : {
+
+    },
     "Add a rate for %@" : {
 
     },
@@ -167,16 +176,31 @@
     "Amount" : {
 
     },
+    "Another category already has that name." : {
+
+    },
+    "Apartment" : {
+
+    },
     "Archive" : {
 
     },
     "Archived" : {
 
     },
+    "Archived categories keep their purchases and don’t show when you add a purchase." : {
+
+    },
     "Archived · %@" : {
 
     },
+    "Audio" : {
+
+    },
     "Backup and data" : {
+
+    },
+    "Bakery" : {
 
     },
     "Balances" : {
@@ -185,10 +209,28 @@
     "Balances and the settle-up plan are in this currency. Each purchase can be in any currency." : {
 
     },
+    "Beach" : {
+
+    },
+    "Bike" : {
+
+    },
     "Blue" : {
 
     },
+    "Boat" : {
+
+    },
+    "Books" : {
+
+    },
     "Brown" : {
+
+    },
+    "Bus" : {
+
+    },
+    "Camping" : {
 
     },
     "Can't save yet: %@" : {
@@ -197,10 +239,25 @@
     "Cancel" : {
 
     },
+    "Car" : {
+
+    },
+    "Car rental" : {
+
+    },
+    "Card" : {
+
+    },
+    "Cash" : {
+
+    },
     "Cash, Revolut…" : {
 
     },
     "Categories" : {
+
+    },
+    "Categories are shared by all trips. Tap Edit to reorder them." : {
 
     },
     "Category" : {
@@ -221,7 +278,16 @@
     "Close" : {
 
     },
+    "Clothes" : {
+
+    },
+    "Coffee" : {
+
+    },
     "Colour" : {
+
+    },
+    "Computer" : {
 
     },
     "Couldn't add the photo" : {
@@ -263,6 +329,9 @@
     "Delete trip" : {
 
     },
+    "Delete “%@”" : {
+
+    },
     "Delete “%@”?" : {
 
     },
@@ -272,13 +341,31 @@
     "Delime couldn't open its data. Changes won't be saved. Restart the app." : {
 
     },
+    "Deliveries" : {
+
+    },
     "Developer" : {
+
+    },
+    "Devices" : {
+
+    },
+    "Doctor" : {
+
+    },
+    "Documents" : {
 
     },
     "Done" : {
 
     },
+    "Drinks" : {
+
+    },
     "Each person pays back the people they owe, netted only between the two." : {
+
+    },
+    "Edit category" : {
 
     },
     "Edit person" : {
@@ -288,6 +375,15 @@
 
     },
     "Edit trip" : {
+
+    },
+    "Education" : {
+
+    },
+    "Electric car" : {
+
+    },
+    "Electricity" : {
 
     },
     "End" : {
@@ -308,16 +404,82 @@
     "Exchange rates" : {
 
     },
+    "Family" : {
+
+    },
+    "Favorites" : {
+
+    },
+    "Ferry" : {
+
+    },
+    "First aid" : {
+
+    },
+    "Flights" : {
+
+    },
+    "Food & drink" : {
+
+    },
+    "Friends" : {
+
+    },
     "From other trips" : {
+
+    },
+    "Fuel" : {
+
+    },
+    "Furniture" : {
+
+    },
+    "Games" : {
+
+    },
+    "Garden" : {
+
+    },
+    "Gifts" : {
+
+    },
+    "Glasses" : {
 
     },
     "Green" : {
 
     },
+    "Groceries" : {
+
+    },
+    "Gym" : {
+
+    },
+    "Haircut" : {
+
+    },
     "Has receipt photos" : {
 
     },
+    "Health" : {
+
+    },
+    "Health & care" : {
+
+    },
+    "Heart" : {
+
+    },
+    "Heating" : {
+
+    },
     "History" : {
+
+    },
+    "Home" : {
+
+    },
+    "Home & bills" : {
 
     },
     "Household" : {
@@ -338,6 +500,12 @@
     "Indigo" : {
 
     },
+    "Internet" : {
+
+    },
+    "Lab tests" : {
+
+    },
     "Lime" : {
 
     },
@@ -354,10 +522,25 @@
         }
       }
     },
+    "Market" : {
+
+    },
+    "Money" : {
+
+    },
     "More" : {
 
     },
     "More categories" : {
+
+    },
+    "Move %@ to" : {
+
+    },
+    "Museum" : {
+
+    },
+    "Music" : {
 
     },
     "Name" : {
@@ -369,10 +552,19 @@
     "Name, note, category or person" : {
 
     },
+    "New category" : {
+
+    },
+    "New category…" : {
+
+    },
     "New purchase" : {
 
     },
     "New trip" : {
+
+    },
+    "No purchases" : {
 
     },
     "No purchases yet" : {
@@ -393,6 +585,9 @@
     "Other" : {
 
     },
+    "Outdoors" : {
+
+    },
     "Paid %@" : {
 
     },
@@ -408,6 +603,12 @@
     "Paid by: check the amounts" : {
 
     },
+    "Parking" : {
+
+    },
+    "Party" : {
+
+    },
     "Payment" : {
 
     },
@@ -420,13 +621,31 @@
     "Percentages add up to %@%%" : {
 
     },
+    "Personal care" : {
+
+    },
+    "Pets" : {
+
+    },
+    "Pharmacy" : {
+
+    },
+    "Phone" : {
+
+    },
     "Photo deleted" : {
+
+    },
+    "Photography" : {
 
     },
     "Pinch or double-tap to zoom" : {
 
     },
     "Pink" : {
+
+    },
+    "Public transport" : {
 
     },
     "Purchase" : {
@@ -469,10 +688,25 @@
     "Rename or change colour" : {
 
     },
+    "Rent" : {
+
+    },
+    "Repairs" : {
+
+    },
+    "Restaurant" : {
+
+    },
     "Restore a backup" : {
 
     },
     "Save" : {
+
+    },
+    "Scooter" : {
+
+    },
+    "Search symbols" : {
 
     },
     "Seed demo data" : {
@@ -490,10 +724,19 @@
     "Shares" : {
 
     },
+    "Shoes" : {
+
+    },
+    "Shopping" : {
+
+    },
     "Shows the keypad" : {
 
     },
     "Simplify debts" : {
+
+    },
+    "Snacks" : {
 
     },
     "Someone on this trip already has that name." : {
@@ -514,22 +757,43 @@
     "Split: check the numbers" : {
 
     },
+    "Sport" : {
+
+    },
     "Start" : {
 
     },
     "Start your first trip" : {
 
     },
+    "Subscriptions" : {
+
+    },
     "Suggested" : {
 
     },
+    "Swimming" : {
+
+    },
+    "Symbol" : {
+
+    },
+    "Tag" : {
+
+    },
     "Take photo" : {
+
+    },
+    "Takeaway" : {
 
     },
     "Tap + to add what was bought and who paid." : {
 
     },
     "Tap the amount to change it for a partial payment." : {
+
+    },
+    "Tea" : {
 
     },
     "Teal" : {
@@ -547,6 +811,9 @@
     "The rate is kept with this purchase. Changing rates in Settings later doesn't change it." : {
 
     },
+    "Then “%@” is deleted. You can undo it." : {
+
+    },
     "This deletes ^[%lld purchase](inflect: true), ^[%lld payment](inflect: true) and their receipt photos. It can’t be undone." : {
       "localizations" : {
         "en" : {
@@ -558,6 +825,9 @@
       }
     },
     "This trip was deleted" : {
+
+    },
+    "Tickets" : {
 
     },
     "To settle" : {
@@ -572,10 +842,22 @@
     "Touch and hold to clear" : {
 
     },
+    "Train" : {
+
+    },
+    "Transport" : {
+
+    },
+    "Travel" : {
+
+    },
     "Trip name" : {
 
     },
     "Trips" : {
+
+    },
+    "Trips & fun" : {
 
     },
     "Try another photo." : {
@@ -599,6 +881,15 @@
     "Vacation" : {
 
     },
+    "Vegetables" : {
+
+    },
+    "Water" : {
+
+    },
+    "Water bill" : {
+
+    },
     "What was it?" : {
 
     },
@@ -606,6 +897,12 @@
 
     },
     "Wipe data" : {
+
+    },
+    "Work" : {
+
+    },
+    "World" : {
 
     },
     "Yesterday" : {
@@ -617,19 +914,226 @@
     "^[%lld person](inflect: true)" : {
 
     },
+    "^[%lld purchase](inflect: true)" : {
+
+    },
     "^[%lld recorded payment](inflect: true)" : {
+
+    },
+    "abroad international" : {
+
+    },
+    "airplane plane travel" : {
+
+    },
+    "bag store" : {
+
+    },
+    "bandage injury" : {
+
+    },
+    "barber hairdresser salon" : {
+
+    },
+    "basket groceries produce" : {
+
+    },
+    "bicycle cycling" : {
+
+    },
+    "blood test" : {
+
+    },
+    "boat" : {
+
+    },
+    "bottle drinks" : {
+
+    },
+    "café cup saucer espresso" : {
+
+    },
+    "cake dessert sweets birthday" : {
+
+    },
+    "camera photo" : {
+
+    },
+    "clothing shirt fashion" : {
+
+    },
+    "coach transit" : {
+
+    },
+    "comb beauty hair grooming" : {
+
+    },
+    "concert" : {
+
+    },
+    "credit debit payment fees" : {
+
+    },
+    "dog cat vet animals" : {
+
+    },
+    "eating out food dinner lunch meal" : {
+
+    },
+    "ev charging" : {
+
+    },
+    "event celebration club" : {
+
+    },
+    "events concert museum entrance" : {
+
+    },
+    "fast food delivery takeout" : {
+
+    },
+    "fitness workout weights" : {
+
+    },
+    "flat rent building" : {
+
+    },
+    "gaming" : {
+
+    },
+    "garage" : {
+
+    },
+    "gas fire" : {
+
+    },
+    "gas petrol diesel station" : {
 
     },
     "gets back %@" : {
 
     },
+    "handbag purse" : {
+
+    },
+    "headphones music" : {
+
+    },
+    "health love charity" : {
+
+    },
+    "hiking tours walking" : {
+
+    },
+    "hotel stay bed apartment" : {
+
+    },
+    "house rent mortgage" : {
+
+    },
+    "iphone smartphone electronics" : {
+
+    },
+    "job business" : {
+
+    },
+    "key landlord lease deposit" : {
+
+    },
+    "kick electric" : {
+
+    },
+    "kids children" : {
+
+    },
+    "label custom" : {
+
+    },
+    "laptop electronics" : {
+
+    },
+    "maintenance tools" : {
+
+    },
+    "medical checkup" : {
+
+    },
+    "medical doctor" : {
+
+    },
+    "medicine pills" : {
+
+    },
+    "misc grid" : {
+
+    },
+    "mobile plan" : {
+
+    },
+    "money" : {
+
+    },
+    "mountain hiking ski" : {
+
+    },
+    "mug hot drink coffee" : {
+
+    },
+    "optician eyewear" : {
+
+    },
     "owes %@" : {
+
+    },
+    "package shipping post" : {
 
     },
     "paid back %@" : {
 
     },
+    "people social" : {
+
+    },
+    "plants nature" : {
+
+    },
+    "pool water park" : {
+
+    },
+    "popcorn treats cinema" : {
+
+    },
+    "power bills utilities energy" : {
+
+    },
+    "present birthday" : {
+
+    },
+    "produce fruit greens" : {
+
+    },
+    "rail railway" : {
+
+    },
+    "reading study" : {
+
+    },
     "received %@" : {
+
+    },
+    "recurring monthly" : {
+
+    },
+    "rent hire" : {
+
+    },
+    "running exercise fitness" : {
+
+    },
+    "sailing trip" : {
+
+    },
+    "school university tuition courses" : {
 
     },
     "settled" : {
@@ -644,7 +1148,49 @@
     "shares" : {
 
     },
+    "sights culture" : {
+
+    },
+    "sneakers footwear" : {
+
+    },
+    "sofa couch" : {
+
+    },
     "spent" : {
+
+    },
+    "star special" : {
+
+    },
+    "suitcase luggage trip" : {
+
+    },
+    "sunbeds holiday summer" : {
+
+    },
+    "supermarket food market" : {
+
+    },
+    "tent campsite" : {
+
+    },
+    "tram bus metro transit" : {
+
+    },
+    "utilities" : {
+
+    },
+    "vehicle auto drive" : {
+
+    },
+    "visa paperwork fees" : {
+
+    },
+    "wifi broadband" : {
+
+    },
+    "wine bar alcohol beer" : {
 
     },
     "· %@" : {

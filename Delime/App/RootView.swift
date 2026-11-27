@@ -72,7 +72,7 @@ struct DestinationView: View {
         case .trip(let id): TripScreen(tripID: id)
         case .people(let id): PeopleView(tripID: id)
         case .settle(let id): SettleUpView(tripID: id)
-        case .categories: Text("Categories")
+        case .categories: CategoriesView()
         case .exchangeRates: Text("Exchange rates")
         case .backup: Text("Backup and data")
         case .debugMenu:

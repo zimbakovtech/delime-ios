@@ -51,13 +51,14 @@ private struct PurchaseEditor: View {
     @State private var finished = false
     @State private var saves = 0
     @State private var undo: UndoItem?
+    @State private var suggestion: UUID?
     @FocusState private var focus: PurchaseEditorField?
     @Environment(\.dynamicTypeSize) private var typeSize
 
     init(trip: Trip, purchase: Purchase?, prefill: PurchaseForm?) {
         self.trip = trip
         self.purchase = purchase
-        let start: PurchaseForm
+        var start: PurchaseForm
         if let purchase {
             start = PurchaseForm(purchase)
         } else {
@@ -75,6 +76,9 @@ private struct PurchaseEditor: View {
             }
             start = form
         }
+        #if DEBUG
+        if purchase == nil, DebugLaunch.state == "suggest" { start.amountText = "45"; start.name = "Бензин" }
+        #endif
         _initial = State(initialValue: start)
         let saved = prefill == nil ? Drafts.shared.purchases[Drafts.purchaseKey(trip: trip.id, purchase: purchase?.id)] : nil
         _form = State(initialValue: saved ?? start)
@@ -95,7 +99,7 @@ private struct PurchaseEditor: View {
                         .focused($focus, equals: .name)
                         .textInputAutocapitalization(.sentences)
                         .submitLabel(.done)
-                    CategoryRow(selection: $form.categoryID, picked: $form.categoryPicked, showsMore: $picksCategory)
+                    CategoryRow(selection: $form.categoryID, picked: $form.categoryPicked, showsMore: $picksCategory, suggestion: suggestion)
                 }
                 PaidBySection(form: $form, trip: trip, focus: $focus)
                 SplitSection(form: $form, trip: trip, context: tripContext, focus: $focus)
@@ -127,6 +131,7 @@ private struct PurchaseEditor: View {
             .sensoryFeedback(.success, trigger: saves)
             .undoToast($undo)
             .onDisappear(perform: keepDraft)
+            .task(id: form.name) { await suggestCategory() }
         }
         .presentationDetents([.large])
     }
@@ -276,6 +281,25 @@ private struct PurchaseEditor: View {
         case .splitUnreadable: String(localized: "Split: check the numbers")
         case .percentTotal(let bp): String(localized: "Percentages add up to \(PurchaseForm.percentText(bp))%")
         }
+    }
+
+    // MARK: - Category suggestion
+
+    /// History and the word list right away, the model after a pause in typing; preselected only
+    /// while the owner hasn't picked a category (SPEC §5.6).
+    private func suggestCategory() async {
+        let name = form.name.trimmed
+        guard !name.isEmpty else { return suggestion = nil }
+        let suggester = CategorySuggester(context: context)
+        var found = suggester.quickSuggestion(for: name)
+        if found == nil {
+            try? await Task.sleep(for: .milliseconds(600))
+            guard !Task.isCancelled else { return }
+            found = await suggester.suggestion(for: name)
+            guard !Task.isCancelled else { return }
+        }
+        suggestion = found?.id
+        if !form.categoryPicked, let found { form.categoryID = found.id }
     }
 
     // MARK: - Save
