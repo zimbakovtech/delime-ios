@@ -104,6 +104,8 @@ Acceptance: the owner's trip tasks are quicker and harder to get wrong; every ch
 - [x] Purchase editor: "Paid by" and "Split" menu rows under the amount, in view above the keypad (DECISIONS #76–77); screens shot (ux-purchase, ux-editPurchase) and reviewed
 - [x] Person breakdown from People and Settle up, with the sum spelled out and Share as text (#78, #81) — `ShareTextTests` (parts add up to paid and share for every person, the sum with paid back and received, a person's text)
 - [x] Settle up: Share the plan and balances as text, compact plan rows, "Record a different payment", History rows (#79–80) — `ShareTextTests` (plan text, settled trip); screens shot (ux-person, ux-people, ux-settle, ux-recordPayment, ux-history) and reviewed
+- [x] Trip: plan lines under "to settle"; rows say who shares a purchase when it isn't everyone (#82–83) — `ShareTextTests.splitHintNamesWhoSharesItWhenItIsNotEveryone`
+- [x] New trip: People after the name with "Same people as…"; trips list with "to settle" in one place (#84–85); screens shot (ux-trip, ux-trips, ux-newTrip) and reviewed
 
 ## Blockers
 - None.

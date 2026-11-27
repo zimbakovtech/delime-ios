@@ -24,6 +24,7 @@ private struct TripEditorForm: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(Router.self) private var router
     @Query private var allPeople: [Person]
+    @Query(sort: \Trip.updatedAt, order: .reverse) private var allTrips: [Trip]
     @State private var draft: TripEditorDraft
     @State private var initial: TripEditorDraft
     @State private var picksCurrency = false
@@ -64,6 +65,8 @@ private struct TripEditorForm: View {
                         }
                     }
                 }
+                // People right after the name: a trip can't take a purchase without them.
+                if trip == nil { peopleSection }
                 currencySection
                 Section {
                     Toggle("Dates", isOn: $draft.hasDates.animation(.snappy))
@@ -75,7 +78,6 @@ private struct TripEditorForm: View {
                 Section("Colour") {
                     PaletteColorPicker(selection: $draft.trip.colorIndex)
                 }
-                if trip == nil { peopleSection }
             }
             .navigationTitle(trip == nil ? "New trip" : "Edit trip")
             .navigationBarTitleDisplayMode(.inline)
@@ -136,6 +138,22 @@ private struct TripEditorForm: View {
 
     @ViewBuilder private var peopleSection: some View {
         Section {
+            // The usual group in one tap.
+            let groups = allTrips.filter { !$0.people.isEmpty }.prefix(3)
+            if !groups.isEmpty {
+                Menu {
+                    ForEach(groups) { group in
+                        Button {
+                            for person in group.sortedPeople { addPerson(person.name) }
+                        } label: {
+                            Text(group.name)
+                            Text(group.sortedPeople.map(\.name).formatted(.list(type: .and)))
+                        }
+                    }
+                } label: {
+                    Label("Same people as…", systemImage: "person.2")
+                }
+            }
             ForEach(draft.people, id: \.self) { name in
                 Text(name)
             }

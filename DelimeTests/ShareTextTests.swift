@@ -3,7 +3,7 @@ import Foundation
 import Testing
 @testable import Delime
 
-/// A person's breakdown and the text shared to the group chat.
+/// A person's breakdown, the purchase row's split hint and the text shared to the group chat.
 @MainActor @Suite(.serialized) struct ShareTextTests {
     private let locale = Locale(identifier: "en_US")
 
@@ -72,5 +72,21 @@ import Testing
         #expect(text.contains("Share €45.00\n"))
         #expect(text.contains("Boat · "))
         #expect(text.contains("Payments\nEva paid Ana · €20.00"))
+    }
+
+    @Test func splitHintNamesWhoSharesItWhenItIsNotEveryone() throws {
+        let ledger = try makeLedger()
+        let trip = try ledger.addTrip(.init(name: "Trip", currencyCode: "EUR"))
+        let p = try ["Ana", "Marko", "Eva", "Ivan"].map { try ledger.addPerson(named: $0, to: trip) }
+        func hint(_ splits: [Person]) throws -> String? {
+            let each = Int64(1200 / splits.count)
+            return try ledger.addPurchase(draft(eur(1200), payers: [(p[0], 1200)], splits: splits.map { ($0, each) }), to: trip).splitText(in: trip)
+        }
+        #expect(try hint(p) == nil)
+        #expect(try hint([p[0], p[1], p[2]]) == "not Ivan")
+        #expect(try hint([p[0], p[2]]) == "for Ana and Eva")
+        #expect(try hint([p[1]]) == "for Marko")
+        try ledger.addPerson(named: "Sara", to: trip)
+        #expect(try hint([p[0], p[1], p[2]]) == "for 3 of 5")
     }
 }

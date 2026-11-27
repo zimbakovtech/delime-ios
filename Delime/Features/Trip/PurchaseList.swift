@@ -34,6 +34,19 @@ extension Purchase {
         if names.count == 1 { return String(localized: "\(first) paid") }
         return inflected("\(first) and ^[\(names.count - 1) other](inflect: true) paid")
     }
+
+    /// Who shares it when it isn't everyone on the trip: "not Eva", "for Ana and Eva", "for 3 of 5".
+    /// Nil when everyone shares it, the usual case.
+    func splitText(in trip: Trip) -> String? {
+        let ids = Set(splits.map(\.personID))
+        let people = trip.sortedPeople
+        guard !ids.isEmpty, people.contains(where: { !ids.contains($0.id) }) else { return nil }
+        let inSplit = people.filter { ids.contains($0.id) }
+        let left = people.filter { !ids.contains($0.id) }
+        if left.count == 1, people.count > 2 { return String(localized: "not \(left[0].name)") }
+        if inSplit.count <= 2 { return String(localized: "for \(inSplit.map(\.name).formatted(.list(type: .and)))") }
+        return String(localized: "for \(inSplit.count) of \(people.count)")
+    }
 }
 
 struct DayHeader: View {
@@ -98,7 +111,7 @@ struct PurchaseRow: View {
 
     private var subtitle: some View {
         HStack(spacing: Spacing.xs) {
-            Text(purchase.paidByText(in: trip))
+            Text([purchase.paidByText(in: trip), purchase.splitText(in: trip)].compactMap { $0 }.joined(separator: " · "))
             if !purchase.receipts.isEmpty {
                 Image(systemName: "doc.text.image")
                     .accessibilityLabel(Text("Has receipt photos"))

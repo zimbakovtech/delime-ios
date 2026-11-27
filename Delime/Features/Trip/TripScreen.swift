@@ -159,9 +159,30 @@ struct TripSummarySection: View {
                     .lineLimit(1)
                     .minimumScaleFactor(0.5)
                 HomeValueText(money: toSettle)
+                planLines.padding(.top, Spacing.s)
             }
             .padding(.vertical, Spacing.xs)
             .accessibilityElement(children: .combine)
+        }
+    }
+
+    /// Who pays whom, so the answer is on the trip without opening Settle up: three lines at most.
+    /// At accessibility sizes, where each line takes three, the number of payments.
+    @ViewBuilder private var planLines: some View {
+        let plan = trip.plan
+        if typeSize.isAccessibilitySize {
+            Text(inflected("^[\(plan.count) payment](inflect: true) to settle up")).font(.subheadline)
+        } else {
+            VStack(alignment: .leading, spacing: Spacing.xs) {
+                ForEach(plan.prefix(3), id: \.self) { transfer in
+                    let amount = MoneyText.string(Money(minorUnits: transfer.amountMinor, currency: trip.currencyCode))
+                    Text("\(trip.person(transfer.from)?.name ?? "") pays \(trip.person(transfer.to)?.name ?? "") \(Text(amount).monospacedDigit())")
+                }
+                if plan.count > 3 {
+                    Text("and \(plan.count - 3) more").foregroundStyle(.secondary)
+                }
+            }
+            .font(.subheadline)
         }
     }
 

@@ -116,43 +116,54 @@ struct TripRow: View {
             if typeSize.isAccessibilitySize {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(trip.name)
-                    Text(details).font(.subheadline).foregroundStyle(.secondary)
-                    MoneyText(trip.total)
-                    settleText.font(.subheadline)
+                    settle.font(.subheadline)
+                    ForEach(details, id: \.self) { Text($0) }
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
                 }
             } else {
                 VStack(alignment: .leading, spacing: 2) {
-                    HStack(alignment: .firstTextBaseline, spacing: Spacing.s) {
-                        Text(trip.name)
-                        Spacer(minLength: Spacing.s)
-                        MoneyText(trip.total).fixedSize()
-                    }
-                    // Details and what's left on one line while they fit, else on two.
+                    Text(trip.name)
+                    // One line while it fits, else broken between the parts, never inside one.
                     ViewThatFits(in: .horizontal) {
-                        HStack(alignment: .firstTextBaseline, spacing: Spacing.s) {
-                            Text(details).foregroundStyle(.secondary).lineLimit(1)
-                            Spacer(minLength: Spacing.s)
-                            settleText
+                        Text(details.joined(separator: " · ")).lineLimit(1)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(details.dropLast().joined(separator: " · ")).lineLimit(1)
+                            if let last = details.last, details.count > 1 { Text(last) }
                         }
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(details).foregroundStyle(.secondary)
-                            settleText
+                            ForEach(details, id: \.self) { Text($0) }
                         }
                     }
                     .font(.subheadline)
+                    .foregroundStyle(.secondary)
                 }
+                Spacer(minLength: Spacing.s)
+                // What's left to settle always in the same place, the trip screen's first number.
+                VStack(alignment: .trailing, spacing: 2) {
+                    let toSettle = trip.toSettle
+                    if toSettle.isZero {
+                        Text("Settled").font(.subheadline).foregroundStyle(.secondary)
+                    } else {
+                        MoneyText(toSettle)
+                        Text("to settle").font(.subheadline).foregroundStyle(.secondary)
+                    }
+                }
+                .fixedSize()
             }
         }
         .padding(.vertical, 2)
         .accessibilityElement(children: .combine)
     }
 
-    private var details: String {
+    /// "22–26 Nov 2026", "4 people", "852,90 € spent".
+    private var details: [String] {
         let people = inflected("^[\(trip.people.count) person](inflect: true)")
-        return [trip.datesText, people].compactMap { $0 }.joined(separator: " · ")
+        let spent = trip.purchases.isEmpty ? nil : String(localized: "\(MoneyText.string(trip.total)) spent")
+        return [trip.datesText, people, spent].compactMap { $0 }
     }
 
-    @ViewBuilder private var settleText: some View {
+    @ViewBuilder private var settle: some View {
         let toSettle = trip.toSettle
         if toSettle.isZero {
             Text("Settled").foregroundStyle(.secondary)

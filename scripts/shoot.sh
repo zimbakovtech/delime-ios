@@ -20,6 +20,7 @@ for mode in ${=DELIME_SHOT_MODES:-light dark ax5}; do
     dark)  xcrun simctl ui "$SIM" appearance dark;  xcrun simctl ui "$SIM" content_size large ;;
     ax5)   xcrun simctl ui "$SIM" appearance light; xcrun simctl ui "$SIM" content_size accessibility-extra-extra-extra-large ;;
   esac
+  sleep 1 # let the appearance and text size settle before launching
   xcrun simctl terminate "$SIM" dev.zimbakov.delime 2> /dev/null || true
   xcrun simctl launch "$SIM" dev.zimbakov.delime -DelimeDemoData YES -DelimeSkipLock YES -DelimeRoute "$route" "$@" > /dev/null
   sleep "${DELIME_SHOT_DELAY:-3}"

@@ -1220,6 +1220,9 @@
     "Rows without a trip" : {
 
     },
+    "Same people as…" : {
+
+    },
     "Save" : {
 
     },
@@ -1578,6 +1581,9 @@
     "You can add more people later." : {
 
     },
+    "^[%lld payment](inflect: true) to settle up" : {
+
+    },
     "^[%lld person](inflect: true)" : {
 
     },
@@ -1636,6 +1642,9 @@
 
     },
     "airplane plane travel" : {
+
+    },
+    "and %lld more" : {
 
     },
     "bag store" : {
@@ -1709,6 +1718,19 @@
     },
     "flat rent building" : {
 
+    },
+    "for %@" : {
+
+    },
+    "for %lld of %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "for %1$lld of %2$lld"
+          }
+        }
+      }
     },
     "gaming" : {
 
@@ -1789,6 +1811,9 @@
 
     },
     "mug hot drink coffee" : {
+
+    },
+    "not %@" : {
 
     },
     "optician eyewear" : {
@@ -1888,6 +1913,9 @@
 
     },
     "tent campsite" : {
+
+    },
+    "to settle" : {
 
     },
     "tram bus metro transit" : {
