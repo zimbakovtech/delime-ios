@@ -1,0 +1,12 @@
+BILLA
+Mariahilfer Str. 55, 1060 Wien
+EUR
+Semmel 6 x 0,35          2,10
+Milch 3,5% 1l            1,49
+Käse Gouda               3,29
+Mineralwasser 1,5l       0,69
+SUMME EUR                7,57
+BAR EUR                 10,00
+RÜCKGELD EUR             2,43
+MwSt 10%   6,88  0,69
+15.08.2026 09:12 Kasse 3

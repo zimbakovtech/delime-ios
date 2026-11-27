@@ -1,7 +1,117 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "%@. Undo available." : {
 
+    },
+    "Add purchase" : {
+
+    },
+    "Amber" : {
+
+    },
+    "Backup and data" : {
+
+    },
+    "Blue" : {
+
+    },
+    "Brown" : {
+
+    },
+    "Categories" : {
+
+    },
+    "Couldn't save" : {
+
+    },
+    "Cyan" : {
+
+    },
+    "Delime couldn't open its data. Changes won't be saved. Restart the app." : {
+
+    },
+    "Developer" : {
+
+    },
+    "Done" : {
+
+    },
+    "Exchange rates" : {
+
+    },
+    "Green" : {
+
+    },
+    "Import" : {
+
+    },
+    "Indigo" : {
+
+    },
+    "Lime" : {
+
+    },
+    "Nothing was changed. Try again." : {
+
+    },
+    "OK" : {
+
+    },
+    "Orange" : {
+
+    },
+    "Payment" : {
+
+    },
+    "Pink" : {
+
+    },
+    "Purchase" : {
+
+    },
+    "Purple" : {
+
+    },
+    "Red" : {
+
+    },
+    "Seed demo data" : {
+
+    },
+    "Settings" : {
+
+    },
+    "Start your first trip" : {
+
+    },
+    "Teal" : {
+
+    },
+    "Trip" : {
+
+    },
+    "Trip editor" : {
+
+    },
+    "Trips" : {
+
+    },
+    "Undo" : {
+
+    },
+    "Wipe data" : {
+
+    },
+    "gets back %@" : {
+
+    },
+    "owes %@" : {
+
+    },
+    "settled" : {
+
+    }
   },
   "version" : "1.0"
 }

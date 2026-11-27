@@ -21,17 +21,18 @@ Evidence: `scripts/check.sh` green (1 + 1 tests, 0 warnings), app launched on iP
 
 ## M1 — DelimeCore, models, Ledger, shell
 Acceptance: all required DelimeCore tests below pass; models and Ledger covered by app tests on an in-memory container; demo data seeds; the shell launches on every route; 0 warnings.
-- [ ] `Money`, `CurrencyInfo` (MKD 0 digits), `MoneyFormatting`, `AmountParser` (Tally's cases + receipt formats), `CurrencyConverter` (half away from zero; JPY, KWD, MKD)
-- [ ] `SplitMath` (equal, exact, percent bp, shares; ported Flutter tests), trip-currency allocation by largest remainder (balances sum to zero)
-- [ ] `SettlementService`: balances with payments, simplified plan (Flutter tests, README example → "Amy pays John €2.50", "Eve pays Marc €2.50"), direct plan, recorded payments, simplify/mark/delete logic from `app_state_test`
-- [ ] `DelimeCSV` reader and writer (quoting, semicolons, BOM, three date forms, equal shorthand, every fix reason, trip-column precedence, round trip incl. empty trip and idle person)
-- [ ] `ImportPlanner` (grouping, people, duplicates, preview balances, split-mode inference)
-- [ ] `BackupDocument` (round trip, refuses newer and non-Delime, embedded and folder receipts), `AutoBackupPolicy` (Tally's retention cases)
-- [ ] `CategoryMatcher` (normalization Latin/Cyrillic/diacritics, history ranking, word list ~150)
-- [ ] `ReceiptTextParser` (≥ 15 OCR fixtures: Macedonian, Greek, Austrian, Slovak)
-- [ ] Golden import check on `imports/` (skipped when the files are absent)
-- [ ] SwiftData models, container, `Ledger` (all writes, failed-save handling), `Settings`, built-in categories
-- [ ] DEBUG seeder (3 trips), launch arguments, `AppRoute`, app shell (NavigationStack, Trips root, Settings), DesignSystem basics (tokens, palette, `MoneyText`, `CategoryBadge`, `PersonAvatar`, `BalanceText`, `UndoToast`, `FloatingAddButton`, `SaveErrorAlert`)
+Evidence: 102 DelimeCore tests (17 receipt fixtures), golden check green on the real Android CSV (4 trips, every person's paid/share/net to the cent), 10 app tests, 0 warnings, shell launched with demo data.
+- [x] `Money`, `CurrencyInfo` (MKD 0 digits), `MoneyFormatting`, `AmountParser` (Tally's cases + receipt formats), `CurrencyConverter` + `RateTable` (half away from zero; JPY, KWD, MKD)
+- [x] `SplitMath` (equal, exact, percent bp, shares; ported Flutter tests), trip-currency allocation by largest remainder (balances sum to zero)
+- [x] `SettlementService`: balances with payments, simplified plan (Flutter tests, README example → "Amy pays John €2.50", "Eve pays Marc €2.50"), direct plan, recorded payments, simplify/mark/delete logic from `app_state_test`
+- [x] `DelimeCSV` reader and writer (quoting, semicolons, BOM, three date forms, equal shorthand, every fix reason, trip-column precedence, round trip incl. empty trip and idle person)
+- [x] `ImportPlanner` (grouping, people, duplicates, preview balances, split-mode inference)
+- [x] `BackupDocument` (round trip, refuses newer and non-Delime, embedded and folder receipts), `AutoBackupPolicy` (Tally's retention cases, background rule, receipt pruning)
+- [x] `CategoryMatcher` (normalization Latin/Cyrillic/diacritics, history ranking, word list of 150+ terms)
+- [x] `ReceiptTextParser` (17 OCR fixtures: Macedonian, Greek, Austrian, Slovak)
+- [x] Golden import check on `imports/` (skipped when the files are absent)
+- [x] SwiftData models, container, `Ledger` (all writes, rollback on a failed save), `Settings`, built-in categories, receipt file store
+- [x] DEBUG seeder (3 trips), launch arguments, `AppRoute`, app shell (NavigationStack, Trips root, Settings sheet), DesignSystem basics (tokens, palette, `MoneyText`, `BalanceText`, `CategoryBadge`, `PersonAvatar`, `UndoToast`, `FloatingAddButton`, save error alert)
 
 ## M2 — Trips and people
 Acceptance: create/edit/archive/unarchive/delete (asks) a trip; currency locked once used; rows show dates, people, total, to settle; empty state; people add (suggested names), rename, colour, delete blocked with names; screenshots reviewed.
@@ -62,7 +63,7 @@ Acceptance: categories CRUD, reorder, archive, delete-in-use moves purchases (un
 Acceptance: preview by trip with balances; fix/duplicate/to-import states; row editor; suggest categories with revert; one-write import; done summary; export all and per trip; Open in Delime; golden check passes on real files.
 - [ ] Import flow (picker, open-in, preview, row editor, suggestions, import, done, errors)
 - [ ] Export CSV (all trips, one trip) via share sheet
-- [ ] Golden check on the real Android files
+- [x] Golden check on the real Android files (passes since M1; re-run after import changes)
 - [ ] Screens screenshotted and reviewed
 
 ## M7 — Backup

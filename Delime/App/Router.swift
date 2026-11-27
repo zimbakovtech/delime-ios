@@ -1,0 +1,81 @@
+import Observation
+import SwiftData
+import SwiftUI
+
+/// App-wide navigation state. Launch routes and opened files go through `open(_:)`.
+@MainActor @Observable
+final class Router {
+    static let shared = Router()
+
+    enum Sheet: Identifiable, Hashable {
+        case settings
+        case tripEditor(UUID?)
+        /// Add (nil purchase) or edit a purchase in a trip.
+        case purchase(trip: UUID, purchase: UUID?)
+        case importFile(URL?)
+        var id: Self { self }
+    }
+
+    var path: [Destination] = []
+    var settingsPath: [Destination] = []
+    var sheet: Sheet?
+    /// The pending undo for the last delete, shown as a toast.
+    var undo: UndoItem?
+
+    func open(_ route: AppRoute) {
+        let trip = firstTrip
+        switch route {
+        case .trips: show([])
+        case .trip: show(trip.map { [.trip($0)] } ?? [])
+        case .people: show(trip.map { [.trip($0), .people($0)] } ?? [])
+        case .settle, .history, .markPaid: show(trip.map { [.trip($0), .settle($0)] } ?? [])
+        case .newTrip: sheet = .tripEditor(nil)
+        case .editTrip: sheet = trip.map { .tripEditor($0) }
+        case .purchase, .scan: if let trip { show([.trip(trip)]); sheet = .purchase(trip: trip, purchase: nil) }
+        case .editPurchase, .receipt:
+            if let trip { show([.trip(trip)]); sheet = .purchase(trip: trip, purchase: firstPurchase(in: trip)) }
+        case .settings: openSettings([])
+        case .categories, .newCategory: openSettings([.categories])
+        case .rates: openSettings([.exchangeRates])
+        case .backup: openSettings([.backup])
+        case .importFile: sheet = .importFile(nil)
+        case .lock: break
+        #if DEBUG
+        case .debug: openSettings([.debugMenu])
+        #else
+        case .debug: break
+        #endif
+        }
+    }
+
+    /// A CSV opened from Files or the share sheet: Import with that file.
+    func open(url: URL) {
+        guard url.isFileURL else { return }
+        path = []
+        sheet = .importFile(url)
+    }
+
+    private func show(_ path: [Destination]) {
+        sheet = nil
+        self.path = path
+    }
+
+    private func openSettings(_ path: [Destination]) {
+        settingsPath = path
+        sheet = .settings
+    }
+
+    private var firstTrip: UUID? {
+        let context = DelimeContainer.shared.mainContext
+        var descriptor = FetchDescriptor<Trip>(predicate: #Predicate { !$0.isArchived }, sortBy: [SortDescriptor(\.updatedAt, order: .reverse)])
+        descriptor.fetchLimit = 1
+        return (try? context.fetch(descriptor))?.first?.id
+    }
+
+    private func firstPurchase(in tripID: UUID) -> UUID? {
+        let context = DelimeContainer.shared.mainContext
+        let trip = try? context.fetch(FetchDescriptor<Trip>(predicate: #Predicate { $0.id == tripID })).first
+        let purchases = trip?.purchases.sorted { $0.date > $1.date } ?? []
+        return (purchases.first { !$0.receipts.isEmpty } ?? purchases.first)?.id
+    }
+}

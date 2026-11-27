@@ -1,0 +1,69 @@
+import DelimeCore
+import SwiftUI
+
+/// Any amount on screen, in monospaced digits. With `showsHome`, a trip-currency amount gets its
+/// home-currency value beside it at today's typed rate ("€84.00 · 5.166 ден"), when the trip's
+/// currency differs from home and "Show home currency" is on.
+struct MoneyText: View {
+    private let money: Money
+    private let showsHome: Bool
+    @Environment(\.locale) private var locale
+    @AppStorage(Settings.Key.showHomeCurrency) private var showHomeCurrency = true
+    @AppStorage(Settings.Key.homeCurrency) private var homeCurrency = CurrencyInfo.defaultHome
+
+    init(_ money: Money, showsHome: Bool = false) {
+        self.money = money
+        self.showsHome = showsHome
+    }
+
+    var body: some View {
+        Text(text).monospacedDigit()
+    }
+
+    private var text: String {
+        let main = money.formatted(locale: locale)
+        guard showsHome, let home = homeValue else { return main }
+        return main + " · " + home.formatted(locale: locale)
+    }
+
+    private var homeValue: Money? {
+        guard showHomeCurrency, money.currency != homeCurrency else { return nil }
+        return Settings.rateTable.inHome(money)
+    }
+}
+
+/// A balance in words and colour, never colour alone: "gets back €12.00", "owes €8.50", "settled".
+struct BalanceText: View {
+    let net: Money
+    var showsHome = false
+
+    var body: some View {
+        Group {
+            if net.minorUnits > 0 {
+                Text("gets back \(Text(MoneyText.string(net)))").foregroundStyle(.green)
+            } else if net.minorUnits < 0 {
+                Text("owes \(Text(MoneyText.string(-net)))").foregroundStyle(.red)
+            } else {
+                Text("settled").foregroundStyle(.secondary)
+            }
+        }
+        .monospacedDigit()
+    }
+}
+
+extension MoneyText {
+    /// The formatted string, for text that embeds an amount.
+    static func string(_ money: Money, locale: Locale = .current) -> String {
+        money.formatted(locale: locale)
+    }
+}
+
+#Preview {
+    VStack(alignment: .leading, spacing: Spacing.s) {
+        MoneyText(Money(minorUnits: 8400, currency: "EUR"), showsHome: true)
+        MoneyText(Money(minorUnits: 1230, currency: "MKD"))
+        BalanceText(net: Money(minorUnits: 1200, currency: "EUR"))
+        BalanceText(net: Money(minorUnits: -850, currency: "EUR"))
+        BalanceText(net: Money(minorUnits: 0, currency: "EUR"))
+    }
+}

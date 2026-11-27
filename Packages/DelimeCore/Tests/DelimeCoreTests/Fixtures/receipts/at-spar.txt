@@ -1,0 +1,9 @@
+SPAR
+Salzburg Getreidegasse
+Bananen               1,89
+Brot Vollkorn         3,49
+Apfelsaft             2,19
+Zwischensumme         7,57
+Summe                 7,57
+Bankomat              7,57
+16.08.2026 17:44

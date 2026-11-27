@@ -1,0 +1,10 @@
+trip,trip_type,trip_start,trip_end,trip_currency,trip_status,kind,date,name,category,amount,currency,rate,paid_by,split,note
+"Thassos, Greece",vacation,2026-09-09,2026-09-13,EUR,active,trip,,,,,,,,,
+"Thassos, Greece",,,,,,person,,Ana,,,,,,,
+"Thassos, Greece",,,,,,person,,Marko,,,,,,,
+"Thassos, Greece",,,,,,person,,Eva,,,,,,,
+"Thassos, Greece",,,,,,person,,Ivan,,,,,,,
+"Thassos, Greece",,,,,,purchase,2026-09-09 12:20,Gas,Transport,90.00,EUR,,Marko,Ana=22.50; Marko=22.50; Eva=22.50; Ivan=22.50,
+"Thassos, Greece",,,,,,purchase,2026-09-10 21:05,Dinner,Food,61.00,EUR,,Eva=40.00; Ivan=21.00,Ana; Marko; Eva; Ivan,
+"Thassos, Greece",,,,,,purchase,2026-09-11 10:40,Kafe,Drinks,1230,MKD,0.01626,Ana,Ana; Marko,
+"Thassos, Greece",,,,,,settlement,2026-09-15 10:02,,,32.27,EUR,,Eva,Marko,cash
