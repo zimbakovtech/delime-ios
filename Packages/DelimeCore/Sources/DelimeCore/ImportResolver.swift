@@ -25,6 +25,20 @@ public struct ImportedPurchase: Hashable, Sendable {
     /// Equal when the split is exactly the equal split among those people (any order), else exact.
     public var splitMode: SplitMode
     public var note: String
+
+    public init(date: Date, name: String, category: String, amount: Money, rate: Decimal?, tripAmountMinor: Int64,
+                payers: [NamedAmount], splits: [NamedAmount], splitMode: SplitMode, note: String) {
+        self.date = date
+        self.name = name
+        self.category = category
+        self.amount = amount
+        self.rate = rate
+        self.tripAmountMinor = tripAmountMinor
+        self.payers = payers
+        self.splits = splits
+        self.splitMode = splitMode
+        self.note = note
+    }
 }
 
 public struct ImportedPayment: Hashable, Sendable {
@@ -36,6 +50,16 @@ public struct ImportedPayment: Hashable, Sendable {
     public var from: String
     public var to: String
     public var note: String
+
+    public init(date: Date, amount: Money, rate: Decimal?, tripAmountMinor: Int64, from: String, to: String, note: String) {
+        self.date = date
+        self.amount = amount
+        self.rate = rate
+        self.tripAmountMinor = tripAmountMinor
+        self.from = from
+        self.to = to
+        self.note = note
+    }
 }
 
 public enum ResolvedEntry: Hashable, Sendable {

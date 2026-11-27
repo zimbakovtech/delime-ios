@@ -54,7 +54,7 @@ struct BalanceText: View {
 
 extension MoneyText {
     /// The formatted string, for text that embeds an amount.
-    static func string(_ money: Money, locale: Locale = .current) -> String {
+    nonisolated static func string(_ money: Money, locale: Locale = .current) -> String {
         money.formatted(locale: locale)
     }
 }

@@ -47,6 +47,12 @@
         }
       }
     },
+    "%@ has deni: MKD amounts are whole denars" : {
+
+    },
+    "%@ has fewer decimals" : {
+
+    },
     "%@ is in %@. Take them out of those first." : {
       "localizations" : {
         "en" : {
@@ -109,13 +115,42 @@
         }
       }
     },
+    "%@, %lld already in Delime" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, %2$lld already in Delime"
+          }
+        }
+      }
+    },
+    "%@, all already in Delime" : {
+
+    },
     "%@. Undo available." : {
 
     },
     "0" : {
 
     },
+    "1 %@ in %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "1 %1$@ in %2$@"
+          }
+        }
+      }
+    },
+    "A Delime CSV file has one row per trip, person, purchase or payment. Nothing is saved until you tap Import." : {
+
+    },
     "A partial payment. The rest stays in the plan." : {
+
+    },
+    "A payment needs one payer and one receiver" : {
 
     },
     "About %@ each; the first get the extra %@" : {
@@ -164,16 +199,25 @@
     "Add the people on this trip" : {
 
     },
+    "Adds to this trip in Delime" : {
+
+    },
     "Adds up to %@%%" : {
 
     },
     "All currencies" : {
 
     },
+    "Already in Delime" : {
+
+    },
     "Amber" : {
 
     },
     "Amount" : {
+
+    },
+    "Amounts use a dot for decimals." : {
 
     },
     "Another category already has that name." : {
@@ -263,6 +307,12 @@
     "Category" : {
 
     },
+    "Category: %@" : {
+
+    },
+    "Choose a file" : {
+
+    },
     "Choose photos" : {
 
     },
@@ -285,6 +335,9 @@
 
     },
     "Colour" : {
+
+    },
+    "Compare each person’s balance with the old app before you import." : {
 
     },
     "Computer" : {
@@ -404,6 +457,9 @@
     "Exchange rates" : {
 
     },
+    "Export CSV" : {
+
+    },
     "Family" : {
 
     },
@@ -420,6 +476,9 @@
 
     },
     "Food & drink" : {
+
+    },
+    "For example:" : {
 
     },
     "Friends" : {
@@ -488,7 +547,13 @@
     "Import" : {
 
     },
+    "Import CSV" : {
+
+    },
     "Import from CSV" : {
+
+    },
+    "Import the CSV test fixture" : {
 
     },
     "In %@" : {
@@ -503,10 +568,22 @@
     "Internet" : {
 
     },
+    "Into ^[%lld trip](inflect: true)" : {
+
+    },
+    "Keep Other" : {
+
+    },
+    "Kind" : {
+
+    },
     "Lab tests" : {
 
     },
     "Lime" : {
+
+    },
+    "MKD amounts are whole denars" : {
 
     },
     "Mark as paid" : {
@@ -552,6 +629,12 @@
     "Name, note, category or person" : {
 
     },
+    "Names with amounts (Ana=20.00), or names alone for an equal split." : {
+
+    },
+    "New" : {
+
+    },
     "New category" : {
 
     },
@@ -564,13 +647,25 @@
     "New trip" : {
 
     },
+    "New trip · %@" : {
+
+    },
     "No purchases" : {
 
     },
     "No purchases yet" : {
 
     },
+    "No rate for %@; add one here or in Settings" : {
+
+    },
+    "No trip name" : {
+
+    },
     "Note" : {
+
+    },
+    "Nothing new to add" : {
 
     },
     "Nothing was changed. Try again." : {
@@ -594,6 +689,9 @@
     "Paid by" : {
 
     },
+    "Paid by can’t be read" : {
+
+    },
     "Paid by: %@ left to assign" : {
 
     },
@@ -603,10 +701,19 @@
     "Paid by: check the amounts" : {
 
     },
+    "Paid to" : {
+
+    },
     "Parking" : {
 
     },
     "Party" : {
+
+    },
+    "Payers are %@ over the amount" : {
+
+    },
+    "Payers are %@ short of the amount" : {
 
     },
     "Payment" : {
@@ -700,6 +807,22 @@
     "Restore a backup" : {
 
     },
+    "Row %lld" : {
+
+    },
+    "Row %lld · %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Row %1$lld · %2$@"
+          }
+        }
+      }
+    },
+    "Rows without a trip" : {
+
+    },
     "Save" : {
 
     },
@@ -769,6 +892,12 @@
     "Subscriptions" : {
 
     },
+    "Suggest again" : {
+
+    },
+    "Suggest categories" : {
+
+    },
     "Suggested" : {
 
     },
@@ -802,13 +931,34 @@
     "That name is taken" : {
 
     },
+    "The amount can’t be read" : {
+
+    },
+    "The currency can’t be read" : {
+
+    },
     "The currency can’t change once the trip has purchases or payments." : {
+
+    },
+    "The date can’t be read" : {
 
     },
     "The fewest payments that settle everyone. Turn off to pay each person back directly." : {
 
     },
+    "The rate can’t be read" : {
+
+    },
     "The rate is kept with this purchase. Changing rates in Settings later doesn't change it." : {
+
+    },
+    "The split can’t be read" : {
+
+    },
+    "The split is %@ over the amount" : {
+
+    },
+    "The split is %@ short of the amount" : {
 
     },
     "Then “%@” is deleted. You can undo it." : {
@@ -824,6 +974,21 @@
         }
       }
     },
+    "This file can’t be read." : {
+
+    },
+    "This file has no rows to import." : {
+
+    },
+    "This file isn’t text. Choose a CSV file." : {
+
+    },
+    "This isn’t a Delime CSV file. It needs the columns %@." : {
+
+    },
+    "This row can be imported" : {
+
+    },
     "This trip was deleted" : {
 
     },
@@ -834,6 +999,9 @@
 
     },
     "Today" : {
+
+    },
+    "Total" : {
 
     },
     "Total spent" : {
@@ -849,6 +1017,9 @@
 
     },
     "Travel" : {
+
+    },
+    "Trip" : {
 
     },
     "Trip name" : {
@@ -876,6 +1047,9 @@
 
     },
     "Undo" : {
+
+    },
+    "Unknown kind “%@”; use purchase or settlement" : {
 
     },
     "Vacation" : {
@@ -917,7 +1091,43 @@
     "^[%lld purchase](inflect: true)" : {
 
     },
+    "^[%lld purchase](inflect: true) and ^[%lld payment](inflect: true) imported" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "^[%1$lld purchase](inflect: true) and ^[%2$lld payment](inflect: true) imported"
+          }
+        }
+      }
+    },
+    "^[%lld purchase](inflect: true) and ^[%lld payment](inflect: true) to import" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "^[%1$lld purchase](inflect: true) and ^[%2$lld payment](inflect: true) to import"
+          }
+        }
+      }
+    },
+    "^[%lld purchase](inflect: true) and ^[%lld payment](inflect: true) to import in ^[%lld trip](inflect: true)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "^[%1$lld purchase](inflect: true) and ^[%2$lld payment](inflect: true) to import in ^[%3$lld trip](inflect: true)"
+          }
+        }
+      }
+    },
     "^[%lld recorded payment](inflect: true)" : {
+
+    },
+    "^[%lld row](inflect: true)" : {
+
+    },
+    "^[%lld row](inflect: true) need a fix and won’t be imported" : {
 
     },
     "abroad international" : {

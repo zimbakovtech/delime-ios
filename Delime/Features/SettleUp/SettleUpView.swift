@@ -69,7 +69,7 @@ private struct SettleUpList: View {
             }
             Section("Balances") {
                 ForEach(Array(zip(trip.sortedPeople, trip.balances)), id: \.0.id) { person, balance in
-                    BalanceRow(person: person, balance: balance, currency: trip.currencyCode)
+                    PersonBalanceRow(name: person.name, colorIndex: person.colorIndex, balance: balance, currency: trip.currencyCode)
                 }
             }
             if !trip.payments.isEmpty {
@@ -186,42 +186,6 @@ private struct PlanRow: View {
         }
         .padding(.vertical, Spacing.xs)
     }
-}
-
-/// Paid, share, what was paid back or received, and the balance in words.
-private struct BalanceRow: View {
-    let person: Person
-    let balance: Balance
-    let currency: String
-    @Environment(\.dynamicTypeSize) private var typeSize
-
-    var body: some View {
-        HStack(alignment: .top, spacing: Spacing.m) {
-            if !typeSize.isAccessibilitySize { PersonAvatar(person) }
-            VStack(alignment: .leading, spacing: 2) {
-                Text(person.name)
-                    .alignmentGuide(.listRowSeparatorLeading) { $0[.leading] }
-                Text(details)
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-                BalanceText(net: money(balance.net))
-                    .font(.subheadline.weight(.semibold))
-            }
-            Spacer(minLength: 0)
-        }
-        .accessibilityElement(children: .combine)
-    }
-
-    /// "Paid 515,50 € · share 237,11 € · received 278,39 €": the parts add up to the balance.
-    private var details: String {
-        var parts = [String(localized: "Paid \(MoneyText.string(money(balance.paid)))"),
-                     String(localized: "share \(MoneyText.string(money(balance.share)))")]
-        if balance.settled > 0 { parts.append(String(localized: "paid back \(MoneyText.string(money(balance.settled)))")) }
-        if balance.settled < 0 { parts.append(String(localized: "received \(MoneyText.string(money(-balance.settled)))")) }
-        return parts.joined(separator: " · ")
-    }
-
-    private func money(_ minor: Int64) -> Money { Money(minorUnits: minor, currency: currency) }
 }
 
 private struct PaymentRow: View {

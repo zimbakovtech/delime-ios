@@ -48,7 +48,14 @@ final class Router {
         case .categories, .newCategory: openSettings([.categories])
         case .rates: openSettings([.exchangeRates])
         case .backup: openSettings([.backup])
-        case .importFile: sheet = .importFile(nil)
+        case .importFile:
+            #if DEBUG
+            if UserDefaults.standard.string(forKey: "DelimeDemoState") == "importFixture" {
+                sheet = .importFile(DemoData.importFixture(context: DelimeContainer.shared.mainContext))
+                return
+            }
+            #endif
+            sheet = .importFile(nil)
         case .lock: break
         #if DEBUG
         case .debug: openSettings([.debugMenu])

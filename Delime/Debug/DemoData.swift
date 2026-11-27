@@ -116,6 +116,24 @@ enum DemoData {
         try ledger.save()
     }
 
+    /// A CSV for Import screenshots and the developer menu: the beach trip as exported (so its rows
+    /// are already in Delime), plus a new trip with a row that needs a fix and rows filed as Other.
+    static func importFixture(context: ModelContext) -> URL? {
+        let trips = (try? context.fetch(FetchDescriptor<Trip>(predicate: #Predicate { $0.name == "Thassos, Greece" }))) ?? []
+        var text = DelimeCSV.write(Ledger.exportTrips(trips))
+        text += """
+        Ohrid weekend,vacation,2026-10-10,2026-10-12,MKD,active,trip,,,,,,,,,\r
+        Ohrid weekend,,,,,,purchase,2026-10-10 13:05,Gorivo,,2460,MKD,,Bojan,Ana; Bojan; Sara,\r
+        Ohrid weekend,,,,,,purchase,2026-10-10 20:40,Vecera,,3870,MKD,,Sara,Ana; Bojan; Sara,\r
+        Ohrid weekend,,,,,,purchase,2026-10-11 10:15,Kafe,,540.50,MKD,,Ana,Ana; Bojan; Sara,\r
+        Ohrid weekend,,,,,,purchase,2026-10-11 16:30,Boat,Activities,1200,MKD,,Ana=600; Bojan=500,Ana; Bojan; Sara,\r
+        Ohrid weekend,,,,,,settlement,2026-10-12 18:00,,,1000,MKD,,Sara,Bojan,cash\r
+
+        """
+        let url = FileManager.default.temporaryDirectory.appending(path: "Delime sample.csv")
+        return (try? Data(text.utf8).write(to: url, options: .atomic)).map { url }
+    }
+
     enum Split {
         case equal([Person]), exact([(Person, Int64)]), percent([(Person, Int64)]), shares([(Person, Int64)])
 

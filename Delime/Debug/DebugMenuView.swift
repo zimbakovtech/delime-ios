@@ -6,6 +6,12 @@ import SwiftUI
 struct DebugMenuView: View {
     @Environment(\.modelContext) private var context
     @State private var done: String?
+    @State private var fixture: Fixture?
+
+    private struct Fixture: Identifiable {
+        let url: URL
+        var id: URL { url }
+    }
 
     var body: some View {
         List {
@@ -14,6 +20,7 @@ struct DebugMenuView: View {
                     DemoData.reseed(context: context)
                     done = "Seeded 3 trips."
                 }
+                Button("Import the CSV test fixture") { fixture = DemoData.importFixture(context: context).map(Fixture.init) }
                 Button("Wipe data", role: .destructive) {
                     try? Ledger(context: context).deleteAllData()
                     done = "Wiped."
@@ -22,6 +29,7 @@ struct DebugMenuView: View {
                 if let done { Text(verbatim: done) }
             }
         }
+        .sheet(item: $fixture) { ImportSheet(url: $0.url) }
         .navigationTitle("Developer")
     }
 }

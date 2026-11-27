@@ -110,6 +110,9 @@ private struct TripContent: View {
         Menu("More", systemImage: "ellipsis") {
             Button("Edit trip", systemImage: "pencil") { router.sheet = .tripEditor(trip.id) }
             NavigationLink(value: Destination.people(trip.id)) { Label("People", systemImage: "person.2") }
+            ShareLink(item: CSVExportFile(trips: [trip], single: true), preview: SharePreview(DelimeCSV.fileName(trip: trip.name))) {
+                Label("Export CSV", systemImage: "square.and.arrow.up")
+            }
             Button(trip.isArchived ? "Unarchive" : "Archive", systemImage: trip.isArchived ? "tray.and.arrow.up" : "archivebox") {
                 do { try Ledger(context: context).setArchived(trip, !trip.isArchived) } catch { saveFailed = true }
             }

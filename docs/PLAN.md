@@ -66,8 +66,9 @@ Evidence: 25 app tests (unique names, delete moving purchases with undo, built-i
 
 ## M6 — CSV import and export
 Acceptance: preview by trip with balances; fix/duplicate/to-import states; row editor; suggest categories with revert; one-write import; done summary; export all and per trip; Open in Delime; golden check passes on real files.
-- [ ] Import flow (picker, open-in, preview, row editor, suggestions, import, done, errors)
-- [ ] Export CSV (all trips, one trip) via share sheet
+Evidence: 28 app tests (one-write import with source Imported, preview balances equal to the saved trip's, re-import all duplicates, unknown category becomes custom, suggested categories applied, export reads back the same); start, preview, row editor and done shot in light, dark and AX5; review found 12 items (comma keypad vs the file's dot, preview balances not adding up after payments, two buttons in one row, switch labels, trip counts, fix rows not mentioned, copy), all fixed and re-shot.
+- [x] Import flow (Files picker, "Open in Delime", preview by trip with balances, needs-a-fix rows and the row editor, duplicates skipped, suggest categories with revert, one-write import, done, errors)
+- [x] Export CSV (all trips from Settings, one trip from its menu) via the share sheet
 - [x] Golden check on the real Android files (passes since M1; re-run after import changes)
 - [ ] Screens screenshotted and reviewed
 
