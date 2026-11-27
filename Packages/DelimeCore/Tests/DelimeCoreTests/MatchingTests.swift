@@ -17,7 +17,7 @@ import Testing
     }
 
     @Test(arguments: [
-        ("gorivo", BuiltInCategory.transport), ("Бензин Макпетрол", .transport), ("Gas", .transport), ("Car rental", .transport),
+        ("gorivo", BuiltInCategory.transport), ("Бензин Макпетрол", .transport), ("Gas", .transport), ("Car rental", .transport), ("Rent a car Skopje", .transport),
         ("Kafe Aroma", .drinks), ("кафе", .drinks), ("Pivo", .drinks), ("Coffee", .drinks),
         ("vecera", .food), ("Вечера во Охрид", .food), ("Večera", .food), ("Ice cream", .food), ("Burek", .food),
         ("market", .groceries), ("Маркет", .groceries), ("Vero", .groceries), ("Supermarket Tinex", .groceries),
@@ -96,6 +96,14 @@ import Testing
         let printed = ReceiptTextParser.printedAmounts(in: try fixture("receipts/gr-taverna.txt"), defaultCurrency: "MKD")
         #expect(printed.contains(Money(minorUnits: 4900, currency: "EUR")))
         #expect(!printed.contains(Money(minorUnits: 7650, currency: "EUR")))
+    }
+
+    @Test func wordsThatLookLikeCurrenciesCountOnlyBesideANumber() throws {
+        let spar = try fixture("receipts/at-spar.txt") + "\nDanke fuer den Einkauf"
+        #expect(ReceiptTextParser.parse(spar, defaultCurrency: "EUR", timeZone: skopje).total == Money(minorUnits: 757, currency: "EUR"))
+        #expect(ReceiptTextParser.currency(in: "Pizza 12,00\nTOTAL 20,00 €\nAll prices include VAT\nThank you all, try again") == "EUR")
+        #expect(ReceiptTextParser.currency(in: "Kafe 350 den\nThank you all") == "MKD")
+        #expect(ReceiptTextParser.currency(in: "Total 1200 ALL") == "ALL")
     }
 
     @Test func emptyTextGuessesNothing() {

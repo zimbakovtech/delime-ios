@@ -73,20 +73,6 @@ public enum ResolvedEntry: Hashable, Sendable {
         }
     }
 
-    public var tripAmountMinor: Int64 {
-        switch self {
-        case .purchase(let p): p.tripAmountMinor
-        case .payment(let p): p.tripAmountMinor
-        }
-    }
-
-    /// Every name the row mentions, in order.
-    public var names: [String] {
-        switch self {
-        case .purchase(let p): (p.payers + p.splits).map(\.name)
-        case .payment(let p): [p.from, p.to]
-        }
-    }
 }
 
 /// Why a row can't be imported as it is (KICKOFF §3.6).

@@ -21,12 +21,14 @@ public struct EntryKey: Hashable, Sendable {
         self.splits = splits.map(DelimeCSV.key).sorted()
     }
 
-    public init(_ entry: ResolvedEntry) {
+    /// A purchase by its own amount; a payment by its trip-currency amount, the only one Delime keeps.
+    public init(_ entry: ResolvedEntry, tripCurrency: String) {
         switch entry {
         case .purchase(let p):
             self.init(isPayment: false, date: p.date, amount: p.amount, name: p.name, payers: p.payers.map(\.name), splits: p.splits.map(\.name))
         case .payment(let p):
-            self.init(isPayment: true, date: p.date, amount: p.amount, name: "", payers: [p.from], splits: [p.to])
+            self.init(isPayment: true, date: p.date, amount: Money(minorUnits: p.tripAmountMinor, currency: tripCurrency), name: "",
+                      payers: [p.from], splits: [p.to])
         }
     }
 }
@@ -51,10 +53,6 @@ public struct ExistingTrip: Sendable {
         self.costs = costs
         self.payments = payments
         self.entryKeys = entryKeys
-    }
-
-    public var totalMinor: Int64 {
-        costs.reduce(0) { $0 + $1.splits.reduce(0) { $0 + $1.amountMinor } }
     }
 }
 
@@ -199,7 +197,7 @@ public enum ImportPlanner {
             )
             let entries = entryLines.map { line in
                 let result = ImportResolver.resolve(line, in: context)
-                let isDuplicate = (try? result.get()).map { match?.entryKeys.contains(EntryKey($0)) ?? false } ?? false
+                let isDuplicate = (try? result.get()).map { match?.entryKeys.contains(EntryKey($0, tripCurrency: currency)) ?? false } ?? false
                 return PlannedEntry(line: line, result: result, isDuplicate: isDuplicate)
             }
             return PlannedTrip(

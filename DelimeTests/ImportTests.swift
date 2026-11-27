@@ -22,6 +22,18 @@ trip,trip_type,trip_start,trip_end,trip_currency,trip_status,kind,date,name,cate
         ImportPlanner.plan(try DelimeCSV.parse(text), existing: ledger.existingTripsForImport(), rates: Settings.rateTable, defaultCurrency: "EUR")
     }
 
+    @Test func rowsWithoutATripNameMakeNoTrip() throws {
+        let ledger = try makeLedger()
+        let text = """
+        trip,kind,date,name,amount,currency,paid_by,split
+        ,purchase,2026-10-10 13:05,Gas,20,EUR,Ana,Ana; Bojan
+        """
+        let planned = try plan(ledger, text)
+        let summary = try ledger.importPlan(planned, including: Set(planned.entries.map(\.id)))
+        #expect(summary == Ledger.ImportSummary())
+        #expect(try ledger.context.fetch(FetchDescriptor<Trip>()).isEmpty)
+    }
+
     @Test func importsEverythingInOneWrite() throws {
         let ledger = try makeLedger()
         let first = try plan(ledger)

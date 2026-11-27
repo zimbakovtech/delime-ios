@@ -128,10 +128,10 @@ struct ReceiptScannerSheet: View {
                 Text("Try another photo, or add the purchase by hand.")
             }
             .alert("No total found", isPresented: Binding(get: { noTotal != nil }, set: { if !$0 { noTotal = nil } }), presenting: noTotal) { scan in
-                Button("Add by hand") { finish(scan) }
+                Button("Type the amount") { finish(scan) }
                 Button("Try another photo", role: .cancel) { ReceiptStore.delete(scan.photoFileName) }
             } message: { _ in
-                Text("Add it by hand, or try another photo.")
+                Text("The photo stays attached. Type the amount, or try another photo.")
             }
             .task {
                 #if DEBUG

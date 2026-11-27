@@ -55,13 +55,15 @@ extension Ledger {
     }
 
     /// Replaces all data with a validated backup. Photos are written first (from `image`), then the
-    /// old models go and the backup's come in with their ids. A receipt whose photo can't be found
-    /// is left out. Settings follow once everything saved.
+    /// old models go and the backup's come in with their ids. A receipt whose photo is neither given
+    /// nor still on this iPhone is left out. Settings follow once everything saved. Photo files no
+    /// longer referenced go at the next launch's sweep, so a kept draft's photo survives.
     func restore(_ document: BackupDocument, image: (BackupDocument.ReceiptRecord) -> Data?) throws -> RestoreSummary {
         var summary = RestoreSummary()
         var restored: Set<UUID> = []
         for receipt in document.trips.flatMap(\.purchases).flatMap(\.receipts) {
-            if let data = image(receipt), (try? ReceiptStore.write(jpeg: data, fileName: receipt.fileName)) != nil {
+            if let data = image(receipt) { try? ReceiptStore.write(jpeg: data, fileName: receipt.fileName) }
+            if ReceiptStore.exists(receipt.fileName) {
                 restored.insert(receipt.id)
                 summary.photos += 1
             } else {
@@ -69,14 +71,8 @@ extension Ledger {
             }
         }
 
-        // Out with the old (object by object, Tally #29), saved before the backup's same ids come in.
-        for trip in (try? context.fetch(FetchDescriptor<Trip>())) ?? [] {
-            for purchase in trip.purchases { context.delete(purchase) }
-            for payment in trip.payments { context.delete(payment) }
-            for person in trip.people { context.delete(person) }
-            context.delete(trip)
-        }
-        for category in (try? context.fetch(FetchDescriptor<Category>())) ?? [] { context.delete(category) }
+        // Out with the old, saved before the backup's same ids come in (DECISIONS #53).
+        removeEverything()
         try save()
 
         var categories: [UUID: Category] = [:]
@@ -134,8 +130,6 @@ extension Ledger {
         Settings.showHomeCurrency = document.settings.showHomeCurrency
         Settings.rates = document.settings.rates
         Settings.lockMode = Settings.LockMode(rawValue: document.settings.lockMode) ?? .afterFiveMinutes
-        let referenced = Set(((try? context.fetch(FetchDescriptor<Receipt>())) ?? []).map(\.fileName))
-        ReceiptStore.removeOrphans(keeping: referenced)
         Logger.backup.info("Restored \(summary.trips) trips, \(summary.photos) photos")
         return summary
     }

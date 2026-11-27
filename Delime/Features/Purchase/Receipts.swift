@@ -59,7 +59,7 @@ struct ReceiptsSection: View {
         .fullScreenCover(item: $viewing) { item in
             ReceiptViewer(item: item) { name in remove(name) }
         }
-        .alert("Couldn't add the photo", isPresented: $failed) {
+        .alert("Couldn’t add the photo", isPresented: $failed) {
             Button("OK", role: .cancel) {}
         } message: {
             Text("Try another photo.")
@@ -80,7 +80,7 @@ struct ReceiptsSection: View {
     private func remove(_ name: String) {
         guard let index = fileNames.firstIndex(of: name) else { return }
         fileNames.remove(at: index)
-        undo = UndoItem(id: UUID(), message: String(localized: "Photo deleted")) {
+        undo = UndoItem(id: UUID(), message: String(localized: "Deleted · Receipt photo")) {
             fileNames.insert(name, at: min(index, fileNames.count))
         }
     }

@@ -82,9 +82,9 @@ struct TripsView: View {
                 .buttonStyle(.borderedProminent)
                 .buttonBorderShape(.capsule)
                 .controlSize(.large)
-                Button("Import from CSV") { router.sheet = .importFile(nil) }
+                Button("Import CSV") { router.sheet = .importFile(nil) }
                     .frame(minHeight: 44)
-                Button("Restore a backup") { router.open(.backup) }
+                Button("Restore from backup") { router.open(.backup) }
                     .frame(minHeight: 44)
             }
         }

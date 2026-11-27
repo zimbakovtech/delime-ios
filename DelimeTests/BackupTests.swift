@@ -55,6 +55,24 @@ import UIKit
         ReceiptStore.delete(photo)
     }
 
+    @Test func restoringOverTheSameDataKeepsPhotosStillOnThisIPhone() throws {
+        let (ledger, photo) = try seeded()
+        defer { ReceiptStore.delete(photo) }
+        let balances = try #require(try ledger.context.fetch(FetchDescriptor<Trip>()).first).balances.map(\.net)
+        let document = try ledger.makeBackup(embedImages: false)
+        // "Restore without photos" on the same iPhone: every id already exists (DECISIONS #53).
+        let summary = try ledger.restore(document) { _ in nil }
+        #expect(summary == Ledger.RestoreSummary(trips: 1, purchases: 1, photos: 1, missingPhotos: 0))
+        #expect(try ledger.context.fetch(FetchDescriptor<Trip>()).count == 1)
+        #expect(try ledger.context.fetch(FetchDescriptor<Person>()).count == 2)
+        #expect(try ledger.context.fetch(FetchDescriptor<Purchase>()).count == 1)
+        #expect(try ledger.context.fetch(FetchDescriptor<Payment>()).count == 1)
+        #expect(try ledger.context.fetch(FetchDescriptor<Receipt>()).map(\.fileName) == [photo])
+        #expect(ledger.categories().count == 9)
+        #expect(try #require(try ledger.context.fetch(FetchDescriptor<Trip>()).first).balances.map(\.net) == balances)
+        #expect(ReceiptStore.exists(photo), "a restore doesn't sweep photo files")
+    }
+
     @Test func aReceiptWithoutItsPhotoIsLeftOut() throws {
         let (source, photo) = try seeded()
         let document = try source.makeBackup(embedImages: false)

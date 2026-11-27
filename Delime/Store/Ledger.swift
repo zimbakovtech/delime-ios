@@ -77,10 +77,16 @@ struct Ledger {
     }
 
     @discardableResult
-    func addTrip(_ draft: TripDraft) throws -> Trip {
+    /// The trip and its first people in one save; a repeated name is added once.
+    func addTrip(_ draft: TripDraft, people names: [String] = []) throws -> Trip {
         let trip = Trip(name: draft.name.trimmed, type: draft.type, currencyCode: draft.currencyCode, startDate: draft.startDate,
                         endDate: draft.endDate, colorIndex: draft.colorIndex, createdAt: now())
         context.insert(trip)
+        for name in names where !name.trimmed.isEmpty && !trip.people.contains(where: { DelimeCSV.key($0.name) == DelimeCSV.key(name) }) {
+            let person = Person(name: name.trimmed, colorIndex: Self.leastUsedColor(in: trip.people), sortIndex: trip.people.count)
+            context.insert(person)
+            person.trip = trip
+        }
         try save()
         Settings.lastTripCurrency = draft.currencyCode
         return trip
@@ -112,22 +118,30 @@ struct Ledger {
     /// Asked first in the UI; removes its people, purchases, payments and receipt photos.
     func deleteTrip(_ trip: Trip) throws {
         let files = trip.purchases.flatMap(\.receipts).map(\.fileName)
-        // One by one: batch deletes fail on relationship inverses (Tally #29).
+        remove(trip)
+        try save()
+        files.forEach(ReceiptStore.delete)
+    }
+
+    /// One by one: batch deletes fail on relationship inverses (Tally #29). Not saved.
+    private func remove(_ trip: Trip) {
         for purchase in trip.purchases { context.delete(purchase) }
         for payment in trip.payments { context.delete(payment) }
         for person in trip.people { context.delete(person) }
         context.delete(trip)
-        try save()
-        files.forEach(ReceiptStore.delete)
+    }
+
+    /// Every trip and category, for delete all and restore. Not saved.
+    func removeEverything() {
+        for trip in (try? context.fetch(FetchDescriptor<Trip>())) ?? [] { remove(trip) }
+        for category in (try? context.fetch(FetchDescriptor<Category>())) ?? [] { context.delete(category) }
     }
 
     // MARK: - People
 
     /// The palette colour fewest people in the trip have (ties: the lower index).
     static func leastUsedColor(in people: [Person]) -> Int {
-        var counts = Array(repeating: 0, count: 12)
-        for person in people { counts[(person.colorIndex % 12 + 12) % 12] += 1 }
-        return counts.indices.min { counts[$0] != counts[$1] ? counts[$0] < counts[$1] : $0 < $1 } ?? 0
+        CategoryPalette.leastUsed(people.map(\.colorIndex))
     }
 
     @discardableResult
@@ -359,13 +373,7 @@ struct Ledger {
 
     /// Every model and receipt photo; typed rates and automatic backup reset; built-in categories come back.
     func deleteAllData() throws {
-        for trip in (try? context.fetch(FetchDescriptor<Trip>())) ?? [] {
-            for purchase in trip.purchases { context.delete(purchase) }
-            for payment in trip.payments { context.delete(payment) }
-            for person in trip.people { context.delete(person) }
-            context.delete(trip)
-        }
-        for category in (try? context.fetch(FetchDescriptor<Category>())) ?? [] { context.delete(category) }
+        removeEverything()
         try save()
         ReceiptStore.removeOrphans(keeping: [])
         Settings.resetData()

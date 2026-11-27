@@ -128,6 +128,10 @@ struct CategoryPickerSheet: View {
                         } label: {
                             VStack(spacing: Spacing.xs) {
                                 CategoryBadge(symbol: category.symbol, colorIndex: category.colorIndex, size: .large)
+                                    .padding(Spacing.xs)
+                                    .overlay {
+                                        if category.id == selection { Circle().strokeBorder(Color.brand, lineWidth: 3) }
+                                    }
                                 Text(category.name)
                                     .font(.caption)
                                     .multilineTextAlignment(.center)

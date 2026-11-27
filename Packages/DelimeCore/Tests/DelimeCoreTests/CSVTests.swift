@@ -214,6 +214,26 @@ private func balance(_ trip: PlannedTrip, _ preview: TripPreview, _ name: String
         #expect(preview.totalMinor == 27000)
     }
 
+    @Test func aPaymentInAnotherCurrencyIsADuplicateByItsTripAmount() throws {
+        let eva = PersonRef(id: UUID(), name: "Eva"), marko = PersonRef(id: UUID(), name: "Marko")
+        let date = try #require(DelimeCSV.date("2026-09-09 12:20", timeZone: skopje))
+        let existing = ExistingTrip(
+            id: UUID(), name: "Trip", currencyCode: "MKD", people: [eva, marko], costs: [], payments: [],
+            entryKeys: [EntryKey(isPayment: true, date: date, amount: Money(minorUnits: 615, currency: "MKD"), name: "",
+                                 payers: ["Eva"], splits: ["Marko"])]
+        )
+        let result = try plan(file(["settlement,2026-09-09 12:20,,,10.00,EUR,61.5,Eva,Marko,"], currency: "MKD"), existing: [existing])
+        #expect(result.trips[0].entries.map(\.isDuplicate) == [true], "saved as 615 ден, so importing the file again skips it")
+    }
+
+    @Test func aStrayQuoteInsideAFieldIsText() throws {
+        let lines = try DelimeCSV.parse(file([
+            "purchase,2026-09-09 12:20,Pizza 12\" family,,20.00,EUR,,Ana,Ana,",
+            "purchase,2026-09-09 12:30,Wine,,8.00,EUR,,Ana,Ana,",
+        ]))
+        #expect(lines.filter { $0.kind == "purchase" }.map(\.name) == ["Pizza 12\" family", "Wine"])
+    }
+
     @Test func fileRatesApplyOnlyToTheSameTripCurrency() throws {
         let existing = ExistingTrip(id: UUID(), name: "Trip", currencyCode: "MKD", people: [], costs: [], payments: [], entryKeys: [])
         let entries = try plan(file(["purchase,2026-09-10,X,,10.00,EUR,99,Ana,Ana,"]), existing: [existing]).trips[0].entries

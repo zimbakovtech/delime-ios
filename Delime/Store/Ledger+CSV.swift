@@ -16,7 +16,7 @@ extension Ledger {
                                      splits: purchase.splits.compactMap { names[$0.personID] }))
             }
             for payment in trip.payments {
-                keys.insert(EntryKey(isPayment: true, date: payment.date, amount: payment.amount, name: "",
+                keys.insert(EntryKey(isPayment: true, date: payment.date, amount: payment.amount, name: "", // trip currency
                                      payers: [payment.from?.name ?? ""], splits: [payment.to?.name ?? ""]))
             }
             return ExistingTrip(id: trip.id, name: trip.name, currencyCode: trip.currencyCode,
@@ -36,11 +36,14 @@ extension Ledger {
     /// `categories` overrides a row's category (a suggestion the owner kept).
     func importPlan(_ plan: ImportPlan, including included: Set<Int>, categories overrides: [Int: String] = [:]) throws -> ImportSummary {
         var summary = ImportSummary()
-        var createdCategories: [String: Category] = [:]
+        var createdCategories: [String: Category] = [:] // found ones too, so each name is fetched once
         func category(named name: String) -> Category? {
             let key = DelimeCSV.key(name)
-            if let made = createdCategories[key] { return made }
-            if let found = self.category(named: name) { return found }
+            if let known = createdCategories[key] { return known }
+            if let found = self.category(named: name) {
+                createdCategories[key] = found
+                return found
+            }
             guard !key.isEmpty else { return self.category(.other) }
             let all = categories(includingArchived: true)
             let made = Category(name: name.trimmed, symbol: BuiltInCategory.customSymbol, colorIndex: all.count % CategoryPalette.count,
@@ -57,6 +60,8 @@ extension Ledger {
                 guard !entries.isEmpty || !planned.newPeople.isEmpty, let found = trip(existing.id) else { continue }
                 target = found
             } else {
+                // Nothing picked (or only rows without a trip name): no empty trip.
+                guard !entries.isEmpty else { continue }
                 target = Trip(name: planned.name.trimmed, type: planned.type, currencyCode: planned.currencyCode,
                               startDate: planned.start, endDate: planned.end, colorIndex: summary.trips % CategoryPalette.count,
                               isArchived: planned.isArchived, createdAt: now())
@@ -116,7 +121,7 @@ extension Ledger {
             var entries: [(Date, Date, ResolvedEntry)] = trip.purchases.map { purchase in
                 (purchase.date, purchase.createdAt, .purchase(ImportedPurchase(
                     date: purchase.date, name: purchase.name, category: purchase.category?.name ?? BuiltInCategory.other.name,
-                    amount: purchase.amount, rate: purchase.rateToTrip.flatMap(CurrencyConverter.rate(from:)),
+                    amount: purchase.amount, rate: purchase.rateToTrip.flatMap(CurrencyConverter.parseRate),
                     tripAmountMinor: purchase.tripAmountMinor, payers: named(purchase.payers), splits: named(purchase.splits),
                     splitMode: purchase.splitMode, note: purchase.note
                 )))

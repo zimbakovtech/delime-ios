@@ -49,10 +49,10 @@ struct SymbolPicker: View {
                 .font(.title2)
                 .foregroundStyle(CategoryPalette.fill(colorIndex))
                 .frame(maxWidth: .infinity, minHeight: tile)
-                .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: Radius.control, style: .continuous))
+                .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: Radius.tile, style: .continuous))
                 .overlay {
                     if selected {
-                        RoundedRectangle(cornerRadius: Radius.control, style: .continuous)
+                        RoundedRectangle(cornerRadius: Radius.tile, style: .continuous)
                             .strokeBorder(Color.brand, lineWidth: 3)
                     }
                 }
@@ -88,7 +88,6 @@ struct SymbolGroup: Identifiable {
     let title: LocalizedStringResource
     let choices: [SymbolChoice]
     var id: String { title.key }
-    var symbols: [String] { choices.map(\.symbol) }
 }
 
 extension SymbolPicker {
@@ -181,7 +180,7 @@ extension SymbolPicker {
         SymbolGroup(title: "Other", choices: [
             SymbolChoice("tag.fill", "Tag", "label custom"),
             SymbolChoice("square.grid.2x2.fill", "Other", "misc grid"),
-            SymbolChoice("star.fill", "Favorites", "star special"),
+            SymbolChoice("star.fill", "Favourites", "star special favorites"),
             SymbolChoice("pawprint.fill", "Pets", "dog cat vet animals"),
             SymbolChoice("graduationcap.fill", "Education", "school university tuition courses"),
             SymbolChoice("book.fill", "Books", "reading study"),

@@ -7,6 +7,13 @@ import UIKit
 enum CategoryPalette {
     static let count = 12
 
+    /// The colour the fewest of `used` have (ties: the lower index), for a new person or category.
+    static func leastUsed(_ used: [Int]) -> Int {
+        var counts = Array(repeating: 0, count: count)
+        for index in used { counts[(index % count + count) % count] += 1 }
+        return counts.indices.min { counts[$0] != counts[$1] ? counts[$0] < counts[$1] : $0 < $1 } ?? 0
+    }
+
     static func fill(_ index: Int) -> Color {
         fills[wrapped(index)]
     }

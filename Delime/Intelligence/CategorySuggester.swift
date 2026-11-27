@@ -28,6 +28,11 @@ struct CategorySuggester {
 
     func suggestion(for name: String, history: [(name: String, category: UUID, date: Date)]? = nil) async -> Category? {
         if let quick = quickSuggestion(for: name, history: history) { return quick }
+        return await modelSuggestion(for: name)
+    }
+
+    /// The on-device model only, after `quickSuggestion` found nothing.
+    func modelSuggestion(for name: String) async -> Category? {
         let categories = active
         guard let picked = await model.category(for: name, among: categories.map(\.name)) else { return nil }
         return categories.first { $0.name == picked }

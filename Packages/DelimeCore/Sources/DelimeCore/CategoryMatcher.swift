@@ -36,12 +36,13 @@ public enum CategoryMatcher {
         return counts.max { a, b in a.value.count != b.value.count ? a.value.count < b.value.count : a.value.latest < b.value.latest }?.key
     }
 
-    /// The word list's category for the first listed word (or two-word phrase) in the name.
+    /// The word list's category for the first listed word or phrase (up to three words, "rent a car") in the name.
     public static func fromWordList(_ name: String) -> BuiltInCategory? {
         let words = normalize(name).split(separator: " ").map(String.init)
-        for (index, word) in words.enumerated() {
-            if index + 1 < words.count, let category = wordIndex[word + " " + words[index + 1]] { return category }
-            if let category = wordIndex[word] { return category }
+        for index in words.indices {
+            for length in [3, 2, 1] where index + length <= words.count {
+                if let category = wordIndex[words[index..<index + length].joined(separator: " ")] { return category }
+            }
         }
         return nil
     }

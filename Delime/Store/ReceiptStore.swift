@@ -11,11 +11,9 @@ enum ReceiptStore {
 
     /// Saves image data (any format ImageIO reads) as a JPEG whose long edge is at most 2048 px.
     /// Returns the new file's name.
-    static func save(imageData: Data, id: UUID = UUID()) throws -> String {
-        let jpeg = try jpegData(from: imageData)
-        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        let name = "\(id.uuidString).jpg"
-        try jpeg.write(to: url(for: name), options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
+    static func save(imageData: Data) throws -> String {
+        let name = "\(UUID().uuidString).jpg"
+        try write(jpeg: jpegData(from: imageData), fileName: name)
         return name
     }
 
@@ -23,6 +21,10 @@ enum ReceiptStore {
     static func write(jpeg: Data, fileName: String) throws {
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         try jpeg.write(to: url(for: fileName), options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
+    }
+
+    static func exists(_ fileName: String) -> Bool {
+        FileManager.default.fileExists(atPath: url(for: fileName).path)
     }
 
     static func data(for fileName: String) -> Data? {

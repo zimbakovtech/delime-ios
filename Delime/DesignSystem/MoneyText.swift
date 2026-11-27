@@ -36,16 +36,15 @@ struct MoneyText: View {
 /// Green and red are the palette's (≥ 4.5:1 on both backgrounds); system green is 2.2:1 on white.
 struct BalanceText: View {
     let net: Money
-    var showsHome = false
 
     var body: some View {
         Group {
             if net.minorUnits > 0 {
-                Text("gets back \(Text(MoneyText.string(net)))").foregroundStyle(CategoryPalette.fill(4))
+                Text("Gets back \(Text(MoneyText.string(net)))").foregroundStyle(CategoryPalette.fill(4))
             } else if net.minorUnits < 0 {
-                Text("owes \(Text(MoneyText.string(-net)))").foregroundStyle(CategoryPalette.fill(0))
+                Text("Owes \(Text(MoneyText.string(-net)))").foregroundStyle(CategoryPalette.fill(0))
             } else {
-                Text("settled").foregroundStyle(.secondary)
+                Text("Settled").foregroundStyle(.secondary)
             }
         }
         .monospacedDigit()

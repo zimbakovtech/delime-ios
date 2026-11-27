@@ -124,6 +124,7 @@ import Testing
     @Test func readsTheDayOnlyFromAutomaticBackupNames() {
         #expect(AutoBackupPolicy.day(inFileName: "Delime Backup 2026-11-27.json") == "2026-11-27")
         #expect(AutoBackupPolicy.day(inFileName: ".Delime Backup 2026-11-27.json.icloud") == "2026-11-27")
+        #expect(AutoBackupPolicy.fileName(forDay: "2026-11-27") == "Delime Backup 2026-11-27.json", "a placeholder's real name, to download it")
         for other in ["Delime backup 2026-11-27.json", "Delime Backup 2026-11-27 2.json", "Delime Backup 2026-11-27.json.tmp",
                       "Delime Backup 26-11-27.json", ".Delime Backup 2026-11-27.json", "Tally Backup 2026-11-27.json", "notes.txt", ""] {
             #expect(AutoBackupPolicy.day(inFileName: other) == nil, "\(other)")

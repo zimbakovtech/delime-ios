@@ -51,7 +51,7 @@ System fonts only (SF Pro), always via text styles so Dynamic Type works to AX5.
 | `CategoryBadge(category, size:)` | The only way to show a category icon (symbol in a palette circle). `.small 28`, `.regular 36`, `.large 52`. |
 | `CategoryLabel(category)` | Badge + name in rows and pickers. Archived adds "Archived" in secondary text. |
 | `PersonAvatar(person, size:)` | The only way to show a person: initials (first letters of the first and last word, at most two) on their palette colour, with the name as the accessibility label. Same sizes as `CategoryBadge`. |
-| `BalanceText(net)` | Any balance: "gets back €12.00" in green, "owes €8.50" in red, "settled" in secondary. |
+| `BalanceText(net)` | Any balance, on its own line: "Gets back €12.00" in green, "Owes €8.50" in red, "Settled" in secondary. |
 | `CategoryGrid(categories, recents, onPick)` | The "More" category picker. 4 columns (2 at AX sizes), recents first, each cell ≥ 64 pt. |
 | `AmountKeypad` | The amount-first purchase editor and Mark as paid. Large keys (`tile` radius), haptic tick, backspace long-press clears. |
 | `UndoToast` / `.undoToast($item)` | After every delete. 4 s, "Deleted · Undo". |

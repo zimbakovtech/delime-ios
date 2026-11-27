@@ -11,6 +11,8 @@ struct ImportSheet: View {
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
     @State private var lines: [CSVLine]?
+    /// Planned once per change to `lines`, not on every tick of a row.
+    @State private var planned: ImportPlan?
     @State private var included: Set<Int> = []
     @State private var suggested: [Int: String] = [:]
     @State private var error: String?
@@ -26,8 +28,8 @@ struct ImportSheet: View {
             Group {
                 if let done {
                     ImportDoneView(summary: done) { dismiss() }
-                } else if let lines {
-                    preview(lines)
+                } else if let planned {
+                    preview(planned)
                 } else {
                     start
                 }
@@ -49,7 +51,7 @@ struct ImportSheet: View {
             }
             .sheet(item: $editing) { line in
                 ImportRowEditor(line: line, reason: { edited in reason(for: edited) },
-                                tripCurrency: { edited in lines.flatMap { plan($0).trips.first { $0.key == edited.tripKey }?.currencyCode } }) { edited in
+                                tripCurrency: { edited in planned?.trips.first { $0.key == edited.tripKey }?.currencyCode }) { edited in
                     replace(edited)
                 }
             }
@@ -125,7 +127,8 @@ struct ImportSheet: View {
         do {
             let parsed = try DelimeCSV.parse(text)
             lines = parsed
-            included = plan(parsed).defaultIncluded
+            planned = plan(parsed)
+            included = planned?.defaultIncluded ?? []
             error = nil
         } catch CSVError.missingColumns(let columns) {
             error = String(localized: "This isn’t a Delime CSV file. It needs the columns \(columns.formatted(.list(type: .and))).")
@@ -141,17 +144,19 @@ struct ImportSheet: View {
 
     // MARK: - Preview
 
-    private func preview(_ lines: [CSVLine]) -> some View {
-        let plan = plan(lines)
+    private func preview(_ plan: ImportPlan) -> some View {
         let toImport = plan.entries.filter { included.contains($0.id) }
-        let changing = plan.trips.filter { trip in trip.existing == nil || !trip.newPeople.isEmpty || trip.entries.contains { included.contains($0.id) } }
+        // As the import writes: a new trip only with picked rows, an existing one also for new people.
+        let changing = plan.trips.filter { trip in
+            trip.entries.contains { included.contains($0.id) && $0.entry != nil } || (trip.existing != nil && !trip.newPeople.isEmpty)
+        }
         let fixes = plan.entries.filter { $0.fix != nil }.count
         return List {
             Section {
                 Text(summaryLine(toImport, trips: changing.count))
                     .font(.headline)
                 if fixes > 0 {
-                    Label(inflected("^[\(fixes) row](inflect: true) need a fix and won’t be imported"), systemImage: "exclamationmark.triangle.fill")
+                    Label(inflected("^[\(fixes) row](inflect: true) won’t be imported until fixed"), systemImage: "exclamationmark.triangle.fill")
                         .foregroundStyle(CategoryPalette.fill(0))
                 }
                 if plan.entries.contains(where: { isOther($0) }) {
@@ -198,15 +203,19 @@ struct ImportSheet: View {
     private func reason(for edited: CSVLine) -> FixReason? {
         guard var lines else { return nil }
         if let index = lines.firstIndex(where: { $0.id == edited.id }) { lines[index] = edited }
-        return plan(lines).entries.first { $0.id == edited.id }?.fix
+        // Trips are planned on their own, so the row's trip is enough (asked on every keystroke).
+        return plan(lines.filter { $0.tripKey == edited.tripKey }).entries.first { $0.id == edited.id }?.fix
     }
 
     private func replace(_ edited: CSVLine) {
         guard var lines else { return }
         if let index = lines.firstIndex(where: { $0.id == edited.id }) { lines[index] = edited }
         self.lines = lines
+        suggested[edited.id] = nil // the owner's own edit wins over a suggestion
+        let plan = plan(lines)
+        planned = plan
         // A row that now reads is included; one that still needs a fix stays out.
-        let entry = plan(lines).entries.first { $0.id == edited.id }
+        let entry = plan.entries.first { $0.id == edited.id }
         if entry?.entry != nil && entry?.isDuplicate == false { included.insert(edited.id) } else { included.remove(edited.id) }
     }
 
@@ -313,7 +322,7 @@ private struct ImportRowView: View {
                     HStack {
                         Text("Category: \(suggestion)").font(.subheadline)
                         Spacer()
-                        Button("Keep Other") { suggested[entry.id] = nil }
+                        Button("Keep as Other") { suggested[entry.id] = nil }
                             .font(.subheadline)
                             .buttonStyle(.borderless)
                     }
@@ -362,27 +371,27 @@ private struct ImportRowView: View {
 enum ImportMessages {
     static func text(_ fix: FixReason, line: CSVLine? = nil) -> String {
         if case .tooManyDigits(let currency) = fix, let amount = line?.amount, currency == "MKD" {
-            return String(localized: "\(amount) has deni: MKD amounts are whole denars")
+            return String(localized: "\(amount): MKD amounts are whole denars")
         }
         return switch fix {
         case .missingTrip: String(localized: "No trip name")
-        case .unknownKind(let kind): String(localized: "Unknown kind “\(kind)”; use purchase or settlement")
+        case .unknownKind(let kind): String(localized: "Unknown kind “\(kind)”. Choose Purchase or Payment.")
         case .unreadableDate: String(localized: "The date can’t be read")
         case .unreadableCurrency: String(localized: "The currency can’t be read")
         case .unreadableAmount: String(localized: "The amount can’t be read")
         case .tooManyDigits(let currency): currency == "MKD"
             ? String(localized: "MKD amounts are whole denars")
-            : String(localized: "\(currency) has fewer decimals")
+            : String(localized: "Too many decimals for \(currency)")
         case .unreadableRate: String(localized: "The rate can’t be read")
         case .missingRate(let currency): String(localized: "No rate for \(currency); add one here or in Settings")
-        case .unreadablePayers: String(localized: "Paid by can’t be read")
-        case .unreadableSplit: String(localized: "The split can’t be read")
+        case .unreadablePayers: String(localized: "Paid by: check the amounts")
+        case .unreadableSplit: String(localized: "Split: check the numbers")
         case .payersDontAddUp(let difference): difference.minorUnits < 0
-            ? String(localized: "Payers are \(MoneyText.string(-difference)) short of the amount")
-            : String(localized: "Payers are \(MoneyText.string(difference)) over the amount")
+            ? String(localized: "Paid by: \(MoneyText.string(-difference)) left to assign")
+            : String(localized: "Paid by: \(MoneyText.string(difference)) over")
         case .splitDoesntAddUp(let difference): difference.minorUnits < 0
-            ? String(localized: "The split is \(MoneyText.string(-difference)) short of the amount")
-            : String(localized: "The split is \(MoneyText.string(difference)) over the amount")
+            ? String(localized: "Split: \(MoneyText.string(-difference)) left to assign")
+            : String(localized: "Split: \(MoneyText.string(difference)) over")
         case .settlementPeople: String(localized: "A payment needs one payer and one receiver")
         }
     }

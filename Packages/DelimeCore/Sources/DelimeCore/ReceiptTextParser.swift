@@ -69,21 +69,22 @@ public enum ReceiptTextParser {
         return !excludedWords.contains { text.contains(" \($0) ") }
     }
 
-    /// The receipt's currency: the marker that appears most often.
+    /// The receipt's currency: the marker that appears most often. Markers that are also words
+    /// ("den" in German, "all" and "try" in English, "Ft") count only beside a number.
     public static func currency(in text: String) -> String? {
         let markers: [(pattern: Regex<Substring>, code: String)] = [
             (/€|(?i:\bEUR\b)/, "EUR"),
-            (/(?i:ден\.?|\bМКД\b|\bMKD\b|\bDEN\b)/, "MKD"),
+            (/(?i:ден\.?|\bМКД\b|\bMKD\b|[0-9]\s?den\b|\bden\.?\s?[0-9])/, "MKD"),
             (/\$|(?i:\bUSD\b)/, "USD"),
             (/£|(?i:\bGBP\b)/, "GBP"),
             (/(?i:\bKč\b|\bCZK\b)/, "CZK"),
             (/(?i:\bCHF\b)/, "CHF"),
             (/(?i:\bлв\b|\bBGN\b)/, "BGN"),
             (/(?i:\bдин\b|\bRSD\b)/, "RSD"),
-            (/(?i:\bHUF\b|\bFt\b)/, "HUF"),
+            (/(?i:\bHUF\b|[0-9]\s?Ft\b)/, "HUF"),
             (/(?i:\bzł\b|\bPLN\b)/, "PLN"),
-            (/(?i:\bALL\b|\bLek[eë]?\b)/, "ALL"),
-            (/₺|(?i:\bTRY\b)/, "TRY"),
+            (/(?i:[0-9]\s?ALL\b|\bALL\s?[0-9]|\bLek[eë]?\b)/, "ALL"),
+            (/₺|(?i:[0-9]\s?TRY\b|\bTRY\s?[0-9])/, "TRY"),
         ]
         let counts = markers.map { (code: $0.code, count: text.matches(of: $0.pattern).count) }.filter { $0.count > 0 }
         return counts.max { $0.count < $1.count }?.code

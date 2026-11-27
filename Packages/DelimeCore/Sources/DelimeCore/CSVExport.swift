@@ -30,6 +30,7 @@ extension DelimeCSV {
     /// Writes Delime CSV v1: per trip a `trip` row, its `person` rows, then its purchases and
     /// settlements. RFC 4180 with CRLF. `rate` only when a row's currency differs from the trip's.
     public static func write(_ trips: [ExportTrip], timeZone: TimeZone = .current) -> String {
+        let minutes = formatter("yyyy-MM-dd HH:mm", timeZone: timeZone)
         var lines = [columns]
         for trip in trips {
             func row(_ values: [String: String]) {
@@ -50,14 +51,14 @@ extension DelimeCSV {
                             .joined(separator: "; ")
                     }
                     row([
-                        "trip": trip.name, "kind": "purchase", "date": minuteText(p.date, timeZone: timeZone),
+                        "trip": trip.name, "kind": "purchase", "date": minutes.string(from: p.date),
                         "name": p.name, "category": p.category, "amount": p.amount.plainString, "currency": p.amount.currency,
                         "rate": rateText(p.rate, p.amount.currency, trip.currencyCode),
                         "paid_by": list(p.payers), "split": list(p.splits), "note": p.note,
                     ])
                 case .payment(let p):
                     row([
-                        "trip": trip.name, "kind": "settlement", "date": minuteText(p.date, timeZone: timeZone),
+                        "trip": trip.name, "kind": "settlement", "date": minutes.string(from: p.date),
                         "amount": p.amount.plainString, "currency": p.amount.currency,
                         "rate": rateText(p.rate, p.amount.currency, trip.currencyCode),
                         "paid_by": p.from, "split": p.to, "note": p.note,

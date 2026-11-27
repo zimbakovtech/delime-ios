@@ -46,6 +46,11 @@ final class Purchase {
     }
 
     var amount: Money { Money(minorUnits: amountMinor, currency: currencyCode) }
+    /// The name, else the category's ("Groceries"), else "Purchase": in the list and in undo toasts.
+    var displayName: String {
+        name.isEmpty ? (category?.name ?? String(localized: "Purchase")) : name
+    }
+
     var tripAmount: Money { Money(minorUnits: tripAmountMinor, currency: trip?.currencyCode ?? currencyCode) }
     var isConverted: Bool { rateToTrip != nil }
 

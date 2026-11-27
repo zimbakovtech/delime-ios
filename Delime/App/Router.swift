@@ -19,7 +19,7 @@ final class Router {
     }
 
     /// What a scan read, for the next add sheet; taken when it opens.
-    var prefill: PurchaseForm?
+    var prefill: ReceiptScan?
 
     /// Full-screen presentations (DEBUG screenshots of the receipt viewer).
     enum Cover: Identifiable, Hashable {

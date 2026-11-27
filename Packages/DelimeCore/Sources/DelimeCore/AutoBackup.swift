@@ -13,7 +13,12 @@ public enum AutoBackupPolicy {
 
     /// "Delime Backup 2026-11-27.json", the day in `calendar`'s time zone: a second backup that day replaces the first.
     public static func fileName(for date: Date, calendar: Calendar) -> String {
-        "Delime Backup \(date.formatted(Date.ISO8601FormatStyle(timeZone: calendar.timeZone).year().month().day())).json"
+        fileName(forDay: date.formatted(Date.ISO8601FormatStyle(timeZone: calendar.timeZone).year().month().day()))
+    }
+
+    /// "Delime Backup 2026-11-27.json" for the day "2026-11-27".
+    public static func fileName(forDay day: String) -> String {
+        "Delime Backup \(day).json"
     }
 
     /// The day ("2026-11-27") in an automatic backup's file name, also in iCloud Drive's placeholder for a file

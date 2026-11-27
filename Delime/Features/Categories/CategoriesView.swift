@@ -52,9 +52,7 @@ struct CategoriesView: View {
 
     /// New categories start at the palette colour active categories use least.
     static func leastUsedColor(_ categories: [Category]) -> Int {
-        var counts = Array(repeating: 0, count: CategoryPalette.count)
-        for category in categories where !category.isArchived { counts[(category.colorIndex % CategoryPalette.count + CategoryPalette.count) % CategoryPalette.count] += 1 }
-        return counts.indices.min { counts[$0] != counts[$1] ? counts[$0] < counts[$1] : $0 < $1 } ?? 0
+        CategoryPalette.leastUsed(categories.filter { !$0.isArchived }.map(\.colorIndex))
     }
 
     private func row(_ category: Category) -> some View {

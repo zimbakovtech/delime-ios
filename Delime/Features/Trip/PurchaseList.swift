@@ -92,7 +92,7 @@ struct PurchaseRow: View {
     }
 
     private var title: some View {
-        Text(purchase.name.isEmpty ? (purchase.category?.name ?? String(localized: "Purchase")) : purchase.name)
+        Text(purchase.displayName)
             .lineLimit(typeSize.isAccessibilitySize ? nil : 2)
     }
 

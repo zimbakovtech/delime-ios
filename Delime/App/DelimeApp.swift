@@ -44,8 +44,8 @@ enum AppMaintenance {
     /// Photo files left behind by deletes (their undo is gone after a relaunch).
     @MainActor
     static func sweepReceipts(context: ModelContext) {
-        let referenced = Set(((try? context.fetch(FetchDescriptor<Receipt>())) ?? []).map(\.fileName))
-        guard !DelimeContainer.loadFailed else { return }
-        ReceiptStore.removeOrphans(keeping: referenced)
+        // A failed fetch must not read as "no receipts", which would delete every photo.
+        guard !DelimeContainer.loadFailed, let receipts = try? context.fetch(FetchDescriptor<Receipt>()) else { return }
+        ReceiptStore.removeOrphans(keeping: Set(receipts.map(\.fileName)))
     }
 }

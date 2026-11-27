@@ -92,11 +92,12 @@ Acceptance: home currency (asks, clears rates), show home currency, exchange rat
   - Not taken: Home currency as a pushed screen; the value-and-chevron row opening the searchable picker sheet is the same pattern as the purchase editor's currency and the backup folder rows. Keeping an unreadable rate after leaving the screen; it's flagged in red when the field loses focus.
 
 ## M10 — Polish and handoff
-- [ ] Empty, loading and error states everywhere; accessibility pass (labels, AX5, Increase Contrast, Reduce Motion); haptics
-- [ ] App icon from `scripts/make-icon.swift`; launch screen
-- [ ] `unslop` and `/ponytail-review` passes, fixes landed
-- [ ] Release compile proof; no-networking grep clean
-- [ ] `README.md`, `TESTFLIGHT.md` (with on-device checklist)
+- [x] Empty, loading and error states everywhere; accessibility pass (labels, AX5, Increase Contrast, Reduce Motion); haptics — every icon-only control and avatar has a label (grep of bare `Image(systemName:)`); the one moving transition (undo toast) follows Reduce Motion; badges, avatars and the colour picker add an outline with Increase Contrast; `.sensoryFeedback` on save, delete, mark as paid, import and restore; export and restore now show progress; m10-* screenshots
+- [x] App icon from `scripts/make-icon.swift` (light, dark, tinted); launch screen (`UILaunchScreen` with `LaunchBackground`)
+- [x] `unslop` and `/ponytail-review` passes, fixes landed — unslop: 20 copy fixes (agreement bugs "1 row need", "1 receipt photo aren’t", an empty "Deleted · " toast, straight apostrophes, one name per action, error messages that say what failed). Ponytail over the whole codebase in four parts; fixed: restore dropped receipts whose photos were still on the phone and swept their files; restore from a folder skipped iCloud placeholders (new phone) and "Choose the folder" restored the newest backup instead of the picked one; a rate above 1,000 was shown grouped and read back 1,000× smaller; a 0 in Percent blocked Save; a kept draft could keep a deleted payer; a scan wiped the add-sheet draft; re-importing a foreign-currency settlement doubled it; rows without a trip made a nameless trip; "den", "all" and "try" on receipts read as currencies; a stray quote swallowed the rest of a CSV; "rent a car" never matched; Mark as paid lost input on a swipe; payment-only trips had no way to Settle up; plus speed (CSV dates without a formatter per row, the import plan once per change, the CSV share file written only when shared, prune reads only receipt ids, export/restore off the main thread, every backup run in a background task) and lean code (one delete loop, one name-suggestion helper, one least-used colour, `Purchase.displayName`, dead code removed). New tests: 3 DelimeCore, 4 app.
+  - Not taken: normalizing history names once per call in `CategoryMatcher.fromHistory` (14 ms at 3,000 purchases; the quick suggestion runs once per name now); the duplicate number check in CSV portions (harmless).
+- [x] Release compile proof; no-networking grep clean — `scripts/check.sh --release`; the Release binary has no demo-data or developer-menu strings
+- [x] `README.md`, `TESTFLIGHT.md` (with on-device checklist)
 
 ## Blockers
 - None.

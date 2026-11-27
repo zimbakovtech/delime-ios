@@ -65,6 +65,8 @@ private let validCases: [(String, String, Int64, String)] = [
     ("350 den", "EUR", 350, "MKD"),
     ("350ден", "EUR", 350, "MKD"),
     ("ден. 35", "EUR", 35, "MKD"),
+    ("den. 35", "EUR", 35, "MKD"),
+    ("лв. 12.50", "EUR", 1250, "BGN"),
     ("ден. 1240", "EUR", 1240, "MKD"),
     ("ден. 12.50", "EUR", 13, "MKD"),
     ("1 234,00 ден", "EUR", 1234, "MKD"),

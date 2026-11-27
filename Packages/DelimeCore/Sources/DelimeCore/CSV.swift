@@ -35,7 +35,8 @@ public enum CSVReader {
                 } else {
                     field.append(scalar)
                 }
-            } else if scalar == "\"" {
+            } else if scalar == "\"", field.allSatisfy({ $0 == " " }) {
+                // Only at a field's start: a stray inch mark ("Pizza 12\"") stays text.
                 inQuotes = true
             } else if scalar == delimiter {
                 endField()
@@ -174,6 +175,10 @@ public enum DelimeCSV {
 
     /// `YYYY-MM-DD HH:mm` local, `YYYY-MM-DD` (taken as 12:00 local) or ISO 8601 with an offset.
     public static func date(_ text: String, timeZone: TimeZone) -> Date? {
+        // The forms Delime writes, without a DateFormatter (slow to make, and a file has thousands of rows).
+        if let match = text.wholeMatch(of: /([0-9]{4})-([0-9]{2})-([0-9]{2})(?: ([0-9]{2}):([0-9]{2}))?/) {
+            return date(year: match.1, month: match.2, day: match.3, hour: match.4 ?? "12", minute: match.5 ?? "00", timeZone: timeZone)
+        }
         let formatter = DateFormatter()
         formatter.locale = Locale(identifier: "en_US_POSIX")
         formatter.calendar = Calendar(identifier: .gregorian)
@@ -184,34 +189,37 @@ public enum DelimeCSV {
             formatter.dateFormat = format
             if let date = formatter.date(from: text) { return date }
         }
-        return day(text, timeZone: timeZone)
+        return nil
     }
 
     /// `YYYY-MM-DD` at 12:00 local, away from any day boundary.
     public static func day(_ text: String, timeZone: TimeZone) -> Date? {
-        guard let match = text.wholeMatch(of: /([0-9]{4})-([0-9]{2})-([0-9]{2})/),
-              let year = Int(match.1), let month = Int(match.2), let day = Int(match.3) else { return nil }
+        guard let match = text.wholeMatch(of: /([0-9]{4})-([0-9]{2})-([0-9]{2})/) else { return nil }
+        return date(year: match.1, month: match.2, day: match.3, hour: "12", minute: "00", timeZone: timeZone)
+    }
+
+    private static func date(year: Substring, month: Substring, day: Substring, hour: Substring, minute: Substring,
+                             timeZone: TimeZone) -> Date? {
+        guard let year = Int(year), let month = Int(month), let day = Int(day), let hour = Int(hour), let minute = Int(minute)
+        else { return nil }
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = timeZone
-        let components = DateComponents(year: year, month: month, day: day, hour: 12)
+        let components = DateComponents(year: year, month: month, day: day, hour: hour, minute: minute)
         guard components.isValidDate(in: calendar), let date = calendar.date(from: components) else { return nil }
         return date
     }
 
-    static func minuteText(_ date: Date, timeZone: TimeZone) -> String {
-        format(date, "yyyy-MM-dd HH:mm", timeZone: timeZone)
-    }
-
     static func dayText(_ date: Date, timeZone: TimeZone) -> String {
-        format(date, "yyyy-MM-dd", timeZone: timeZone)
+        formatter("yyyy-MM-dd", timeZone: timeZone).string(from: date)
     }
 
-    private static func format(_ date: Date, _ pattern: String, timeZone: TimeZone) -> String {
+    /// Made once per file written, not per row.
+    static func formatter(_ pattern: String, timeZone: TimeZone) -> DateFormatter {
         let formatter = DateFormatter()
         formatter.locale = Locale(identifier: "en_US_POSIX")
         formatter.calendar = Calendar(identifier: .gregorian)
         formatter.timeZone = timeZone
         formatter.dateFormat = pattern
-        return formatter.string(from: date)
+        return formatter
     }
 }

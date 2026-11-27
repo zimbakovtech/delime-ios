@@ -33,9 +33,9 @@ struct RootView: View {
 private struct StoreErrorBanner: View {
     var body: some View {
         Label {
-            Text("Delime couldn't open its data. Changes won't be saved. Restart the app.")
+            Text("Delime couldn’t open its data. Changes won’t be saved. Restart the app.")
         } icon: {
-            Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.red)
+            Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(CategoryPalette.fill(0))
         }
         .font(.subheadline)
         .dynamicTypeSize(...DynamicTypeSize.accessibility1)

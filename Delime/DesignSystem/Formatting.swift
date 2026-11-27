@@ -55,6 +55,8 @@ final class Drafts {
 struct TripEditorDraft: Equatable {
     var trip: Ledger.TripDraft
     var people: [String] = []
+    /// Typed in "Add person" but not added yet; added on Save, kept on a swipe.
+    var newPerson = ""
     var hasDates = false
 }
 

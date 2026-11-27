@@ -254,7 +254,7 @@ public struct BackupDocument: Codable, Sendable, Equatable {
                 if purchase.currencyCode.uppercased() == trip.currencyCode.uppercased() {
                     guard purchase.tripAmountMinor == purchase.amountMinor else { return false }
                 } else {
-                    guard purchase.rateToTrip.flatMap(CurrencyConverter.rate(from:)) != nil else { return false }
+                    guard purchase.rateToTrip.flatMap(CurrencyConverter.parseRate) != nil else { return false }
                 }
             }
             for payment in trip.payments {

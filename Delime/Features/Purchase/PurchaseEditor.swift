@@ -8,14 +8,12 @@ import SwiftUI
 struct PurchaseEditorSheet: View {
     let tripID: UUID
     let purchaseID: UUID?
-    var prefill: PurchaseForm?
     @Query private var trips: [Trip]
     @Query private var purchases: [Purchase]
 
-    init(tripID: UUID, purchaseID: UUID?, prefill: PurchaseForm? = nil) {
+    init(tripID: UUID, purchaseID: UUID?) {
         self.tripID = tripID
         self.purchaseID = purchaseID
-        self.prefill = prefill
         _trips = Query(filter: #Predicate<Trip> { $0.id == tripID })
         let id = purchaseID ?? UUID()
         _purchases = Query(filter: #Predicate<Purchase> { $0.id == id })
@@ -23,7 +21,7 @@ struct PurchaseEditorSheet: View {
 
     var body: some View {
         if let trip = trips.first {
-            PurchaseEditor(trip: trip, purchase: purchases.first, prefill: prefill)
+            PurchaseEditor(trip: trip, purchase: purchases.first)
         } else {
             ContentUnavailableView("This trip was deleted", systemImage: "suitcase")
         }
@@ -57,36 +55,29 @@ private struct PurchaseEditor: View {
     @FocusState private var focus: PurchaseEditorField?
     @Environment(\.dynamicTypeSize) private var typeSize
 
-    init(trip: Trip, purchase: Purchase?, prefill: PurchaseForm?) {
+    init(trip: Trip, purchase: Purchase?) {
         self.trip = trip
         self.purchase = purchase
+        let people = trip.sortedPeople.map(\.id)
         var start: PurchaseForm
         if let purchase {
             start = PurchaseForm(purchase)
         } else {
-            let people = trip.sortedPeople.map(\.id)
             let lastPayer = trip.purchases.max { $0.createdAt < $1.createdAt }?.payers.first?.personID
-            var form = PurchaseForm(currency: trip.currencyCode, payer: lastPayer.flatMap { id in people.contains(id) ? id : nil } ?? people.first,
-                                    people: people)
-            if let prefill {
-                form.amountText = prefill.amountText
-                form.currency = prefill.currency
-                form.name = prefill.name
-                form.date = prefill.date
-                form.receiptFileNames = prefill.receiptFileNames
-                form.source = prefill.source
-            }
-            start = form
+            start = PurchaseForm(currency: trip.currencyCode, payer: lastPayer.flatMap { id in people.contains(id) ? id : nil } ?? people.first,
+                                 people: people)
         }
-        if purchase == nil, let scanned = Router.shared.prefill { start = scanned }
         #if DEBUG
         if purchase == nil, DebugLaunch.state == "suggest" { start.amountText = "45"; start.name = "Бензин" }
         #endif
         _initial = State(initialValue: start)
-        let saved = prefill == nil && Router.shared.prefill == nil
-            ? Drafts.shared.purchases[Drafts.purchaseKey(trip: trip.id, purchase: purchase?.id)] : nil
-        _form = State(initialValue: saved ?? start)
-        _keypadShown = State(initialValue: purchase == nil && (saved ?? start).amountText.isEmpty)
+        var current = Drafts.shared.purchases[Drafts.purchaseKey(trip: trip.id, purchase: purchase?.id)] ?? start
+        // A kept draft may name someone removed from the trip since; the split is filtered already.
+        current.payers.removeAll { !people.contains($0.personID) }
+        // A scan from the trip's add menu goes on top of a kept draft, as a scan inside the sheet does.
+        if purchase == nil, let scan = Router.shared.prefill { current.apply(scan) }
+        _form = State(initialValue: current)
+        _keypadShown = State(initialValue: purchase == nil && current.amountText.isEmpty)
     }
 
     private var tripContext: PurchaseForm.Context {
@@ -214,7 +205,7 @@ private struct PurchaseEditor: View {
             }
         } footer: {
             if form.currency != trip.currencyCode {
-                Text("The rate is kept with this purchase. Changing rates in Settings later doesn't change it.")
+                Text("This purchase keeps this rate when you change rates in Settings.")
             }
         }
     }
@@ -263,7 +254,7 @@ private struct PurchaseEditor: View {
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .accessibilityLabel(Text("Can't save yet: \(Self.message(problem))"))
+                    .accessibilityLabel(Text("Can’t save yet: \(Self.message(problem))"))
             }
             if keypadShown {
                 AmountKeypad(text: $form.amountText, fractionDigits: form.digits)
@@ -305,7 +296,9 @@ private struct PurchaseEditor: View {
         case .splitLeft(let money): String(localized: "Split: \(money.formatted()) left to assign")
         case .splitOver(let money): String(localized: "Split: \(money.formatted()) over")
         case .splitUnreadable: String(localized: "Split: check the numbers")
-        case .percentTotal(let bp): String(localized: "Percentages add up to \(PurchaseForm.percentText(bp))%")
+        case .percentTotal(let bp): bp < 10_000
+            ? String(localized: "Split: \(PurchaseForm.percentText(10_000 - bp))% left to assign")
+            : String(localized: "Split: \(PurchaseForm.percentText(bp - 10_000))% over")
         }
     }
 
@@ -321,7 +314,7 @@ private struct PurchaseEditor: View {
         if found == nil {
             try? await Task.sleep(for: .milliseconds(600))
             guard !Task.isCancelled else { return }
-            found = await suggester.suggestion(for: name)
+            found = await suggester.modelSuggestion(for: name)
             guard !Task.isCancelled else { return }
         }
         suggestion = found?.id
@@ -355,7 +348,7 @@ private struct PurchaseEditor: View {
     private func delete(_ purchase: Purchase) {
         let ledger = Ledger(context: context)
         do {
-            let name = purchase.name
+            let name = purchase.displayName
             if let snapshot = try ledger.deletePurchase(purchase) {
                 router.undo = UndoItem(id: UUID(), message: String(localized: "Deleted · \(name)")) { try ledger.restore(snapshot) }
             }

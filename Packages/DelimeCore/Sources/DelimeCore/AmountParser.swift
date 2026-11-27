@@ -8,8 +8,8 @@ public enum AmountParser {
         var text = text.filter { !$0.isWhitespace && $0 != "'" && $0 != "’" }
         if text.first == "(", text.last == ")" { text = String(text.dropFirst().dropLast()) }
         // A marker on either side of the number; a trailing ".–" or ",-" is a zero fraction ("CHF 12.–").
-        // A leading "ден." keeps its dot, else "ден. 35" reads as .35.
-        let pattern = #/(?<pre>[^0-9]*?(?i:ден\.)?)(?<number>[0-9.,]*[0-9])(?:[.,][-–—])?(?<post>[^0-9]*)/#
+        // A leading "ден." (or "den.", "лв.", "дин.", "din.") keeps its dot, else "ден. 35" reads as .35.
+        let pattern = #/(?<pre>[^0-9]*?(?i:(?:ден|den|лв|дин|din)\.)?)(?<number>[0-9.,]*[0-9])(?:[.,][-–—])?(?<post>[^0-9]*)/#
         guard let match = text.wholeMatch(of: pattern) else { return nil }
         let pre = match.pre.trimmingCharacters(in: CharacterSet(charactersIn: "-−"))
         let post = String(match.post)

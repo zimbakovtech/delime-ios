@@ -51,7 +51,7 @@ enum Settings {
     }
 
     static var rateTable: RateTable {
-        RateTable(home: homeCurrency, rates: rates.compactMapValues(CurrencyConverter.rate(from:)))
+        RateTable(home: homeCurrency, rates: rates.compactMapValues(CurrencyConverter.parseRate))
     }
 
     static func setRate(_ rate: Decimal, for code: String) {

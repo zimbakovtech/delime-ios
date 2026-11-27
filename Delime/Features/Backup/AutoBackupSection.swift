@@ -45,7 +45,7 @@ struct AutoBackupSection: View {
                     Button { choosesFolder = true } label: {
                         HStack {
                             Label {
-                                Text("Couldn’t save \(Self.relative(failed)). Choose the folder again.")
+                                Text("Couldn’t back up \(Self.relative(failed)). Choose the folder again.")
                                     .foregroundStyle(Color.primary)
                             } icon: {
                                 Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(CategoryPalette.fill(1))

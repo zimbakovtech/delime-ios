@@ -94,7 +94,7 @@ struct PurchaseForm: Equatable {
 
     /// The rate before any typing: the locked one, else from the typed rates.
     func baseRate(_ context: Context) -> Decimal? {
-        lockedRate.flatMap(CurrencyConverter.rate(from:)) ?? rates(context).rate(from: currency, to: context.currency)
+        lockedRate.flatMap(CurrencyConverter.parseRate) ?? rates(context).rate(from: currency, to: context.currency)
     }
 
     /// Shown as "1 EUR = 61,5 ден" (trip currency first) when a purchase unit is worth less than a
@@ -103,11 +103,12 @@ struct PurchaseForm: Equatable {
         (baseRate(context) ?? 1) < 1
     }
 
-    /// The rate in the shown direction, locale-formatted to 6 significant digits.
+    /// The rate in the shown direction, locale-formatted to 6 significant digits. No grouping: the
+    /// field is edited, and `parseRate` reads a "," as the decimal point ("1,470.59" would be 1.47).
     func rateDisplay(_ context: Context, locale: Locale = .current) -> String {
         guard let rate = baseRate(context), rate > 0 else { return "" }
         let shown = rateIsInverted(context) ? 1 / rate : rate
-        return shown.formatted(.number.precision(.significantDigits(1...6)).locale(locale))
+        return shown.formatted(.number.precision(.significantDigits(1...6)).grouping(.never).locale(locale))
     }
 
     func tripAmount(_ context: Context) -> Money? {
@@ -148,8 +149,9 @@ struct PurchaseForm: Equatable {
             }
             return portions
         case .percent:
+            // Every typed value must read; a 0 leaves that person out, as in Shares (DECISIONS #39).
+            guard context.people.allSatisfy({ (percentTexts[$0] ?? "").isEmpty || basisPoints(percentTexts[$0]) != nil }) else { return nil }
             let weights = context.people.compactMap { id in basisPoints(percentTexts[id]).map { (id, $0) } }.filter { $0.1 > 0 }
-            guard weights.count == context.people.filter({ !(percentTexts[$0] ?? "").isEmpty }).count else { return nil }
             return zip(weights, SplitMath.byPercent(total.minorUnits, basisPoints: weights.map(\.1))).map {
                 Portion(personID: $0.0, amountMinor: $1, weight: $0.1)
             }

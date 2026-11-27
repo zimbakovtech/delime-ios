@@ -23,11 +23,6 @@ public enum CurrencyConverter {
     public static func rateString(_ rate: Decimal) -> String {
         rate.description
     }
-
-    /// A stored canonical rate string.
-    public static func rate(from stored: String) -> Decimal? {
-        parseRate(stored)
-    }
 }
 
 /// The owner's typed rates: "1 <code> = x <home>". The home currency's own rate is 1.

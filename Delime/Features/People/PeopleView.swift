@@ -43,6 +43,10 @@ private struct PeopleList: View {
     }
 
     var body: some View {
+        // Counted once per redraw, not once per person (the field redraws on every keystroke).
+        let counts = trip.purchases.reduce(into: [UUID: Int]()) { counts, purchase in
+            for id in purchase.personIDs { counts[id, default: 0] += 1 }
+        }
         List {
             if !trip.people.isEmpty {
                 Section {
@@ -50,7 +54,7 @@ private struct PeopleList: View {
                         Button {
                             editing = person
                         } label: {
-                            PersonRow(person: person, purchases: purchaseCount(person))
+                            PersonRow(person: person, purchases: counts[person.id] ?? 0)
                         }
                         .tint(.primary)
                         .swipeActions {
@@ -98,22 +102,10 @@ private struct PeopleList: View {
         .sensoryFeedback(.impact(weight: .light), trigger: deletions)
     }
 
-    private func purchaseCount(_ person: Person) -> Int {
-        trip.purchases.filter { $0.personIDs.contains(person.id) }.count
-    }
-
     /// Names from other trips not on this one, most used first, filtered by what's typed.
     private var suggestions: [String] {
-        let typed = DelimeCSV.key(newName)
-        let here = Set(trip.people.map { DelimeCSV.key($0.name) })
-        var counts: [String: (name: String, count: Int)] = [:]
-        for person in allPeople where person.trip?.id != trip.id {
-            let key = DelimeCSV.key(person.name)
-            counts[key] = (counts[key]?.name ?? person.name, (counts[key]?.count ?? 0) + 1)
-        }
-        return counts.filter { !here.contains($0.key) && (typed.isEmpty || $0.key.hasPrefix(typed)) }
-            .sorted { $0.value.count != $1.value.count ? $0.value.count > $1.value.count : $0.key < $1.key }
-            .prefix(5).map(\.value.name)
+        PersonNames.suggestions(from: allPeople.filter { $0.trip?.id != trip.id },
+                                excluding: Set(trip.people.map { DelimeCSV.key($0.name) }), typed: newName)
     }
 
     private func add(_ name: String) {
@@ -153,11 +145,11 @@ private struct PeopleList: View {
         if !purchases.isEmpty {
             let shown = purchases.prefix(3).map { "“\($0)”" }
             parts.append(purchases.count > 3
-                ? String(localized: "\(shown.joined(separator: ", ")) and \(purchases.count - 3) more purchases")
+                ? String(localized: "\(shown.joined(separator: ", ")) and \(purchases.count - 3) more")
                 : shown.formatted(.list(type: .and)))
         }
         if payments > 0 { parts.append(inflected("^[\(payments) recorded payment](inflect: true)")) }
-        return String(localized: "\(blocked.name) is in \(parts.formatted(.list(type: .and))). Take them out of those first.")
+        return String(localized: "\(blocked.name) is in \(parts.formatted(.list(type: .and))). Take \(blocked.name) out of them first.")
     }
 }
 
@@ -255,3 +247,19 @@ private struct PersonEditorSheet: View {
         .environment(Router.shared)
 }
 #endif
+
+/// Name suggestions for "Add person" in the trip editor and on People.
+enum PersonNames {
+    /// Names from `people`, most used first (ties: alphabetical), not in `excluding` (keys), starting with `typed`; at most 5.
+    static func suggestions(from people: [Person], excluding: Set<String>, typed: String) -> [String] {
+        let typed = DelimeCSV.key(typed)
+        var counts: [String: (name: String, count: Int)] = [:]
+        for person in people {
+            let key = DelimeCSV.key(person.name)
+            counts[key] = (counts[key]?.name ?? person.name, (counts[key]?.count ?? 0) + 1)
+        }
+        return counts.filter { !excluding.contains($0.key) && (typed.isEmpty || $0.key.hasPrefix(typed)) }
+            .sorted { $0.value.count != $1.value.count ? $0.value.count > $1.value.count : $0.key < $1.key }
+            .prefix(5).map(\.value.name)
+    }
+}

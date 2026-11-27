@@ -61,7 +61,16 @@ enum AutoBackup {
     static func backUp(ledger: Ledger, now: Date = .now, calendar: Calendar = .current) async -> Outcome {
         guard var state = Settings.autoBackup, !running, !DelimeContainer.loadFailed else { return .notSaved }
         running = true
-        defer { running = false }
+        // Any run (on activation, Back up now) finishes if the app leaves the screen meanwhile.
+        var task = UIBackgroundTaskIdentifier.invalid
+        task = UIApplication.shared.beginBackgroundTask(withName: "Backup") {
+            UIApplication.shared.endBackgroundTask(task)
+            task = .invalid
+        }
+        defer {
+            running = false
+            if task != .invalid { UIApplication.shared.endBackgroundTask(task) }
+        }
         let bookmark = state.bookmark
         var warn = false
         do {
@@ -147,35 +156,45 @@ enum BackupFolder {
     }
 
     /// The backup in a folder the owner picked to restore from: its newest automatic backup, with
-    /// photos read from its Receipts folder.
+    /// photos read from its Receipts folder. On a new iPhone the files may still be iCloud
+    /// placeholders; reading them coordinated downloads them.
     @concurrent
     static func newestBackup(in folder: URL) async throws -> (document: BackupDocument, images: [UUID: Data]) {
         try accessing(folder) {
             let names = try FileManager.default.contentsOfDirectory(atPath: folder.path(percentEncoded: false))
-            guard let newest = names.filter({ AutoBackupPolicy.day(inFileName: $0) != nil && !$0.hasPrefix(".") })
-                .max(by: { (AutoBackupPolicy.day(inFileName: $0) ?? "") < (AutoBackupPolicy.day(inFileName: $1) ?? "") })
-            else { throw BackupError.notDelimeBackup }
-            let document = try BackupDocument.decode(Data(contentsOf: folder.appending(path: newest)))
+            guard let day = names.compactMap(AutoBackupPolicy.day(inFileName:)).max() else { throw BackupError.notDelimeBackup }
+            let document = try BackupDocument.decode(read(folder.appending(path: AutoBackupPolicy.fileName(forDay: day))))
             return (document, images(for: document, in: folder))
         }
     }
 
-    /// Photos for a backup from the Receipts folder beside it, when that folder can be read.
+    /// Photos for a backup from a folder's Receipts folder: the one beside a picked file (readable
+    /// only when iOS allows it), or a folder the owner chose for them.
     @concurrent
-    static func siblingImages(for document: BackupDocument, file: URL) async -> [UUID: Data] {
-        let folder = file.deletingLastPathComponent()
-        return accessing(folder) { images(for: document, in: folder) }
+    static func images(for document: BackupDocument, inFolder folder: URL) async -> [UUID: Data] {
+        accessing(folder) { images(for: document, in: folder) }
     }
 
     private static func images(for document: BackupDocument, in folder: URL) -> [UUID: Data] {
         let photos = folder.appending(path: AutoBackupPolicy.receiptsFolder, directoryHint: .isDirectory)
         var found: [UUID: Data] = [:]
         for receipt in document.trips.flatMap(\.purchases).flatMap(\.receipts) where receipt.imageData == nil {
-            if let data = try? Data(contentsOf: photos.appending(path: AutoBackupPolicy.receiptFileName(receipt.id))) {
+            if let data = try? read(photos.appending(path: AutoBackupPolicy.receiptFileName(receipt.id))) {
                 found[receipt.id] = data
             }
         }
         return found
+    }
+
+    /// Coordinated, so an iCloud file that isn't on this iPhone yet is downloaded first.
+    private static func read(_ file: URL) throws -> Data {
+        var coordination: NSError?
+        var result: Result<Data, Error> = .failure(CocoaError(.fileReadUnknown))
+        NSFileCoordinator().coordinate(readingItemAt: file, options: [], error: &coordination) { url in
+            result = Result { try Data(contentsOf: url) }
+        }
+        if let coordination { throw coordination }
+        return try result.get()
     }
 
     private static func holdsDay(of fileName: String, in folder: URL) throws -> Bool {
@@ -214,17 +233,25 @@ enum BackupFolder {
         var referenced: Set<UUID>? = []
         for name in names where AutoBackupPolicy.day(inFileName: name) != nil && !doomed.contains(name) {
             guard !name.hasPrefix("."), let data = try? Data(contentsOf: folder.appending(path: name)),
-                  let document = try? BackupDocument.decode(data) else {
+                  let ids = try? JSONDecoder().decode(ReceiptIDs.self, from: data) else {
                 referenced = nil
                 break
             }
-            referenced?.formUnion(document.trips.flatMap(\.purchases).flatMap(\.receipts).map(\.id))
+            referenced?.formUnion(ids.trips.flatMap(\.purchases).flatMap(\.receipts).map(\.id))
         }
         let photos = folder.appending(path: AutoBackupPolicy.receiptsFolder, directoryHint: .isDirectory)
         let present = (try? FileManager.default.contentsOfDirectory(atPath: photos.path(percentEncoded: false))) ?? []
         for name in AutoBackupPolicy.receiptsToDelete(present: present, referenced: referenced) ?? [] {
             delete(photos.appending(path: name))
         }
+    }
+
+    /// Only what pruning needs from a kept backup, without decoding and checking all of it each run.
+    private struct ReceiptIDs: Decodable {
+        struct Trip: Decodable { let purchases: [Purchase] }
+        struct Purchase: Decodable { let receipts: [Receipt] }
+        struct Receipt: Decodable { let id: UUID }
+        let trips: [Trip]
     }
 
     private static func delete(_ file: URL) {

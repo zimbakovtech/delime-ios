@@ -26,7 +26,6 @@ private struct TripEditorForm: View {
     @Query private var allPeople: [Person]
     @State private var draft: TripEditorDraft
     @State private var initial: TripEditorDraft
-    @State private var newPerson = ""
     @State private var picksCurrency = false
     @State private var saveFailed = false
     @State private var saved = false
@@ -109,7 +108,7 @@ private struct TripEditorForm: View {
         Section {
             if trip?.currencyIsLocked == true {
                 LabeledContent("Currency") {
-                    Label { Text(verbatim: draft.trip.currencyCode) } icon: { Image(systemName: "lock.fill") }
+                    Label { Text(verbatim: trip?.currencyCode ?? draft.trip.currencyCode) } icon: { Image(systemName: "lock.fill") }
                         .foregroundStyle(.secondary)
                 }
             } else {
@@ -119,7 +118,7 @@ private struct TripEditorForm: View {
                     LabeledContent("Currency") {
                         HStack(spacing: Spacing.s) {
                             Text(verbatim: draft.trip.currencyCode).foregroundStyle(.secondary)
-                            Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
+                            Image(systemName: "chevron.forward").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
                         }
                     }
                     .contentShape(.rect)
@@ -141,11 +140,11 @@ private struct TripEditorForm: View {
                 Text(name)
             }
             .onDelete { draft.people.remove(atOffsets: $0) }
-            TextField("Add person", text: $newPerson, axis: .vertical)
+            TextField("Add person", text: $draft.newPerson, axis: .vertical)
                 .lineLimit(1...3)
                 .textInputAutocapitalization(.words)
                 .submitLabel(.next)
-                .onSubmit { addPerson(newPerson) }
+                .onSubmit { addPerson(draft.newPerson) }
         } header: {
             Text("People")
         } footer: {
@@ -166,23 +165,14 @@ private struct TripEditorForm: View {
 
     /// Names from other trips not added yet, most used first, filtered by what's typed.
     private var suggestions: [String] {
-        let typed = DelimeCSV.key(newPerson)
-        let added = Set(draft.people.map(DelimeCSV.key))
-        var counts: [String: (name: String, count: Int)] = [:]
-        for person in allPeople {
-            let key = DelimeCSV.key(person.name)
-            counts[key] = (counts[key]?.name ?? person.name, (counts[key]?.count ?? 0) + 1)
-        }
-        return counts.filter { !added.contains($0.key) && (typed.isEmpty || $0.key.hasPrefix(typed)) }
-            .sorted { $0.value.count != $1.value.count ? $0.value.count > $1.value.count : $0.key < $1.key }
-            .prefix(5).map(\.value.name)
+        PersonNames.suggestions(from: allPeople, excluding: Set(draft.people.map(DelimeCSV.key)), typed: draft.newPerson)
     }
 
     private func addPerson(_ name: String) {
         let name = name.trimmed
         guard !name.isEmpty, !draft.people.contains(where: { DelimeCSV.key($0) == DelimeCSV.key(name) }) else { return }
         draft.people.append(name)
-        newPerson = ""
+        draft.newPerson = ""
     }
 
     private var startDate: Binding<Date> {
@@ -213,10 +203,7 @@ private struct TripEditorForm: View {
             if let trip {
                 try ledger.updateTrip(trip, with: tripDraft)
             } else {
-                let created = try ledger.addTrip(tripDraft)
-                for name in draft.people + [newPerson.trimmed].filter({ !$0.isEmpty }) {
-                    _ = try? ledger.addPerson(named: name, to: created)
-                }
+                let created = try ledger.addTrip(tripDraft, people: draft.people + [draft.newPerson])
                 router.path = [.trip(created.id)]
             }
             Drafts.shared.trips[Self.key(tripID)] = nil

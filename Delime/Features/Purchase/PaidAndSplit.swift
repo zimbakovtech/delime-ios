@@ -79,7 +79,7 @@ struct RemainderText: View {
         if left.minorUnits > 0 {
             Text("\(Text(MoneyText.string(left)).monospacedDigit()) left to assign")
         } else if left.minorUnits < 0 {
-            Text("\(Text(MoneyText.string(-left)).monospacedDigit()) over").foregroundStyle(.red)
+            Text("\(Text(MoneyText.string(-left)).monospacedDigit()) over").foregroundStyle(CategoryPalette.fill(0))
         }
     }
 }
@@ -233,7 +233,7 @@ struct SplitSection: View {
                     if amount.minorUnits % Int64(count) == 0 {
                         Text("\(Text(MoneyText.string(low)).monospacedDigit()) each")
                     } else {
-                        Text("About \(Text(MoneyText.string(low)).monospacedDigit()) each; the first get the extra \(Text(MoneyText.string(Money(minorUnits: 1, currency: form.currency))).monospacedDigit())")
+                        Text("\(Text(MoneyText.string(low)).monospacedDigit()) or \(Text(MoneyText.string(Money(minorUnits: each + 1, currency: form.currency))).monospacedDigit()) each")
                     }
                 }
             case .exact:

@@ -21,6 +21,16 @@
         }
       }
     },
+    "%@ and %lld more" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ and %2$lld more"
+          }
+        }
+      }
+    },
     "%@ and %lld more purchases" : {
       "localizations" : {
         "en" : {
@@ -66,6 +76,16 @@
     "%@ in iCloud Drive" : {
 
     },
+    "%@ is in %@. Take %@ out of them first." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ is in %2$@. Take %3$@ out of them first."
+          }
+        }
+      }
+    },
     "%@ is in %@. Take them out of those first." : {
       "localizations" : {
         "en" : {
@@ -91,6 +111,16 @@
     },
     "%@ on this iPhone" : {
 
+    },
+    "%@ or %@ each" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ or %2$@ each"
+          }
+        }
+      }
     },
     "%@ over" : {
 
@@ -145,6 +175,9 @@
 
     },
     "%@. Undo available." : {
+
+    },
+    "%@: MKD amounts are whole denars" : {
 
     },
     "0" : {
@@ -240,6 +273,9 @@
 
     },
     "All currencies" : {
+
+    },
+    "All data deleted" : {
 
     },
     "All data deleted." : {
@@ -345,6 +381,9 @@
     "Cancel" : {
 
     },
+    "Can’t save yet: %@" : {
+
+    },
     "Car" : {
 
     },
@@ -429,13 +468,25 @@
     "Couldn't save" : {
 
     },
+    "Couldn’t add the photo" : {
+
+    },
+    "Couldn’t back up %@. Choose the folder again." : {
+
+    },
     "Couldn’t create the backup. Try again." : {
+
+    },
+    "Couldn’t delete the data. Nothing was changed. Try again." : {
 
     },
     "Couldn’t read the photo" : {
 
     },
     "Couldn’t restore this backup. Try again." : {
+
+    },
+    "Couldn’t save" : {
 
     },
     "Couldn’t save %@. Choose the folder again." : {
@@ -498,6 +549,9 @@
     "Deleted · %@" : {
 
     },
+    "Deleted · Receipt photo" : {
+
+    },
     "Delime" : {
 
     },
@@ -505,6 +559,9 @@
 
     },
     "Delime couldn't open its data. Changes won't be saved. Restart the app." : {
+
+    },
+    "Delime couldn’t open its data. Changes won’t be saved. Restart the app." : {
 
     },
     "Delime is locked" : {
@@ -541,6 +598,9 @@
 
     },
     "Drinks" : {
+
+    },
+    "Each person pays back the people they owe directly." : {
 
     },
     "Each person pays back the people they owe, netted only between the two." : {
@@ -612,6 +672,9 @@
     "Favorites" : {
 
     },
+    "Favourites" : {
+
+    },
     "Ferry" : {
 
     },
@@ -646,6 +709,9 @@
 
     },
     "Garden" : {
+
+    },
+    "Gets back %@" : {
 
     },
     "Gifts" : {
@@ -723,7 +789,13 @@
     "Into ^[%lld trip](inflect: true)" : {
 
     },
+    "It replaces everything now in Delime." : {
+
+    },
     "Keep Other" : {
+
+    },
+    "Keep as Other" : {
 
     },
     "Kind" : {
@@ -854,6 +926,9 @@
 
     },
     "Outdoors" : {
+
+    },
+    "Owes %@" : {
 
     },
     "Paid %@" : {
@@ -1001,6 +1076,16 @@
     "Restore without photos" : {
 
     },
+    "Restored ^[%lld trip](inflect: true) and ^[%lld purchase](inflect: true)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Restored ^[%1$lld trip](inflect: true) and ^[%2$lld purchase](inflect: true)"
+          }
+        }
+      }
+    },
     "Restored ^[%lld trip](inflect: true) and ^[%lld purchase](inflect: true)." : {
       "localizations" : {
         "en" : {
@@ -1090,6 +1175,12 @@
     "Split: %@ over" : {
 
     },
+    "Split: %@%% left to assign" : {
+
+    },
+    "Split: %@%% over" : {
+
+    },
     "Split: check the numbers" : {
 
     },
@@ -1159,6 +1250,9 @@
     "The fewest payments that settle everyone. Turn off to pay each person back directly." : {
 
     },
+    "The photo stays attached. Type the amount, or try another photo." : {
+
+    },
     "The rate can’t be read" : {
 
     },
@@ -1214,6 +1308,9 @@
     "This isn’t a Delime backup. Choose a file or folder Delime made." : {
 
     },
+    "This purchase keeps this rate when you change rates in Settings." : {
+
+    },
     "This row can be imported" : {
 
     },
@@ -1230,6 +1327,9 @@
 
     },
     "Today’s backup is already in this folder. The next one is tomorrow." : {
+
+    },
+    "Too many decimals for %@" : {
 
     },
     "Total" : {
@@ -1289,6 +1389,9 @@
     "Type an amount" : {
 
     },
+    "Type the amount" : {
+
+    },
     "Unarchive" : {
 
     },
@@ -1296,6 +1399,9 @@
 
     },
     "Undo" : {
+
+    },
+    "Unknown kind “%@”. Choose Purchase or Payment." : {
 
     },
     "Unknown kind “%@”; use purchase or settlement" : {
@@ -1385,6 +1491,9 @@
     "^[%lld receipt photo](inflect: true) aren’t in this backup and won’t be restored." : {
 
     },
+    "^[%lld receipt photo](inflect: true) missing from this backup won’t be restored." : {
+
+    },
     "^[%lld recorded payment](inflect: true)" : {
 
     },
@@ -1392,6 +1501,9 @@
 
     },
     "^[%lld row](inflect: true) need a fix and won’t be imported" : {
+
+    },
+    "^[%lld row](inflect: true) won’t be imported until fixed" : {
 
     },
     "abroad international" : {
@@ -1635,6 +1747,9 @@
 
     },
     "star special" : {
+
+    },
+    "star special favorites" : {
 
     },
     "suitcase luggage trip" : {

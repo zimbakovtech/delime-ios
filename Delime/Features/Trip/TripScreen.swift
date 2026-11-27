@@ -98,7 +98,7 @@ private struct TripContent: View {
     private func delete(_ purchase: Purchase) {
         let ledger = Ledger(context: context)
         do {
-            let name = purchase.name.isEmpty ? (purchase.category?.name ?? "") : purchase.name
+            let name = purchase.displayName
             if let snapshot = try ledger.deletePurchase(purchase) {
                 deletions += 1
                 router.undo = UndoItem(id: UUID(), message: String(localized: "Deleted · \(name)")) { try ledger.restore(snapshot) }
@@ -132,18 +132,12 @@ struct TripSummarySection: View {
 
     var body: some View {
         Section {
-            if !trip.purchases.isEmpty {
+            // Payments alone (all purchases deleted) still need a way to Settle up and History.
+            if !trip.purchases.isEmpty || !trip.payments.isEmpty {
                 NavigationLink(value: Destination.settle(trip.id)) { hero }
             }
             LabeledContent("Total spent") {
-                if typeSize.isAccessibilitySize {
-                    VStack(alignment: .leading, spacing: 2) {
-                        MoneyText(trip.total).foregroundStyle(.primary)
-                        HomeValueText(money: trip.total)
-                    }
-                } else {
-                    MoneyText(trip.total, showsHome: true).foregroundStyle(.primary)
-                }
+                AmountWithHome(money: trip.total).foregroundStyle(.primary)
             }
             NavigationLink(value: Destination.people(trip.id)) { people }
         }

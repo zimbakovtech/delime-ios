@@ -64,7 +64,7 @@ private struct SettleUpList: View {
                 } footer: {
                     Text(trip.simplifyDebts
                          ? "The fewest payments that settle everyone. Turn off to pay each person back directly."
-                         : "Each person pays back the people they owe, netted only between the two.")
+                         : "Each person pays back the people they owe directly.")
                 }
             }
             Section("Balances") {
@@ -307,6 +307,8 @@ struct MarkPaidSheet: View {
             .sensoryFeedback(.success, trigger: saves)
         }
         .presentationDetents(keypadShown ? [.large] : [.medium, .large])
+        // A partial amount or a note isn't lost to a swipe (DECISIONS #35).
+        .interactiveDismissDisabled(!note.isEmpty || amountText != Money(minorUnits: planned.amountMinor, currency: trip.currencyCode).plainString)
     }
 
     private func save(from: Person?, to: Person?) {

@@ -25,6 +25,24 @@ import Testing
         #expect(draft.rateToTrip == nil)
     }
 
+    @Test func aZeroPercentLeavesThatPersonOut() throws {
+        var percent = form("10")
+        percent.switchMode(to: .percent, context: context)
+        percent.percentTexts = [ana: "50", marko: "50", eva: "0"]
+        #expect(try #require(percent.draft(context)).splits.map(\.amountMinor) == [500, 500])
+    }
+
+    @Test func aRateAboveOneThousandHasNoGroupingToMisread() throws {
+        var form = PurchaseForm(currency: "EUR", payer: ana, people: [ana])
+        form.amountText = "10000"
+        form.currency = "KRW"
+        let krw = PurchaseForm.Context(people: [ana], currency: "EUR", rates: RateTable(home: "EUR", rates: ["KRW": Decimal(string: "0.00068")!]))
+        for locale in ["en_US", "mk_MK"] {
+            let shown = form.rateDisplay(krw, locale: Locale(identifier: locale))
+            #expect(CurrencyConverter.parseRate(shown).map { $0 > 1000 && $0 < 2000 } == true, "\(locale): \(shown) reads back")
+        }
+    }
+
     @Test func saysWhatIsOff() {
         #expect(form("").problem(context) == .noAmount)
         var payers = form("20")
