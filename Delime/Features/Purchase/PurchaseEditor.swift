@@ -86,8 +86,14 @@ private struct PurchaseEditor: View {
 
     var body: some View {
         NavigationStack {
+            ScrollViewReader { proxy in
             Form {
                 amountSection
+                PaidSplitSection(form: $form, trip: trip, context: tripContext, focus: $focus) {
+                    focus = nil
+                    keypadShown = false
+                    withAnimation(.snappy) { proxy.scrollTo(PurchaseEditorAnchor.split, anchor: .top) }
+                }
                 Section {
                     TextField("What was it?", text: $form.name, axis: .vertical)
                         .lineLimit(1...3)
@@ -110,6 +116,16 @@ private struct PurchaseEditor: View {
                     }
                 }
             }
+            .onChange(of: form.payers.count) { old, new in
+                // "Several people paid": the new payer's amount field is in the section below.
+                if new > old, old >= 1 {
+                    keypadShown = false
+                    withAnimation(.snappy) { proxy.scrollTo(PurchaseEditorAnchor.payers, anchor: .top) }
+                }
+            }
+            }
+            // Compact, so Paid by and Split stay above the keypad at large text sizes too.
+            .listSectionSpacing(.compact)
             .navigationTitle(purchase == nil ? "New purchase" : "Edit purchase")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { toolbar }
@@ -143,11 +159,9 @@ private struct PurchaseEditor: View {
 
     private var amountSection: some View {
         Section {
-            // Amount and currency chip side by side; stacked at accessibility sizes.
-            let layout = typeSize.isAccessibilitySize
-                ? AnyLayout(VStackLayout(alignment: .leading, spacing: Spacing.s))
-                : AnyLayout(HStackLayout(alignment: .center, spacing: Spacing.s))
-            layout {
+            // Amount and currency chip side by side at every size (the amount scales down; the chip stops
+            // growing at the first accessibility size), so Paid by and Split stay above the keypad.
+            HStack(alignment: .center, spacing: Spacing.s) {
                 Button {
                     focus = nil
                     keypadShown = true
@@ -175,7 +189,9 @@ private struct PurchaseEditor: View {
                 }
                 .buttonStyle(.bordered)
                 .buttonBorderShape(.capsule)
+                .dynamicTypeSize(...DynamicTypeSize.accessibility1)
                 .accessibilityLabel(Text("Currency, \(form.currency)"))
+                .accessibilityShowsLargeContentViewer()
             }
             if form.source == .scanned, let photo = form.receiptFileNames.first {
                 Button {

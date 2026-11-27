@@ -41,6 +41,16 @@
         }
       }
     },
+    "%@ and ^[%lld other](inflect: true)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ and ^[%2$lld other](inflect: true)"
+          }
+        }
+      }
+    },
     "%@ and ^[%lld other](inflect: true) paid" : {
       "localizations" : {
         "en" : {
@@ -179,6 +189,16 @@
     },
     "%@: MKD amounts are whole denars" : {
 
+    },
+    "%lld of %lld, equally" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld of %2$lld, equally"
+          }
+        }
+      }
     },
     "0" : {
 
@@ -420,6 +440,9 @@
     "Check against the receipt" : {
 
     },
+    "Choose" : {
+
+    },
     "Choose a file" : {
 
     },
@@ -633,10 +656,16 @@
     "Equal" : {
 
     },
+    "Equally between" : {
+
+    },
     "Event" : {
 
     },
     "Everyone is settled" : {
+
+    },
+    "Everyone, equally" : {
 
     },
     "Everything now in Delime is replaced." : {
@@ -646,6 +675,12 @@
 
     },
     "Exact" : {
+
+    },
+    "Exact amounts" : {
+
+    },
+    "Exact, percent or shares…" : {
 
     },
     "Exchange rates" : {
@@ -895,6 +930,9 @@
     "No trip name" : {
 
     },
+    "Nobody" : {
+
+    },
     "Not yet" : {
 
     },
@@ -1137,6 +1175,9 @@
 
     },
     "Settled" : {
+
+    },
+    "Several people paid" : {
 
     },
     "Shares" : {

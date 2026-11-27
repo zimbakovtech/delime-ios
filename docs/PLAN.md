@@ -99,5 +99,9 @@ Acceptance: home currency (asks, clears rates), show home currency, exchange rat
 - [x] Release compile proof; no-networking grep clean — `scripts/check.sh --release`; the Release binary has no demo-data or developer-menu strings
 - [x] `README.md`, `TESTFLIGHT.md` (with on-device checklist)
 
+## UX pass (after the first TestFlight build)
+Acceptance: the owner's trip tasks are quicker and harder to get wrong; every changed screen shot in light, dark and AX5 and reviewed; tests for the new logic.
+- [x] Purchase editor: "Paid by" and "Split" menu rows under the amount, in view above the keypad (DECISIONS #76–77); screens shot (ux-purchase, ux-editPurchase) and reviewed
+
 ## Blockers
 - None.

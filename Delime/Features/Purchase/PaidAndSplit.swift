@@ -5,18 +5,22 @@ typealias EditorFocus = FocusState<PurchaseEditorField?>.Binding
 
 enum PurchaseEditorField: Hashable { case name, note, rate, homeRate(String), payer(UUID), split(UUID) }
 
-// MARK: - Paid by
+// MARK: - Who paid, who shares
 
-/// One payer for the whole amount by default; more payers each with an amount.
-struct PaidBySection: View {
+/// "Paid by" and "Split" right under the amount, so who paid and who shares it are in view while
+/// the keypad is up (a wrong payer is the easiest mistake to save). Each is a menu; the sections
+/// below hold the amounts for several payers and for Exact, Percent and Shares.
+struct PaidSplitSection: View {
     @Binding var form: PurchaseForm
     let trip: Trip
+    let context: PurchaseForm.Context
     var focus: EditorFocus
+    /// Scrolls to the split section, where Exact, Percent and Shares are chosen and typed.
+    let showSplit: () -> Void
 
     var body: some View {
         Section {
-            if form.payers.count <= 1 {
-                // One payer: the row says "Paid by", so the section has no header.
+            Menu {
                 Picker(selection: singlePayer) {
                     ForEach(trip.sortedPeople) { person in
                         Text(person.name).tag(Optional(person.id))
@@ -24,8 +28,132 @@ struct PaidBySection: View {
                 } label: {
                     Text("Paid by")
                 }
-            } else {
-                ForEach($form.payers) { $line in
+                .pickerStyle(.inline)
+                let others = trip.sortedPeople.filter { person in !form.payers.contains { $0.personID == person.id } }
+                if !others.isEmpty, form.payers.count >= 1 {
+                    Menu {
+                        ForEach(others) { person in
+                            Button(person.name) { PaidBySection.addPayer(person.id, to: &form, focus: focus) }
+                        }
+                    } label: {
+                        Label("Several people paid", systemImage: "person.2")
+                    }
+                }
+            } label: {
+                SummaryRow(title: String(localized: "Paid by"), value: payerSummary, people: payerPeople)
+            }
+            .tint(.primary)
+            .accessibilityHint(Text("Choose who paid"))
+            Menu {
+                Toggle("Everyone, equally", isOn: everyone)
+                Section("Equally between") {
+                    ForEach(trip.sortedPeople) { person in
+                        Toggle(person.name, isOn: included(person.id))
+                            .menuActionDismissBehavior(.disabled)
+                    }
+                }
+                // The mode itself is chosen in the split section, which this scrolls to.
+                Button("Exact, percent or shares…", action: showSplit)
+            } label: {
+                SummaryRow(title: String(localized: "Split"), value: splitSummary, people: [])
+            }
+            .tint(.primary)
+            .accessibilityHint(Text("Choose who shares it"))
+        }
+    }
+
+    private var singlePayer: Binding<UUID?> {
+        Binding(get: { form.payers.count == 1 ? form.payers[0].personID : nil },
+                set: { id in form.payers = id.map { [.init(personID: $0)] } ?? [] })
+    }
+
+    private var payerPeople: [Person] { form.payers.compactMap { trip.person($0.personID) } }
+
+    private var payerSummary: String {
+        let names = payerPeople.map(\.name)
+        switch names.count {
+        case 0: return String(localized: "Choose")
+        case 1, 2: return names.formatted(.list(type: .and))
+        default: return inflected("\(names[0]) and ^[\(names.count - 1) other](inflect: true)")
+        }
+    }
+
+    private var splitSummary: String {
+        switch form.splitMode {
+        case .equal:
+            let people = trip.sortedPeople.filter { form.included.contains($0.id) }
+            if people.isEmpty { return String(localized: "Nobody") }
+            if people.count == trip.people.count { return String(localized: "Everyone, equally") }
+            if people.count <= 2 { return people.map(\.name).formatted(.list(type: .and)) }
+            return String(localized: "\(people.count) of \(trip.people.count), equally")
+        case .exact: return String(localized: "Exact amounts")
+        case .percent: return String(localized: "Percent")
+        case .shares: return String(localized: "Shares")
+        }
+    }
+
+    private var everyone: Binding<Bool> {
+        Binding(get: { form.splitMode == .equal && trip.people.allSatisfy { form.included.contains($0.id) } },
+                set: { _ in
+                    form.splitMode = .equal
+                    form.included = Set(context.people)
+                })
+    }
+
+    private func included(_ id: UUID) -> Binding<Bool> {
+        Binding(get: { form.splitMode == .equal && form.included.contains(id) }, set: { isIn in
+            if form.splitMode != .equal { form.switchMode(to: .equal, context: context) }
+            if isIn { form.included.insert(id) } else { form.included.remove(id) }
+        })
+    }
+
+}
+
+/// A menu row that reads like a picker: the title, then the value with the people's avatars.
+private struct SummaryRow: View {
+    let title: String
+    let value: String
+    let people: [Person]
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    var body: some View {
+        let layout = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2))
+            : AnyLayout(HStackLayout(spacing: Spacing.s))
+        layout {
+            Text(title).foregroundStyle(.primary)
+            if !typeSize.isAccessibilitySize { Spacer(minLength: Spacing.s) }
+            HStack(spacing: Spacing.s) {
+                if !typeSize.isAccessibilitySize, people.count == 1, let person = people.first {
+                    PersonAvatar(person, size: .small).accessibilityHidden(true)
+                }
+                Text(value)
+                    .foregroundStyle(Color.brand)
+                    .multilineTextAlignment(typeSize.isAccessibilitySize ? .leading : .trailing)
+                Image(systemName: "chevron.up.chevron.down")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(Color.brand)
+                    .accessibilityHidden(true)
+            }
+        }
+        .frame(minHeight: 32)
+        .contentShape(.rect)
+        .accessibilityElement(children: .combine)
+    }
+}
+
+// MARK: - Several payers
+
+/// Each payer's amount, when several people paid (one payer is chosen in `PaidSplitSection`).
+struct PaidBySection: View {
+    @Binding var form: PurchaseForm
+    let trip: Trip
+    var focus: EditorFocus
+
+    var body: some View {
+        if form.payers.count > 1 {
+        Section {
+            ForEach($form.payers) { $line in
                     if let person = trip.person(line.personID) {
                         AmountEntryRow(person: person, text: $line.text, suffix: CurrencySymbol.symbol(for: form.currency))
                             .focused(focus, equals: .payer(person.id))
@@ -35,34 +163,31 @@ struct PaidBySection: View {
                                 }
                             }
                     }
-                }
             }
             let others = trip.sortedPeople.filter { person in !form.payers.contains { $0.personID == person.id } }
             if !others.isEmpty {
                 Menu {
                     ForEach(others) { person in
-                        Button(person.name) { addPayer(person.id) }
+                        Button(person.name) { Self.addPayer(person.id, to: &form, focus: focus) }
                     }
                 } label: {
                     Label("Add payer", systemImage: "plus.circle")
                 }
             }
         } header: {
-            if form.payers.count > 1 { Text("Paid by") }
+            Text("Paid by")
         } footer: {
-            if form.payers.count > 1, let amount = form.amount, let paid = form.payerPortions(total: amount) {
+            if let amount = form.amount, let paid = form.payerPortions(total: amount) {
                 let left = amount.minorUnits - paid.reduce(0) { $0 + $1.amountMinor }
                 RemainderText(left: Money(minorUnits: left, currency: form.currency))
             }
         }
-    }
-
-    private var singlePayer: Binding<UUID?> {
-        Binding(get: { form.payers.first?.personID }, set: { id in form.payers = id.map { [.init(personID: $0)] } ?? [] })
+        .id(PurchaseEditorAnchor.payers)
+        }
     }
 
     /// The first payer keeps the whole amount until the others are typed in.
-    private func addPayer(_ id: UUID) {
+    static func addPayer(_ id: UUID, to form: inout PurchaseForm, focus: EditorFocus) {
         if form.payers.count == 1, let amount = form.amount {
             form.payers[0].text = PurchaseForm.editable(amount)
         }
@@ -70,6 +195,9 @@ struct PaidBySection: View {
         focus.wrappedValue = .payer(id)
     }
 }
+
+/// Scroll targets in the purchase editor.
+enum PurchaseEditorAnchor: Hashable { case payers, split }
 
 /// "€12.00 left to assign" or "€3.00 over"; nothing when it adds up.
 struct RemainderText: View {
@@ -170,6 +298,7 @@ struct SplitSection: View {
         } footer: {
             footer
         }
+        .id(PurchaseEditorAnchor.split)
     }
 
     private var mode: Binding<SplitMode> {
