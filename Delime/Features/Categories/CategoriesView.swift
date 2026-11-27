@@ -32,6 +32,7 @@ struct CategoriesView: View {
             }
         }
         .navigationTitle("Categories")
+        .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button("New category", systemImage: "plus") { editing = CategoryEditorItem(category: nil) }

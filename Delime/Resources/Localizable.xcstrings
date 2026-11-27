@@ -53,6 +53,9 @@
     "%@ has fewer decimals" : {
 
     },
+    "%@ in iCloud Drive" : {
+
+    },
     "%@ is in %@. Take them out of those first." : {
       "localizations" : {
         "en" : {
@@ -75,6 +78,9 @@
           }
         }
       }
+    },
+    "%@ on this iPhone" : {
+
     },
     "%@ over" : {
 
@@ -208,6 +214,9 @@
     "All currencies" : {
 
     },
+    "All data deleted." : {
+
+    },
     "Already in Delime" : {
 
     },
@@ -218,6 +227,9 @@
 
     },
     "Amounts use a dot for decimals." : {
+
+    },
+    "An exported backup is one file with the receipt photos in it, to save or AirDrop anywhere. To restore an automatic backup, choose its folder." : {
 
     },
     "Another category already has that name." : {
@@ -241,8 +253,27 @@
     "Audio" : {
 
     },
+    "Automatic backup" : {
+
+    },
+    "Back up now" : {
+
+    },
     "Backup and data" : {
 
+    },
+    "Backup didn’t save" : {
+
+    },
+    "Backup from %@: ^[%lld trip](inflect: true) and ^[%lld purchase](inflect: true)." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Backup from %1$@: ^[%2$lld trip](inflect: true) and ^[%3$lld purchase](inflect: true)."
+          }
+        }
+      }
     },
     "Bakery" : {
 
@@ -272,6 +303,9 @@
 
     },
     "Bus" : {
+
+    },
+    "CSV" : {
 
     },
     "Camping" : {
@@ -313,7 +347,13 @@
     "Choose a file" : {
 
     },
+    "Choose another folder" : {
+
+    },
     "Choose photos" : {
+
+    },
+    "Choose the folder" : {
 
     },
     "Choose who paid" : {
@@ -349,6 +389,24 @@
     "Couldn't save" : {
 
     },
+    "Couldn’t create the backup. Try again." : {
+
+    },
+    "Couldn’t restore this backup. Try again." : {
+
+    },
+    "Couldn’t save %@. Choose the folder again." : {
+
+    },
+    "Couldn’t save the backup. Try again." : {
+
+    },
+    "Couldn’t save · Nothing was changed. Try again." : {
+
+    },
+    "Couldn’t use this folder. Choose another." : {
+
+    },
     "Couple" : {
 
     },
@@ -373,6 +431,12 @@
     "Delete" : {
 
     },
+    "Delete all data" : {
+
+    },
+    "Delete all data?" : {
+
+    },
     "Delete photo" : {
 
     },
@@ -391,7 +455,16 @@
     "Deleted · %@" : {
 
     },
+    "Delime backup %@" : {
+
+    },
     "Delime couldn't open its data. Changes won't be saved. Restart the app." : {
+
+    },
+    "Delime keeps the last 14 days and the first backup of each month for a year, with receipt photos in a Receipts folder beside them. To use one, tap Restore from backup." : {
+
+    },
+    "Delime saves a backup once a day, and when you leave the app after changes, in a folder you choose. Choose one in iCloud Drive so your trips survive deleting the app or losing the phone." : {
 
     },
     "Deliveries" : {
@@ -451,6 +524,9 @@
     "Everyone is settled" : {
 
     },
+    "Everything now in Delime is replaced." : {
+
+    },
     "Exact" : {
 
     },
@@ -458,6 +534,9 @@
 
     },
     "Export CSV" : {
+
+    },
+    "Export backup" : {
 
     },
     "Family" : {
@@ -473,6 +552,9 @@
 
     },
     "Flights" : {
+
+    },
+    "Folder" : {
 
     },
     "Food & drink" : {
@@ -580,6 +662,9 @@
     "Lab tests" : {
 
     },
+    "Last backup" : {
+
+    },
     "Lime" : {
 
     },
@@ -662,6 +747,9 @@
     "No trip name" : {
 
     },
+    "Not yet" : {
+
+    },
     "Note" : {
 
     },
@@ -672,6 +760,9 @@
 
     },
     "OK" : {
+
+    },
+    "Open Delime to choose the backup folder again." : {
 
     },
     "Orange" : {
@@ -783,6 +874,9 @@
     "Receipt photo" : {
 
     },
+    "Receipt photos are in the backup folder" : {
+
+    },
     "Receipts" : {
 
     },
@@ -801,11 +895,33 @@
     "Repairs" : {
 
     },
+    "Replace" : {
+
+    },
+    "Replace all data?" : {
+
+    },
     "Restaurant" : {
 
     },
     "Restore a backup" : {
 
+    },
+    "Restore from backup" : {
+
+    },
+    "Restore without photos" : {
+
+    },
+    "Restored ^[%lld trip](inflect: true) and ^[%lld purchase](inflect: true)." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Restored ^[%1$lld trip](inflect: true) and ^[%2$lld purchase](inflect: true)."
+          }
+        }
+      }
     },
     "Row %lld" : {
 
@@ -964,6 +1080,15 @@
     "Then “%@” is deleted. You can undo it." : {
 
     },
+    "This backup is damaged. Nothing was changed." : {
+
+    },
+    "This backup is from a newer version of Delime. Update Delime, then restore it." : {
+
+    },
+    "This backup keeps its photos in the Receipts folder beside it. Choose the folder that holds the backup to bring them back too." : {
+
+    },
     "This deletes ^[%lld purchase](inflect: true), ^[%lld payment](inflect: true) and their receipt photos. It can’t be undone." : {
       "localizations" : {
         "en" : {
@@ -983,7 +1108,13 @@
     "This file isn’t text. Choose a CSV file." : {
 
     },
+    "This folder is only on this iPhone. Choose one in iCloud Drive so backups survive losing the phone." : {
+
+    },
     "This isn’t a Delime CSV file. It needs the columns %@." : {
+
+    },
+    "This isn’t a Delime backup. Choose a file or folder Delime made." : {
 
     },
     "This row can be imported" : {
@@ -999,6 +1130,9 @@
 
     },
     "Today" : {
+
+    },
+    "Today’s backup is already in this folder. The next one is tomorrow." : {
 
     },
     "Total" : {
@@ -1029,6 +1163,12 @@
 
     },
     "Trips & fun" : {
+
+    },
+    "Trips, people, purchases, payments, receipt photos, categories and typed rates are removed, and automatic backup turns off. Your preferences stay." : {
+
+    },
+    "Trips, people, purchases, payments, receipt photos, categories and typed rates are removed. Your preferences stay." : {
 
     },
     "Try another photo." : {
@@ -1120,6 +1260,9 @@
           }
         }
       }
+    },
+    "^[%lld receipt photo](inflect: true) aren’t in this backup and won’t be restored." : {
+
     },
     "^[%lld recorded payment](inflect: true)" : {
 

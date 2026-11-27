@@ -74,7 +74,7 @@ struct DestinationView: View {
         case .settle(let id): SettleUpView(tripID: id)
         case .categories: CategoriesView()
         case .exchangeRates: Text("Exchange rates")
-        case .backup: Text("Backup and data")
+        case .backup: BackupView()
         case .debugMenu:
             #if DEBUG
             DebugMenuView()

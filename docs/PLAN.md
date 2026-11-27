@@ -74,9 +74,10 @@ Evidence: 28 app tests (one-write import with source Imported, preview balances 
 
 ## M7 — Backup
 Acceptance: manual export with embedded photos and restore (validates, asks, replaces); automatic backup on activation (≥ 20 h) and on background when changed; receipts folder written once and pruned by reference; retention; 3-day warning; delete all turns it off.
-- [ ] Export backup / Restore from backup
-- [~] Automatic backup section, policy, background task, notification
-- [ ] Screens screenshotted and reviewed
+Evidence: 34 app tests (export → restore brings trips, rates, categories, payments and photos back; a receipt without its photo is left out; automatic backup through a real bookmark writes the JSON without photos and the Receipts folder, replaces today's own file, keeps another setup's file of today, prunes photos by reference; nothing written without trips; delete all turns it off); off, on, failed, local, scrolled AX5 and restore shot; review found 10 items (fixture ran a real backup, restore message order, date formats, folder wording, footer spacing, AX5 toggle), 9 fixed, 1 rejected (a simulator back-link in one frame).
+- [x] Export backup (one JSON with photos embedded) / Restore from backup (a file, or a folder with its newest automatic backup and Receipts; validates, asks, replaces)
+- [~] Automatic backup section, policy, Receipts folder written once and pruned by reference, activation and background-time runs, 3-day notification (folder access after relaunch and the background run are checked on the phone)
+- [x] Screens screenshotted and reviewed
 
 ## M8 — Receipt scanning
 Acceptance: scan from document camera or library; model or fallback fills a draft; editor opens prefilled with the scan attached; nothing saved without Save.

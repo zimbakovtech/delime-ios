@@ -1,8 +1,10 @@
 import SwiftData
 import SwiftUI
+import UserNotifications
 
 @main
 struct DelimeApp: App {
+    @Environment(\.scenePhase) private var scenePhase
     private let router = Router.shared
 
     init() {
@@ -13,6 +15,7 @@ struct DelimeApp: App {
         DebugLaunch.apply(context: context)
         #endif
         AppMaintenance.sweepReceipts(context: context)
+        UNUserNotificationCenter.current().delegate = NotificationHandler.shared
     }
 
     var body: some Scene {
@@ -23,6 +26,17 @@ struct DelimeApp: App {
                 .onOpenURL { router.open(url: $0) }
         }
         .modelContainer(DelimeContainer.shared)
+        .onChange(of: scenePhase, initial: true) { _, phase in
+            #if DEBUG
+            // The demo backup states use a placeholder folder; a real run would record a failure.
+            if DebugLaunch.state?.hasPrefix("autoBackup") == true { return }
+            #endif
+            switch phase {
+            case .active: Task { await AutoBackup.runIfDue() }
+            case .background: AutoBackup.runOnBackground()
+            default: break
+            }
+        }
     }
 }
 

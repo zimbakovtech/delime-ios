@@ -1,4 +1,5 @@
 #if DEBUG
+import DelimeCore
 import SwiftData
 import SwiftUI
 
@@ -25,6 +26,19 @@ enum DebugLaunch {
         }
         if state == "empty" {
             try? Ledger(context: context).deleteAllData()
+        }
+        if let state, state.hasPrefix("autoBackup") {
+            // A placeholder bookmark: the screen shows the state; a real run would report the folder unreachable.
+            var backup = AutoBackupState(bookmark: Data([1]), folderName: "Delime",
+                                         inCloud: state != "autoBackupLocal", turnedOnAt: .now.addingTimeInterval(-10 * 86_400))
+            backup.lastSuccess = .now.addingTimeInterval(-1_800)
+            if state == "autoBackupFailed" {
+                backup.lastSuccess = .now.addingTimeInterval(-4 * 86_400)
+                backup.lastFailure = .now.addingTimeInterval(-3_600)
+            }
+            Settings.autoBackup = backup
+        } else if arguments.bool(forKey: "DelimeDemoData") {
+            Settings.autoBackup = nil
         }
         if state == "settled" || state == "direct", let trip = firstTrip(context) {
             let ledger = Ledger(context: context)
