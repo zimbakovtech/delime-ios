@@ -13,7 +13,7 @@ Delime (Macedonian "делиме", "we split") is a private iPhone app for split
 3. In any trip I see at a glance who owes whom and record a payment in a few taps.
 4. My data survives deleting the app or losing the phone.
 
-**Non-goals (v1):** friends using the app or shared trips, accounts, servers, any networking (rates are typed by hand), marking which person is "me", trip insights and charts, sharing the plan as an image, widgets, Shortcuts actions and Control Center controls, natural-language or voice entry, splitting a receipt by item, payment links, Android, iPad layouts, ads, analytics, UI languages other than English.
+**Non-goals (v1):** friends using the app or shared trips, accounts, servers, any networking (rates are typed by hand), marking which person is "me", trip insights and charts, sharing the plan as an image (it's shared as text), widgets, Shortcuts actions and Control Center controls, natural-language or voice entry, splitting a receipt by item, payment links, Android, iPad layouts, ads, analytics, UI languages other than English.
 
 **Anti-goals (failure even if it works):** data leaving the phone unless the owner exports or shares a file or picks an iCloud Drive backup folder; a balance off by a cent; anything an AI feature produced saved without confirmation; a UI that looks like a generic AI-generated app or a ported Android app; `main` flooded with small commits.
 
@@ -57,6 +57,8 @@ Delime (Macedonian "делиме", "we split") is a private iPhone app for split
 ### 5.2 People
 - People belong to a trip. Add (the name field suggests names from other trips), rename, change colour (new people get the least-used palette colour in that trip), delete. Deleting someone who appears in a purchase or payment is blocked with a message naming those purchases.
 - Avatar: initials (first letters of the first and last word, at most two, uppercased) on the person's colour.
+- People rows show each person's balance in words and open their **breakdown**; Edit (rename, colour) and Delete are swipe actions.
+- **Person breakdown** (from People and from Settle up's balances): the balance with the sum spelled out under it ("Paid €210.00 − share €229.43 − received €20.00 = owes €39.43"); every purchase they paid and their share of each purchase they're in, in trip currency, each list with its total; their payments. Tapping a purchase opens it. Share sends the same breakdown as text; Edit renames or recolours.
 
 ### 5.3 Categories
 - Built-ins are the Flutter app's eight, same names and order: Food `fork.knife`, Drinks `wineglass.fill`, Transport `car.fill`, Accommodation `bed.double.fill`, Groceries `cart.fill`, Activities `figure.hiking`, Shopping `bag.fill`, Other `square.grid.2x2.fill`, each with a palette colour.
@@ -75,7 +77,9 @@ Delime (Macedonian "делиме", "we split") is a private iPhone app for split
 ### 5.5 Settle up
 - **Balances:** each person's paid, share and balance, in trip currency. Green = gets money back, red = owes, always with words ("gets back €12.00", "owes €8.50", "settled").
 - **The plan,** with "Simplify debts" remembered per trip (default on). On: fewest payments (biggest debtor pays biggest creditor, repeat). Off: direct payments per pair, netted only between the two people. Exact port of Flutter `SettlementService`; people are ordered by name as the Android app loaded them (case-insensitive, then id), so an imported trip shows the Android plan.
-- Each plan row ("Ana pays Marko €20.00") has **Mark as paid**: amount (prefilled, editable for a partial payment), date (now), optional note ("cash", "Revolut"). Recorded payments reduce the balances and are listed under History, newest first, with swipe to delete and undo.
+- Each plan row ("Ana pays Marko €20.00") has **Mark as paid** beside it (stacked at accessibility sizes): amount (prefilled, editable for a partial payment), date (now), optional note ("cash", "Revolut"). Recorded payments reduce the balances and are listed under History, newest first, with swipe to delete and undo.
+- **Record a different payment** under the plan: the amount on the keypad, then From and To (with what each owes or gets back now), date and note, for money that moved outside the plan.
+- Balances open the person breakdown (§5.2). **Share** in the toolbar sends the plan and every balance with its parts as plain text through the share sheet, for the group chat; nothing leaves the phone unless the owner shares it.
 - All even: "Everyone is settled" with the trip total. Home-currency values beside amounts per §4.
 
 ### 5.6 Apple Intelligence (on device)
@@ -130,7 +134,7 @@ SwiftData models (`Delime/Models`), store in the app container:
 
 ## 7. Screens
 
-1. Trips (home) · 2. Trip editor · 3. Trip (summary + purchases by day, search) · 4. Purchase editor (keypad, currency picker, rate, category grid, payers, split modes, date, note, receipts) · 5. Receipt viewer · 6. People (+ person editor) · 7. Settle up (balances, plan, simplify, history) · 8. Mark as paid · 9. Settings · 10. Exchange rates · 11. Categories + category editor (symbol and colour pickers, move-on-delete) · 12. Backup and data · 13. Import preview + row editor + done · 14. Scan receipt (camera/library → reading → prefilled editor) · 15. Lock screen · 16. Developer menu (DEBUG).
+1. Trips (home) · 2. Trip editor · 3. Trip (summary + purchases by day, search) · 4. Purchase editor (keypad, currency picker, rate, category grid, payers, split modes, date, note, receipts) · 5. Receipt viewer · 6. People (+ person editor, person breakdown) · 7. Settle up (balances, plan, simplify, history, share) · 8. Mark as paid and Record payment · 9. Settings · 10. Exchange rates · 11. Categories + category editor (symbol and colour pickers, move-on-delete) · 12. Backup and data · 13. Import preview + row editor + done · 14. Scan receipt (camera/library → reading → prefilled editor) · 15. Lock screen · 16. Developer menu (DEBUG).
 
 Every list has an empty state (`ContentUnavailableView`); import, export, restore and scan show error states.
 

@@ -41,7 +41,10 @@ final class Router {
         case .trips: show([])
         case .trip: show(trip.map { [.trip($0)] } ?? [])
         case .people: show(trip.map { [.trip($0), .people($0)] } ?? [])
-        case .settle, .history, .markPaid: show(trip.map { [.trip($0), .settle($0)] } ?? [])
+        case .settle, .history, .markPaid, .recordPayment: show(trip.map { [.trip($0), .settle($0)] } ?? [])
+        case .person:
+            // The first person who owes: the "why do I owe this?" case.
+            if let trip, let person = firstDebtor(in: trip) { show([.trip(trip), .settle(trip), .person(trip: trip, person: person)]) }
         case .newTrip: sheet = .tripEditor(nil)
         case .editTrip: sheet = trip.map { .tripEditor($0) }
         case .purchase: if let trip { show([.trip(trip)]); sheet = .purchase(trip: trip, purchase: nil) }
@@ -104,6 +107,12 @@ final class Router {
         }
         #endif
         return (purchases.first { !$0.receipts.isEmpty } ?? purchases.first)?.id
+    }
+
+    private func firstDebtor(in tripID: UUID) -> UUID? {
+        let context = DelimeContainer.shared.mainContext
+        let trip = try? context.fetch(FetchDescriptor<Trip>(predicate: #Predicate { $0.id == tripID })).first
+        return trip.flatMap { trip in (trip.balances.first { $0.net < 0 } ?? trip.balances.first)?.personID }
     }
 
     private func receiptFiles(in tripID: UUID) -> [String] {

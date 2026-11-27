@@ -3,7 +3,7 @@ import Foundation
 /// Every screen reachable with `-DelimeRoute <route>` (DEBUG screenshots). Routes that need a trip
 /// open the first active trip (the most recently changed).
 enum AppRoute: String, CaseIterable, Sendable {
-    case trips, trip, newTrip, editTrip, people, settle, history, markPaid
+    case trips, trip, newTrip, editTrip, people, person, settle, history, markPaid, recordPayment
     case purchase, editPurchase, receipt, scan
     case settings, categories, newCategory, rates, backup
     case importFile = "import"
@@ -14,6 +14,7 @@ enum AppRoute: String, CaseIterable, Sendable {
 enum Destination: Hashable {
     case trip(UUID)
     case people(UUID)
+    case person(trip: UUID, person: UUID)
     case settle(UUID)
     case categories
     case exchangeRates

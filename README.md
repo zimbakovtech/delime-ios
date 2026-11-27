@@ -8,7 +8,7 @@ Local only: SwiftUI, SwiftData, iOS 27, Swift 6. No networking, accounts, analyt
 
 - **Trips** with people, a trip currency, dates and a colour; archive and delete.
 - **Purchases** in any currency, converted at a rate you type and locked when saved. Several payers; split equally, by shares, by percent or by exact amounts; categories, notes, an editable date and receipt photos.
-- **Settle up**: each person's balance in words ("owes", "gets back"), the fewest payments (or one payment per purchase), marking payments as paid, and the history.
+- **Settle up**: each person's balance in words ("owes", "gets back"), the fewest payments (or one payment per purchase), marking payments as paid or recording any other payment, and the history. Each person has a breakdown of what they paid and their share of every purchase, and both the plan and a person's breakdown can be shared as text to the group chat.
 - **Receipt scanning**: the document camera or a photo, then Vision and the on-device model read the total, currency, date and merchant into the purchase editor. Nothing is saved until you tap Save.
 - **Category suggestions** from your own history, a word list and the on-device model.
 - **CSV import and export** (the Delime CSV v1 format, which also carries the Android data) with a preview to check before anything is written.

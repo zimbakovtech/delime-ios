@@ -43,21 +43,21 @@ private struct PeopleList: View {
     }
 
     var body: some View {
-        // Counted once per redraw, not once per person (the field redraws on every keystroke).
-        let counts = trip.purchases.reduce(into: [UUID: Int]()) { counts, purchase in
-            for id in purchase.personIDs { counts[id, default: 0] += 1 }
-        }
+        // Computed once per redraw, not once per person (the field redraws on every keystroke).
+        let balances = Dictionary(trip.balances.map { ($0.personID, $0.net) }, uniquingKeysWith: +)
         List {
             if !trip.people.isEmpty {
                 Section {
                     ForEach(trip.sortedPeople) { person in
-                        Button {
-                            editing = person
-                        } label: {
-                            PersonRow(person: person, purchases: counts[person.id] ?? 0)
+                        NavigationLink(value: Destination.person(trip: trip.id, person: person.id)) {
+                            PersonRow(person: person, net: Money(minorUnits: balances[person.id] ?? 0, currency: trip.currencyCode))
                         }
-                        .tint(.primary)
                         .swipeActions {
+                            Button("Delete", systemImage: "trash", role: .destructive) { delete(person) }
+                            Button("Edit", systemImage: "pencil") { editing = person }
+                        }
+                        .contextMenu {
+                            Button("Edit", systemImage: "pencil") { editing = person }
                             Button("Delete", systemImage: "trash", role: .destructive) { delete(person) }
                         }
                     }
@@ -153,9 +153,10 @@ private struct PeopleList: View {
     }
 }
 
+/// A person with their balance in words; opens their breakdown.
 private struct PersonRow: View {
     let person: Person
-    let purchases: Int
+    let net: Money
 
     var body: some View {
         HStack(spacing: Spacing.m) {
@@ -163,20 +164,16 @@ private struct PersonRow: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(person.name)
                     .alignmentGuide(.listRowSeparatorLeading) { $0[.leading] }
-                Text(purchases == 0 ? String(localized: "No purchases yet") : inflected("In ^[\(purchases) purchase](inflect: true)"))
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                BalanceText(net: net).font(.subheadline.weight(.semibold))
             }
             Spacer(minLength: 0)
         }
-        .contentShape(.rect)
         .accessibilityElement(children: .combine)
-        .accessibilityHint(Text("Rename or change colour"))
     }
 }
 
 /// Rename and recolour. Swipe-dismiss is held while there are changes, so nothing typed is lost.
-private struct PersonEditorSheet: View {
+struct PersonEditorSheet: View {
     let person: Person
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss

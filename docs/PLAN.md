@@ -102,6 +102,8 @@ Acceptance: home currency (asks, clears rates), show home currency, exchange rat
 ## UX pass (after the first TestFlight build)
 Acceptance: the owner's trip tasks are quicker and harder to get wrong; every changed screen shot in light, dark and AX5 and reviewed; tests for the new logic.
 - [x] Purchase editor: "Paid by" and "Split" menu rows under the amount, in view above the keypad (DECISIONS #76–77); screens shot (ux-purchase, ux-editPurchase) and reviewed
+- [x] Person breakdown from People and Settle up, with the sum spelled out and Share as text (#78, #81) — `ShareTextTests` (parts add up to paid and share for every person, the sum with paid back and received, a person's text)
+- [x] Settle up: Share the plan and balances as text, compact plan rows, "Record a different payment", History rows (#79–80) — `ShareTextTests` (plan text, settled trip); screens shot (ux-person, ux-people, ux-settle, ux-recordPayment, ux-history) and reviewed
 
 ## Blockers
 - None.

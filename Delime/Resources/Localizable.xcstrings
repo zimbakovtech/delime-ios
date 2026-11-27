@@ -158,8 +158,41 @@
         }
       }
     },
+    "%@ pays %@ %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ pays %2$@ %3$@"
+          }
+        }
+      }
+    },
+    "%@ spent" : {
+
+    },
     "%@ to settle" : {
 
+    },
+    "%@ · %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · %2$@"
+          }
+        }
+      }
+    },
+    "%@ · total %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · total %2$@"
+          }
+        }
+      }
     },
     "%@, %@" : {
       "localizations" : {
@@ -199,6 +232,9 @@
           }
         }
       }
+    },
+    "+ paid back %@" : {
+
     },
     "0" : {
 
@@ -458,6 +494,9 @@
     "Choose the folder" : {
 
     },
+    "Choose two different people." : {
+
+    },
     "Choose who paid" : {
 
     },
@@ -629,6 +668,9 @@
     "Each person pays back the people they owe, netted only between the two." : {
 
     },
+    "Edit" : {
+
+    },
     "Edit category" : {
 
     },
@@ -729,6 +771,9 @@
 
     },
     "Friends" : {
+
+    },
+    "From" : {
 
     },
     "From other trips" : {
@@ -969,8 +1014,21 @@
     "Owes %@" : {
 
     },
+    "Paid" : {
+
+    },
     "Paid %@" : {
 
+    },
+    "Paid %@ − share %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Paid %1$@ − share %2$@"
+          }
+        }
+      }
     },
     "Paid by" : {
 
@@ -1003,6 +1061,9 @@
 
     },
     "Payment" : {
+
+    },
+    "Payments" : {
 
     },
     "People" : {
@@ -1044,6 +1105,9 @@
     "Purchase" : {
 
     },
+    "Purchases %@ paid or shares appear here." : {
+
+    },
     "Purchases are split between them." : {
 
     },
@@ -1079,6 +1143,12 @@
 
     },
     "Receipts" : {
+
+    },
+    "Record a different payment" : {
+
+    },
+    "Record payment" : {
 
     },
     "Red" : {
@@ -1174,10 +1244,19 @@
     "Settle up" : {
 
     },
+    "Settle up · %@" : {
+
+    },
     "Settled" : {
 
     },
     "Several people paid" : {
+
+    },
+    "Share" : {
+
+    },
+    "Share %@" : {
 
     },
     "Shares" : {
@@ -1349,6 +1428,9 @@
     "This isn’t a Delime backup. Choose a file or folder Delime made." : {
 
     },
+    "This person was deleted" : {
+
+    },
     "This purchase keeps this rate when you change rates in Settings." : {
 
     },
@@ -1359,6 +1441,9 @@
 
     },
     "Tickets" : {
+
+    },
+    "To" : {
 
     },
     "To settle" : {
@@ -1824,6 +1909,9 @@
 
     },
     "· %@" : {
+
+    },
+    "− received %@" : {
 
     }
   },

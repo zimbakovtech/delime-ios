@@ -33,6 +33,7 @@ private struct SettleUpList: View {
     @Environment(Router.self) private var router
     @Environment(\.modelContext) private var context
     @State private var paying: PlannedPayment?
+    @State private var recording: PlannedPayment?
     @State private var saveFailed = false
     @State private var deletions = 0
 
@@ -58,6 +59,12 @@ private struct SettleUpList: View {
                             paying = PlannedPayment(from: transfer.from, to: transfer.to, amountMinor: transfer.amountMinor)
                         }
                     }
+                    // Money rarely moves exactly as planned: Eva hands Marko cash instead of paying Ana.
+                    Button {
+                        if let first = plan.first { recording = PlannedPayment(from: first.from, to: first.to, amountMinor: 0) }
+                    } label: {
+                        Label("Record a different payment", systemImage: "plus.circle")
+                    }
                 }
                 Section {
                     Toggle("Simplify debts", isOn: simplify)
@@ -69,7 +76,9 @@ private struct SettleUpList: View {
             }
             Section("Balances") {
                 ForEach(Array(zip(trip.sortedPeople, trip.balances)), id: \.0.id) { person, balance in
-                    PersonBalanceRow(name: person.name, colorIndex: person.colorIndex, balance: balance, currency: trip.currencyCode)
+                    NavigationLink(value: Destination.person(trip: trip.id, person: person.id)) {
+                        PersonBalanceRow(name: person.name, colorIndex: person.colorIndex, balance: balance, currency: trip.currencyCode)
+                    }
                 }
             }
             if !trip.payments.isEmpty {
@@ -92,13 +101,25 @@ private struct SettleUpList: View {
         }
         }
         .navigationTitle("Settle up")
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                // The plan and balances as text, for the group chat.
+                ShareLink(item: ShareText.settleUp(trip), preview: SharePreview(Text("Settle up · \(trip.name)"))) {
+                    Label("Share", systemImage: "square.and.arrow.up")
+                }
+            }
+        }
         .sheet(item: $paying) { MarkPaidSheet(trip: trip, planned: $0) }
+        .sheet(item: $recording) { MarkPaidSheet(trip: trip, planned: $0, choosesPeople: true) }
         .saveErrorAlert(isPresented: $saveFailed)
         .sensoryFeedback(.impact(weight: .light), trigger: deletions)
         .onAppear {
             #if DEBUG
             if DebugLaunch.route == "markPaid", let first = plan.first {
                 paying = PlannedPayment(from: first.from, to: first.to, amountMinor: first.amountMinor)
+            }
+            if DebugLaunch.route == "recordPayment", let first = plan.first {
+                recording = PlannedPayment(from: first.from, to: first.to, amountMinor: 0)
             }
             #endif
         }
@@ -150,7 +171,7 @@ struct AmountWithHome: View {
     }
 }
 
-/// "Ana pays Marko €20.00" with Mark as paid under the text.
+/// "Ana pays Marko €20.00" with Mark as paid beside it; stacked at accessibility sizes.
 private struct PlanRow: View {
     let trip: Trip
     let transfer: Transfer
@@ -158,80 +179,90 @@ private struct PlanRow: View {
     @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
-        let from = trip.person(transfer.from), to = trip.person(transfer.to)
         let amount = Money(minorUnits: transfer.amountMinor, currency: trip.currencyCode)
-        let sentence = String(localized: "\(from?.name ?? "") pays \(to?.name ?? "")")
-        HStack(alignment: .top, spacing: Spacing.m) {
-            if let from, let to, !typeSize.isAccessibilitySize {
-                HStack(spacing: -Spacing.s) {
-                    PersonAvatar(from, size: .small)
-                    PersonAvatar(to, size: .small)
-                        .overlay(Circle().strokeBorder(Color(.secondarySystemGroupedBackground), lineWidth: 2))
-                }
-                .accessibilityHidden(true)
-            }
+        let sentence = String(localized: "\(trip.person(transfer.from)?.name ?? "") pays \(trip.person(transfer.to)?.name ?? "")")
+        let summary = VStack(alignment: .leading, spacing: 2) {
+            Text(sentence)
+            AmountWithHome(money: amount).font(.headline)
+        }
+        .accessibilityElement(children: .combine)
+        let button = Button("Mark as paid", action: markPaid)
+            .buttonStyle(.bordered)
+            .buttonBorderShape(.capsule)
+            .accessibilityLabel(Text("Mark as paid, \(sentence), \(MoneyText.string(amount))"))
+        if typeSize.isAccessibilitySize {
             VStack(alignment: .leading, spacing: Spacing.s) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(sentence)
-                        .alignmentGuide(.listRowSeparatorLeading) { $0[.leading] }
-                    AmountWithHome(money: amount).font(.headline)
-                }
-                .accessibilityElement(children: .combine)
-                Button("Mark as paid", action: markPaid)
-                    .buttonStyle(.bordered)
-                    .buttonBorderShape(.capsule)
-                    .controlSize(.large)
-                    .accessibilityLabel(Text("Mark as paid, \(sentence), \(MoneyText.string(amount))"))
+                summary
+                // Full width, so a two-line label doesn't make an oval.
+                button.controlSize(.large).frame(maxWidth: .infinity).buttonBorderShape(.roundedRectangle(radius: Radius.control))
+            }
+            .padding(.vertical, Spacing.xs)
+        } else {
+            HStack(spacing: Spacing.m) {
+                summary
+                Spacer(minLength: 0)
+                button.frame(minHeight: 44)
             }
         }
-        .padding(.vertical, Spacing.xs)
     }
 }
 
-private struct PaymentRow: View {
+struct PaymentRow: View {
     let payment: Payment
     let currency: String
     @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
-        let amount = Money(minorUnits: payment.amountMinor, currency: currency)
         let layout = typeSize.isAccessibilitySize
             ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2))
             : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: Spacing.m))
-        layout {
-            VStack(alignment: .leading, spacing: 2) {
+        VStack(alignment: .leading, spacing: 2) {
+            layout {
                 Text("\(payment.from?.name ?? "") paid \(payment.to?.name ?? "")")
-                Text(details).font(.subheadline).foregroundStyle(.secondary)
+                if !typeSize.isAccessibilitySize { Spacer(minLength: Spacing.s) }
+                MoneyText(Money(minorUnits: payment.amountMinor, currency: currency))
             }
-            if !typeSize.isAccessibilitySize { Spacer(minLength: Spacing.s) }
-            AmountWithHome(money: amount)
+            Group {
+                Text(payment.date.formatted(date: .abbreviated, time: .shortened))
+                if !payment.note.isEmpty { Text(payment.note) }
+            }
+            .font(.subheadline)
+            .foregroundStyle(.secondary)
         }
         .accessibilityElement(children: .combine)
-    }
-
-    private var details: String {
-        [payment.date.formatted(date: .abbreviated, time: .shortened), payment.note.nilIfEmpty].compactMap { $0 }.joined(separator: " · ")
     }
 }
 
 /// Mark as paid: the amount (prefilled, editable for a partial payment), the date and a note.
+/// With `choosesPeople`, a payment outside the plan: who paid whom, and the amount on the keypad.
 struct MarkPaidSheet: View {
     let trip: Trip
     let planned: PlannedPayment
+    let choosesPeople: Bool
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
+    @State private var fromID: UUID
+    @State private var toID: UUID
     @State private var amountText: String
     @State private var date = Date.now
     @State private var note = ""
-    @State private var keypadShown = false
+    @State private var keypadShown: Bool
     @State private var saveFailed = false
     @State private var saves = 0
     @FocusState private var noteFocused: Bool
 
-    init(trip: Trip, planned: PlannedPayment) {
+    init(trip: Trip, planned: PlannedPayment, choosesPeople: Bool = false) {
         self.trip = trip
         self.planned = planned
-        _amountText = State(initialValue: Money(minorUnits: planned.amountMinor, currency: trip.currencyCode).plainString)
+        self.choosesPeople = choosesPeople
+        _fromID = State(initialValue: planned.from)
+        _toID = State(initialValue: planned.to)
+        _amountText = State(initialValue: choosesPeople ? "" : Money(minorUnits: planned.amountMinor, currency: trip.currencyCode).plainString)
+        _keypadShown = State(initialValue: choosesPeople)
+    }
+
+    private var initialText: String {
+        choosesPeople ? "" : Money(minorUnits: planned.amountMinor, currency: trip.currencyCode).plainString
     }
 
     private var amount: Money? {
@@ -241,7 +272,7 @@ struct MarkPaidSheet: View {
     }
 
     var body: some View {
-        let from = trip.person(planned.from), to = trip.person(planned.to)
+        let from = trip.person(fromID), to = trip.person(toID)
         NavigationStack {
             Form {
                 Section {
@@ -257,10 +288,12 @@ struct MarkPaidSheet: View {
                                 .lineLimit(1)
                                 .minimumScaleFactor(0.5)
                             Spacer(minLength: Spacing.s)
-                            Image(systemName: "pencil")
-                                .font(.title3)
-                                .foregroundStyle(.secondary)
-                                .accessibilityHidden(true)
+                            if !keypadShown {
+                                Image(systemName: "pencil")
+                                    .font(.title3)
+                                    .foregroundStyle(.secondary)
+                                    .accessibilityHidden(true)
+                            }
                         }
                         .contentShape(.rect)
                     }
@@ -269,9 +302,11 @@ struct MarkPaidSheet: View {
                     .accessibilityValue(Text(amount?.formatted() ?? ""))
                     .accessibilityHint(Text("Shows the keypad"))
                 } header: {
-                    Text("\(from?.name ?? "") pays \(to?.name ?? "")")
+                    if !choosesPeople { Text("\(from?.name ?? "") pays \(to?.name ?? "")") }
                 } footer: {
-                    if let amount, amount.minorUnits < planned.amountMinor {
+                    if choosesPeople {
+                        EmptyView()
+                    } else if let amount, amount.minorUnits < planned.amountMinor {
                         Text("A partial payment. The rest stays in the plan.")
                     } else if let amount, amount.minorUnits > planned.amountMinor {
                         let extra = Money(minorUnits: amount.minorUnits - planned.amountMinor, currency: trip.currencyCode)
@@ -280,13 +315,32 @@ struct MarkPaidSheet: View {
                         Text("Tap the amount to change it for a partial payment.")
                     }
                 }
+                if choosesPeople {
+                    Section {
+                        Picker("From", selection: $fromID) {
+                            ForEach(trip.sortedPeople) { Text($0.name).tag($0.id) }
+                        }
+                        Picker("To", selection: $toID) {
+                            ForEach(trip.sortedPeople) { Text($0.name).tag($0.id) }
+                        }
+                    } footer: {
+                        if fromID == toID {
+                            Text("Choose two different people.")
+                        } else {
+                            // What each one owes or gets back now, to check the payment against.
+                            Text([fromID, toID].map { id in
+                                "\(trip.person(id)?.name ?? "") \(BalanceWords.net(trip.balance(of: id).net, currency: trip.currencyCode))"
+                            }.joined(separator: " · ")).monospacedDigit()
+                        }
+                    }
+                }
                 Section {
                     DatePicker("Date", selection: $date)
                     TextField("Note", text: $note, prompt: Text("Cash, Revolut…"), axis: .vertical)
                         .focused($noteFocused)
                 }
             }
-            .navigationTitle("Mark as paid")
+            .navigationTitle(choosesPeople ? "Record payment" : "Mark as paid")
             .navigationBarTitleDisplayMode(.inline)
             .onChange(of: noteFocused) { _, focused in if focused { keypadShown = false } }
             .safeAreaInset(edge: .bottom) {
@@ -300,7 +354,7 @@ struct MarkPaidSheet: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Save") { save(from: from, to: to) }.disabled(amount == nil || from == nil || to == nil)
+                    Button("Save") { save(from: from, to: to) }.disabled(amount == nil || from == nil || to == nil || fromID == toID)
                 }
             }
             .saveErrorAlert(isPresented: $saveFailed)
@@ -308,7 +362,7 @@ struct MarkPaidSheet: View {
         }
         .presentationDetents(keypadShown ? [.large] : [.medium, .large])
         // A partial amount or a note isn't lost to a swipe (DECISIONS #35).
-        .interactiveDismissDisabled(!note.isEmpty || amountText != Money(minorUnits: planned.amountMinor, currency: trip.currencyCode).plainString)
+        .interactiveDismissDisabled(!note.isEmpty || amountText != initialText)
     }
 
     private func save(from: Person?, to: Person?) {

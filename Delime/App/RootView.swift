@@ -73,6 +73,7 @@ struct DestinationView: View {
         switch destination {
         case .trip(let id): TripScreen(tripID: id)
         case .people(let id): PeopleView(tripID: id)
+        case .person(let trip, let person): PersonView(tripID: trip, personID: person)
         case .settle(let id): SettleUpView(tripID: id)
         case .categories: CategoriesView()
         case .exchangeRates: ExchangeRatesView()

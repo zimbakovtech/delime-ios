@@ -102,6 +102,10 @@ Things the simulator can't prove. Tick them off on the phone.
 - [ ] Add or edit a purchase, then go to the home screen. Within a minute, "Last backup" in Backup and data shows the new time and Files shows today's file updated.
 - [ ] If backups fail for 3 days (for example, the folder was deleted), one "Backup didn't save" notification arrives. Allow notifications when Delime asks.
 
+**Sharing**
+- [ ] Settle up › Share (top right) offers Messages and WhatsApp, and the message reads as plain text: the trip, who pays whom, then each person's balance.
+- [ ] A person's screen › Share sends what they paid and their share of each purchase.
+
 **Haptics**
 - [ ] Saving a purchase, deleting one and marking a payment as paid each give a haptic.
 
