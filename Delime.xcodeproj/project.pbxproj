@@ -1,0 +1,557 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		4597C11117681E39944DE6C1 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 24FF9BB4CBD8F576B7C865A6 /* PrivacyInfo.xcprivacy */; };
+		7DB04AE558318DF9D86318C2 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 59C5DB335571E0D8B51E6465 /* Assets.xcassets */; };
+		7E4AA7199254690C2B1337EC /* DelimeCore in Frameworks */ = {isa = PBXBuildFile; productRef = 8EA6BDE2995C1AE19CA6EDD3 /* DelimeCore */; };
+		9607A96BE3569DF256B66982 /* DelimeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03F6E824EC28F64768CB3D6E /* DelimeApp.swift */; };
+		AC6F251697B6242E9B63E3D9 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = EE40A5456568A7EC453C7263 /* Localizable.xcstrings */; };
+		D39884803A51F0D81BB2C9CD /* DelimeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 151B91856A696CC2E1190EBE /* DelimeTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		10A642C5C11E7131D2415F67 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D8D77316F654B0B466397E91 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 66466802DD6A195CBF4F2DB4;
+			remoteInfo = Delime;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		03F6E824EC28F64768CB3D6E /* DelimeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DelimeApp.swift; sourceTree = "<group>"; };
+		151B91856A696CC2E1190EBE /* DelimeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DelimeTests.swift; sourceTree = "<group>"; };
+		24FF9BB4CBD8F576B7C865A6 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		59C5DB335571E0D8B51E6465 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A103B47B74982A8D7400C27E /* DelimeTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = DelimeTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		B5707C7E27BD09D774D2E0A4 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		D4EEA16C74A0FEB35EA44BE8 /* DelimeCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = DelimeCore; path = Packages/DelimeCore; sourceTree = SOURCE_ROOT; };
+		E219BBB704AD648CF62223FD /* Delime.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Delime.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		EE40A5456568A7EC453C7263 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		B8C0751DCFD1E350D6056CE0 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7E4AA7199254690C2B1337EC /* DelimeCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		12927D432E3FFB907507A1C5 /* Debug */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Debug;
+			sourceTree = "<group>";
+		};
+		289CA570C990C4E8CA8B66AF /* Delime */ = {
+			isa = PBXGroup;
+			children = (
+				664958BBBF092F30678E13C0 /* App */,
+				12927D432E3FFB907507A1C5 /* Debug */,
+				AFDC53D197F056DD63D88E71 /* DesignSystem */,
+				795F7FF746E95887FEE83ED8 /* Features */,
+				5EB09CC7F7E17A2B74F56CCD /* Intelligence */,
+				D5C87FC9F6ED51AFEC21772B /* Models */,
+				4AD613D9A8208147E387717F /* Resources */,
+				6A35EC4778F11D89A4D5AF5E /* Store */,
+			);
+			path = Delime;
+			sourceTree = "<group>";
+		};
+		4AD613D9A8208147E387717F /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				59C5DB335571E0D8B51E6465 /* Assets.xcassets */,
+				B5707C7E27BD09D774D2E0A4 /* Info.plist */,
+				EE40A5456568A7EC453C7263 /* Localizable.xcstrings */,
+				24FF9BB4CBD8F576B7C865A6 /* PrivacyInfo.xcprivacy */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		5EB09CC7F7E17A2B74F56CCD /* Intelligence */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Intelligence;
+			sourceTree = "<group>";
+		};
+		664958BBBF092F30678E13C0 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				03F6E824EC28F64768CB3D6E /* DelimeApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		6A35EC4778F11D89A4D5AF5E /* Store */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Store;
+			sourceTree = "<group>";
+		};
+		6B4576CBB94F5CC6FCC323EB /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				E219BBB704AD648CF62223FD /* Delime.app */,
+				A103B47B74982A8D7400C27E /* DelimeTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		795F7FF746E95887FEE83ED8 /* Features */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		9A56F8C2B9D7117A2E503DDD /* DelimeTests */ = {
+			isa = PBXGroup;
+			children = (
+				151B91856A696CC2E1190EBE /* DelimeTests.swift */,
+			);
+			path = DelimeTests;
+			sourceTree = "<group>";
+		};
+		AFDC53D197F056DD63D88E71 /* DesignSystem */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = DesignSystem;
+			sourceTree = "<group>";
+		};
+		D4E7EA222C34DA8D075CAF2C /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				D4EEA16C74A0FEB35EA44BE8 /* DelimeCore */,
+			);
+			path = Packages;
+			sourceTree = "<group>";
+		};
+		D5C87FC9F6ED51AFEC21772B /* Models */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		DFE37245C5C8969EFC181919 = {
+			isa = PBXGroup;
+			children = (
+				289CA570C990C4E8CA8B66AF /* Delime */,
+				9A56F8C2B9D7117A2E503DDD /* DelimeTests */,
+				D4E7EA222C34DA8D075CAF2C /* Packages */,
+				6B4576CBB94F5CC6FCC323EB /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		66466802DD6A195CBF4F2DB4 /* Delime */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9BD12DB09C656E49D803182F /* Build configuration list for PBXNativeTarget "Delime" */;
+			buildPhases = (
+				980969FD058501400D50B9A9 /* Sources */,
+				A8322399D3B5AE56551F6FDF /* Resources */,
+				B8C0751DCFD1E350D6056CE0 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Delime;
+			packageProductDependencies = (
+				8EA6BDE2995C1AE19CA6EDD3 /* DelimeCore */,
+			);
+			productName = Delime;
+			productReference = E219BBB704AD648CF62223FD /* Delime.app */;
+			productType = "com.apple.product-type.application";
+		};
+		97CA5265CE2D2E8826FB42E6 /* DelimeTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1622C1B6AB635E82EF9A3591 /* Build configuration list for PBXNativeTarget "DelimeTests" */;
+			buildPhases = (
+				458592D20C3A0B3622FE72BA /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				6BFE49FB8A051918B348B61B /* PBXTargetDependency */,
+			);
+			name = DelimeTests;
+			packageProductDependencies = (
+			);
+			productName = DelimeTests;
+			productReference = A103B47B74982A8D7400C27E /* DelimeTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		D8D77316F654B0B466397E91 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					66466802DD6A195CBF4F2DB4 = {
+						DevelopmentTeam = 7JRG2CVVUX;
+						ProvisioningStyle = Automatic;
+					};
+					97CA5265CE2D2E8826FB42E6 = {
+						DevelopmentTeam = 7JRG2CVVUX;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 44CBC84A846B02637F956716 /* Build configuration list for PBXProject "Delime" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = DFE37245C5C8969EFC181919;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				879AF493DBC8CAAC53D9F706 /* XCLocalSwiftPackageReference "Packages/DelimeCore" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 6B4576CBB94F5CC6FCC323EB /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				66466802DD6A195CBF4F2DB4 /* Delime */,
+				97CA5265CE2D2E8826FB42E6 /* DelimeTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A8322399D3B5AE56551F6FDF /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7DB04AE558318DF9D86318C2 /* Assets.xcassets in Resources */,
+				AC6F251697B6242E9B63E3D9 /* Localizable.xcstrings in Resources */,
+				4597C11117681E39944DE6C1 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		458592D20C3A0B3622FE72BA /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D39884803A51F0D81BB2C9CD /* DelimeTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		980969FD058501400D50B9A9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9607A96BE3569DF256B66982 /* DelimeApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		6BFE49FB8A051918B348B61B /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 66466802DD6A195CBF4F2DB4 /* Delime */;
+			targetProxy = 10A642C5C11E7131D2415F67 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		481E9025EE40D69023B050EE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = Delime/Resources/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Delime;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.zimbakov.delime;
+				PRODUCT_NAME = Delime;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		4A16249831A4002FC01EF04A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = Delime/Resources/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Delime;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.zimbakov.delime;
+				PRODUCT_NAME = Delime;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		58715EC9A731F600958E73FF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 7JRG2CVVUX;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		89F9C3E3C68D36ADF27821DF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 7JRG2CVVUX;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		C006BFD1D4CE91FE55A44140 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.zimbakov.delime.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Delime.app/Delime";
+			};
+			name = Debug;
+		};
+		D459C693620CAD26FAFF1AF5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.zimbakov.delime.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Delime.app/Delime";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		1622C1B6AB635E82EF9A3591 /* Build configuration list for PBXNativeTarget "DelimeTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C006BFD1D4CE91FE55A44140 /* Debug */,
+				D459C693620CAD26FAFF1AF5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		44CBC84A846B02637F956716 /* Build configuration list for PBXProject "Delime" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				89F9C3E3C68D36ADF27821DF /* Debug */,
+				58715EC9A731F600958E73FF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		9BD12DB09C656E49D803182F /* Build configuration list for PBXNativeTarget "Delime" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4A16249831A4002FC01EF04A /* Debug */,
+				481E9025EE40D69023B050EE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		879AF493DBC8CAAC53D9F706 /* XCLocalSwiftPackageReference "Packages/DelimeCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/DelimeCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		8EA6BDE2995C1AE19CA6EDD3 /* DelimeCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = DelimeCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = D8D77316F654B0B466397E91 /* Project object */;
+}

@@ -1,0 +1,40 @@
+{
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
+  },
+  "enabledPlugins": {
+    "ponytail@ponytail": true,
+    "unslop@unslop": true,
+    "apple-hig@apple-hig-skill": true,
+    "swiftui-expert@swiftui-expert-skill": true
+  },
+  "permissions": {
+    "allow": [
+      "Bash(xcodebuild *)",
+      "Bash(xcrun *)",
+      "Bash(xcodegen *)",
+      "Bash(swift *)",
+      "Bash(git *)",
+      "Bash(plutil *)",
+      "Bash(sips *)",
+      "Bash(open *)",
+      "mcp__XcodeBuildMCP__*",
+      "WebFetch(domain:developer.apple.com)"
+    ],
+    "deny": [
+      "Bash(git push *)",
+      "Bash(git -C * push *)",
+      "Bash(git remote add *)",
+      "Bash(git -C * remote add *)",
+      "Bash(sudo *)",
+      "Read(~/.ssh/**)",
+      "Read(~/.aws/**)",
+      "Read(~/.gnupg/**)",
+      "Read(~/.config/gh/**)",
+      "Read(~/.netrc)",
+      "Read(~/.docker/config.json)"
+    ]
+  }
+}

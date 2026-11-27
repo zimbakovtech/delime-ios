@@ -1,0 +1,37 @@
+# macOS
+.DS_Store
+
+# Xcode
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+*.xcscmblueprint
+*.xccheckout
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# SwiftPM
+.build/
+.swiftpm/
+Packages/DelimeCore/.build/
+Packages/DelimeCore/.swiftpm/
+
+# Claude Code (machine-specific)
+.claude/settings.local.json
+
+# Simulator screenshots
+screenshots/
+
+# Agent worktrees
+.claude/worktrees/
+
+# Android data (friends' names and money): the backup, the converted CSV and the expected balances
+imports/
+*.pdf
+
+# TestFlight feedback: crash logs and feedback carry personal details
+temp_testflight_feedback/

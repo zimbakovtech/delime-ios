@@ -1,0 +1,92 @@
+# Plan
+
+Source of truth for progress. Check an item only when it is verified (tests, build or a reviewed screenshot). Workflows are off, so milestones run in order; each lands on `main` as one squashed commit per feature (KICKOFF §11).
+
+Legend: `[x]` done and verified · `[~]` done, device check pending (listed in TESTFLIGHT.md) · `[!]` blocked (see Blockers) · `[ ]` open.
+
+## Phase 1–2 — Recon and spec
+- [x] Recon: Xcode 27.2, iPhone 17 on iOS 27.0, XcodeGen 2.46.0, plugins installed, FoundationModels works in the simulator
+- [x] Android data: the owner's Flutter backup (`imports/android-backup.json`, 4 trips, 16 people, 67 purchases, 5 payments) converted to `imports/android-trips.csv` and `imports/android-expected.json`
+- [x] Owner answers: iOS 27.2.1 (target 27.0), team `7JRG2CVVUX`
+- [x] `docs/SPEC.md`, `docs/PLAN.md`, `docs/DECISIONS.md`
+
+## Phase 3 — Scaffold
+Evidence: `scripts/check.sh` green (1 + 1 tests, 0 warnings), app launched on iPhone 17 (iOS 27.0).
+- [x] `git init -b main`, `.gitignore` (Tally's + `imports/`), `.githooks/commit-msg`, `core.hooksPath`
+- [x] `project.yml` (app `Delime`, tests `DelimeTests`, package `DelimeCore`; Info.plist keys, CSV document type, portrait, iPhone only), generated `Delime.xcodeproj` committed
+- [x] `PrivacyInfo.xcprivacy`, asset catalog (AccentColor, LaunchBackground, AppIcon), empty String Catalog
+- [x] `scripts/` (check, shoot, sync-strings, make-icon) adapted from Tally, plus `convert-android-backup.swift`
+- [x] `CLAUDE.md`, `README.md` stub; `.claude/` kept as delivered
+- [x] Empty app builds and launches on iPhone 17; `swift test` and app tests pass; commit `Scaffold project`
+
+## M1 — DelimeCore, models, Ledger, shell
+Acceptance: all required DelimeCore tests below pass; models and Ledger covered by app tests on an in-memory container; demo data seeds; the shell launches on every route; 0 warnings.
+- [ ] `Money`, `CurrencyInfo` (MKD 0 digits), `MoneyFormatting`, `AmountParser` (Tally's cases + receipt formats), `CurrencyConverter` (half away from zero; JPY, KWD, MKD)
+- [ ] `SplitMath` (equal, exact, percent bp, shares; ported Flutter tests), trip-currency allocation by largest remainder (balances sum to zero)
+- [ ] `SettlementService`: balances with payments, simplified plan (Flutter tests, README example → "Amy pays John €2.50", "Eve pays Marc €2.50"), direct plan, recorded payments, simplify/mark/delete logic from `app_state_test`
+- [ ] `DelimeCSV` reader and writer (quoting, semicolons, BOM, three date forms, equal shorthand, every fix reason, trip-column precedence, round trip incl. empty trip and idle person)
+- [ ] `ImportPlanner` (grouping, people, duplicates, preview balances, split-mode inference)
+- [ ] `BackupDocument` (round trip, refuses newer and non-Delime, embedded and folder receipts), `AutoBackupPolicy` (Tally's retention cases)
+- [ ] `CategoryMatcher` (normalization Latin/Cyrillic/diacritics, history ranking, word list ~150)
+- [ ] `ReceiptTextParser` (≥ 15 OCR fixtures: Macedonian, Greek, Austrian, Slovak)
+- [ ] Golden import check on `imports/` (skipped when the files are absent)
+- [ ] SwiftData models, container, `Ledger` (all writes, failed-save handling), `Settings`, built-in categories
+- [ ] DEBUG seeder (3 trips), launch arguments, `AppRoute`, app shell (NavigationStack, Trips root, Settings), DesignSystem basics (tokens, palette, `MoneyText`, `CategoryBadge`, `PersonAvatar`, `BalanceText`, `UndoToast`, `FloatingAddButton`, `SaveErrorAlert`)
+
+## M2 — Trips and people
+Acceptance: create/edit/archive/unarchive/delete (asks) a trip; currency locked once used; rows show dates, people, total, to settle; empty state; people add (suggested names), rename, colour, delete blocked with names; screenshots reviewed.
+- [ ] Trips list with active/archived sections, rows, empty state
+- [ ] Trip editor (name, type, currency, dates, colour), currency lock with reason
+- [ ] People screen and person editor; least-used colour; delete blocked message
+- [ ] Screens screenshotted (light, dark, AX5) and reviewed
+
+## M3 — Purchases
+Acceptance: typical purchase in amount + name + Save; all split modes reconcile; multi-payer with live remainder; foreign currency with inline rate and locked rate; editable date; draft survives swipe-dismiss; trip screen grouped by day with search; delete with undo; receipts add/view/zoom/share/delete with undo; screenshots reviewed.
+- [ ] Purchase editor (keypad, currency chip + picker, inline rate, rate row, name, category row, paid by, split modes, date, note, receipts), draft store
+- [ ] Trip screen (summary, day groups, day totals, rows, search, swipe delete + undo, toolbar menu, add button)
+- [ ] Receipt photos (camera, library, JPEG ≤ 2048 px, file names only, viewer, undo)
+- [ ] Screens screenshotted and reviewed
+
+## M4 — Settle up
+Acceptance: balances with words; plan on/off remembered per trip; mark as paid (partial, date, note); history with swipe delete + undo; "Everyone is settled"; home-currency values; screenshots reviewed.
+- [ ] Settle up screen, Mark as paid sheet, history
+- [ ] Screens screenshotted and reviewed
+
+## M5 — Categories and suggestions
+Acceptance: categories CRUD, reorder, archive, delete-in-use moves purchases (undo); suggestions from history, word list, model (stubbed in tests), preselected until the owner picks.
+- [ ] Categories list + editor (symbol and colour pickers) + move sheet; "New category…" from the editor
+- [ ] `CategorySuggester` service (debounced; model behind a protocol)
+- [ ] Screens screenshotted and reviewed
+
+## M6 — CSV import and export
+Acceptance: preview by trip with balances; fix/duplicate/to-import states; row editor; suggest categories with revert; one-write import; done summary; export all and per trip; Open in Delime; golden check passes on real files.
+- [ ] Import flow (picker, open-in, preview, row editor, suggestions, import, done, errors)
+- [ ] Export CSV (all trips, one trip) via share sheet
+- [ ] Golden check on the real Android files
+- [ ] Screens screenshotted and reviewed
+
+## M7 — Backup
+Acceptance: manual export with embedded photos and restore (validates, asks, replaces); automatic backup on activation (≥ 20 h) and on background when changed; receipts folder written once and pruned by reference; retention; 3-day warning; delete all turns it off.
+- [ ] Export backup / Restore from backup
+- [~] Automatic backup section, policy, background task, notification
+- [ ] Screens screenshotted and reviewed
+
+## M8 — Receipt scanning
+Acceptance: scan from document camera or library; model or fallback fills a draft; editor opens prefilled with the scan attached; nothing saved without Save.
+- [~] Scan flow (VisionKit, Vision OCR, model `ReceiptDraft`, fallback parser), sample receipt in DEBUG
+- [ ] Screens screenshotted and reviewed
+
+## M9 — Settings
+Acceptance: home currency (asks, clears rates), show home currency, exchange rates editor, Face ID lock modes with privacy cover and cold-launch lock, delete all data (asks, turns auto backup off), About.
+- [ ] Settings, Exchange rates, Face ID lock, Delete all data, About
+- [ ] Screens screenshotted and reviewed
+
+## M10 — Polish and handoff
+- [ ] Empty, loading and error states everywhere; accessibility pass (labels, AX5, Increase Contrast, Reduce Motion); haptics
+- [ ] App icon from `scripts/make-icon.swift`; launch screen
+- [ ] `unslop` and `/ponytail-review` passes, fixes landed
+- [ ] Release compile proof; no-networking grep clean
+- [ ] `README.md`, `TESTFLIGHT.md` (with on-device checklist)
+
+## Blockers
+- None.

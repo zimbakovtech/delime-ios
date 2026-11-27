@@ -1,0 +1,8 @@
+#!/bin/sh
+# Strip AI attribution trailers and session links from commit messages.
+msg="$1"
+tmp="$msg.tmp"
+grep -v -i -E '^(Co-Authored-By:|Claude-Session:)|Generated with' "$msg" > "$tmp" || true
+# Drop trailing blank lines left behind.
+awk 'NF{for(i=0;i<blank;i++)print "";blank=0;print;next}{blank++}' "$tmp" > "$msg"
+rm -f "$tmp"
