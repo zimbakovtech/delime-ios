@@ -70,7 +70,7 @@ Evidence: 28 app tests (one-write import with source Imported, preview balances 
 - [x] Import flow (Files picker, "Open in Delime", preview by trip with balances, needs-a-fix rows and the row editor, duplicates skipped, suggest categories with revert, one-write import, done, errors)
 - [x] Export CSV (all trips from Settings, one trip from its menu) via the share sheet
 - [x] Golden check on the real Android files (passes since M1; re-run after import changes)
-- [ ] Screens screenshotted and reviewed
+- [x] Screens screenshotted and reviewed (see Evidence above)
 
 ## M7 — Backup
 Acceptance: manual export with embedded photos and restore (validates, asks, replaces); automatic backup on activation (≥ 20 h) and on background when changed; receipts folder written once and pruned by reference; retention; 3-day warning; delete all turns it off.
