@@ -8,6 +8,7 @@ import UIKit
 struct ReceiptsSection: View {
     @Binding var fileNames: [String]
     @Binding var undo: UndoItem?
+    var scan: (() -> Void)?
     @State private var pickerItems: [PhotosPickerItem] = []
     @State private var takesPhoto = false
     @State private var viewing: ReceiptViewerItem?
@@ -34,6 +35,9 @@ struct ReceiptsSection: View {
                     .padding(.vertical, Spacing.xs)
                 }
                 .scrollIndicators(.hidden)
+            }
+            if let scan {
+                Button("Scan receipt", systemImage: "doc.text.viewfinder", action: scan)
             }
             if UIImagePickerController.isSourceTypeAvailable(.camera) {
                 Button("Take photo", systemImage: "camera") { takesPhoto = true }
@@ -84,6 +88,7 @@ struct ReceiptsSection: View {
 
 struct ReceiptThumbnail: View {
     let fileName: String
+    var size = CGSize(width: 72, height: 96)
     @State private var image: UIImage?
 
     var body: some View {
@@ -94,8 +99,9 @@ struct ReceiptThumbnail: View {
                 Color(.tertiarySystemFill)
             }
         }
-        .frame(width: 72, height: 96)
+        .frame(width: size.width, height: size.height)
         .clipShape(.rect(cornerRadius: Radius.control, style: .continuous))
+        .accessibilityHidden(true)
         .task(id: fileName) { image = await ReceiptImages.thumbnail(fileName) }
     }
 }

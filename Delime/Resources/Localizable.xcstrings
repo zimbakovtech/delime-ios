@@ -181,7 +181,13 @@
     "Add a rate for %@" : {
 
     },
+    "Add by hand" : {
+
+    },
     "Add everyone who shares costs on this trip." : {
+
+    },
+    "Add it by hand, or try another photo." : {
 
     },
     "Add one, or bring trips in from a CSV file or a backup." : {
@@ -344,7 +350,13 @@
     "Category: %@" : {
 
     },
+    "Check against the receipt" : {
+
+    },
     "Choose a file" : {
+
+    },
+    "Choose a photo" : {
 
     },
     "Choose another folder" : {
@@ -390,6 +402,9 @@
 
     },
     "Couldn’t create the backup. Try again." : {
+
+    },
+    "Couldn’t read the photo" : {
 
     },
     "Couldn’t restore this backup. Try again." : {
@@ -462,6 +477,9 @@
 
     },
     "Delime keeps the last 14 days and the first backup of each month for a year, with receipt photos in a Receipts folder beside them. To use one, tap Restore from backup." : {
+
+    },
+    "Delime reads the name, total and date. Nothing is saved until you tap Save." : {
 
     },
     "Delime saves a backup once a day, and when you leave the app after changes, in a folder you choose. Choose one in iCloud Drive so your trips survive deleting the app or losing the phone." : {
@@ -744,6 +762,9 @@
     "No rate for %@; add one here or in Settings" : {
 
     },
+    "No total found" : {
+
+    },
     "No trip name" : {
 
     },
@@ -858,6 +879,9 @@
     "Rate" : {
 
     },
+    "Reading the receipt…" : {
+
+    },
     "Receipt" : {
 
     },
@@ -940,6 +964,12 @@
 
     },
     "Save" : {
+
+    },
+    "Scan receipt" : {
+
+    },
+    "Scan with camera" : {
 
     },
     "Scooter" : {
@@ -1171,6 +1201,12 @@
     "Trips, people, purchases, payments, receipt photos, categories and typed rates are removed. Your preferences stay." : {
 
     },
+    "Try another photo" : {
+
+    },
+    "Try another photo, or add the purchase by hand." : {
+
+    },
     "Try another photo." : {
 
     },
@@ -1190,6 +1226,9 @@
 
     },
     "Unknown kind “%@”; use purchase or settlement" : {
+
+    },
+    "Use the sample receipt" : {
 
     },
     "Vacation" : {

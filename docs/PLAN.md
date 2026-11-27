@@ -81,8 +81,9 @@ Evidence: 34 app tests (export → restore brings trips, rates, categories, paym
 
 ## M8 — Receipt scanning
 Acceptance: scan from document camera or library; model or fallback fills a draft; editor opens prefilled with the scan attached; nothing saved without Save.
-- [~] Scan flow (VisionKit, Vision OCR, model `ReceiptDraft`, fallback parser), sample receipt in DEBUG
-- [ ] Screens screenshotted and reviewed
+Evidence: 38 app tests (fallback reads the sample's Vision text: €49.00 and the date; the model's reading goes through AmountParser; a total the receipt doesn't print is ignored; applying a scan fills the form), 103 DelimeCore tests; the real on-device model in the simulator read the merchant and, before the cross-check, an invented total (€76.50), which the cross-check now rejects; scan sheet, reading state and the prefilled editor shot; review found 9 items (AX5 clipping, glass blobs, cancel during reading, all-caps names, no way to check the total, no-total case, copy), all fixed.
+- [~] Scan flow (VisionKit document camera or a photo, Vision OCR, model `ReceiptDraft` checked against the printed amounts, fallback parser), from the trip's add menu and the add sheet; DEBUG sample receipt (the camera and real receipts are checked on the phone)
+- [x] Screens screenshotted and reviewed
 
 ## M9 — Settings
 Acceptance: home currency (asks, clears rates), show home currency, exchange rates editor, Face ID lock modes with privacy cover and cold-launch lock, delete all data (asks, turns auto backup off), About.

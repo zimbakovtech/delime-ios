@@ -80,7 +80,9 @@ private struct TripContent: View {
         .contentMargins(.bottom, trip.people.isEmpty ? 0 : 80, for: .scrollContent)
         .overlay(alignment: .bottomTrailing) {
             if !trip.people.isEmpty {
-                FloatingAddButton { router.sheet = .purchase(trip: trip.id, purchase: nil) }
+                FloatingAddButton(scan: { router.sheet = .scan(trip: trip.id) }) {
+                    router.sheet = .purchase(trip: trip.id, purchase: nil)
+                }
                     .padding(.trailing, Spacing.l)
                     .padding(.bottom, Spacing.s)
             }

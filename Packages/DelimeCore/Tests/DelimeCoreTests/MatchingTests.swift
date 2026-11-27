@@ -90,6 +90,14 @@ import Testing
         #expect(guess.date == date.flatMap { DelimeCSV.date($0, timeZone: skopje) })
     }
 
+    @Test func saysWhetherTheTotalHadAKeyword() throws {
+        #expect(ReceiptTextParser.parse(try fixture("receipts/gr-taverna.txt"), defaultCurrency: "EUR").totalFromKeyword)
+        #expect(!ReceiptTextParser.parse(try fixture("receipts/mk-noinfo.txt"), defaultCurrency: "MKD").totalFromKeyword)
+        let printed = ReceiptTextParser.printedAmounts(in: try fixture("receipts/gr-taverna.txt"), defaultCurrency: "MKD")
+        #expect(printed.contains(Money(minorUnits: 4900, currency: "EUR")))
+        #expect(!printed.contains(Money(minorUnits: 7650, currency: "EUR")))
+    }
+
     @Test func emptyTextGuessesNothing() {
         #expect(ReceiptTextParser.parse("", defaultCurrency: "EUR") == ReceiptGuess(total: nil, date: nil))
         #expect(ReceiptTextParser.parse("Thank you\nCome again", defaultCurrency: "EUR").total == nil)

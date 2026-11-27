@@ -241,6 +241,20 @@ struct PurchaseForm: Equatable {
 
     // MARK: - Editing
 
+    /// A scan fills what it read; the owner confirms or fixes it before Save (SPEC §5.6).
+    mutating func apply(_ scan: ReceiptScan) {
+        if let total = scan.total {
+            amountText = total.plainString
+            currency = total.currency
+            lockedRate = nil
+            rateInput = nil
+        }
+        if let date = scan.date { self.date = date }
+        if name.trimmed.isEmpty, let merchant = scan.merchant { name = merchant }
+        receiptFileNames.append(scan.photoFileName)
+        if original == nil { source = .scanned }
+    }
+
     /// Switching modes starts from the current split, so nothing has to be typed twice.
     mutating func switchMode(to mode: SplitMode, context: Context) {
         let current = amount.flatMap { splitPortions(total: $0, context: context) } ?? []

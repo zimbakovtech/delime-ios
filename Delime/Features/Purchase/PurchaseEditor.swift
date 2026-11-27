@@ -52,6 +52,8 @@ private struct PurchaseEditor: View {
     @State private var saves = 0
     @State private var undo: UndoItem?
     @State private var suggestion: UUID?
+    @State private var scans = false
+    @State private var viewingScan: ReceiptViewerItem?
     @FocusState private var focus: PurchaseEditorField?
     @Environment(\.dynamicTypeSize) private var typeSize
 
@@ -76,11 +78,13 @@ private struct PurchaseEditor: View {
             }
             start = form
         }
+        if purchase == nil, let scanned = Router.shared.prefill { start = scanned }
         #if DEBUG
         if purchase == nil, DebugLaunch.state == "suggest" { start.amountText = "45"; start.name = "Бензин" }
         #endif
         _initial = State(initialValue: start)
-        let saved = prefill == nil ? Drafts.shared.purchases[Drafts.purchaseKey(trip: trip.id, purchase: purchase?.id)] : nil
+        let saved = prefill == nil && Router.shared.prefill == nil
+            ? Drafts.shared.purchases[Drafts.purchaseKey(trip: trip.id, purchase: purchase?.id)] : nil
         _form = State(initialValue: saved ?? start)
         _keypadShown = State(initialValue: purchase == nil && (saved ?? start).amountText.isEmpty)
     }
@@ -108,7 +112,7 @@ private struct PurchaseEditor: View {
                     TextField("Note", text: $form.note, axis: .vertical)
                         .focused($focus, equals: .note)
                 }
-                ReceiptsSection(fileNames: $form.receiptFileNames, undo: $undo)
+                ReceiptsSection(fileNames: $form.receiptFileNames, undo: $undo) { scans = true }
                 if let purchase {
                     Section {
                         Button("Delete purchase", role: .destructive) { delete(purchase) }
@@ -132,6 +136,14 @@ private struct PurchaseEditor: View {
             .undoToast($undo)
             .onDisappear(perform: keepDraft)
             .task(id: form.name) { await suggestCategory() }
+            .onAppear { Router.shared.prefill = nil }
+            .fullScreenCover(item: $viewingScan) { ReceiptViewer(item: $0) }
+            .sheet(isPresented: $scans) {
+                ReceiptScannerSheet(tripCurrency: trip.currencyCode) { scan in
+                    form.apply(scan)
+                    keypadShown = false
+                }
+            }
         }
         .presentationDetents([.large])
     }
@@ -173,6 +185,20 @@ private struct PurchaseEditor: View {
                 .buttonStyle(.bordered)
                 .buttonBorderShape(.capsule)
                 .accessibilityLabel(Text("Currency, \(form.currency)"))
+            }
+            if form.source == .scanned, let photo = form.receiptFileNames.first {
+                Button {
+                    viewingScan = ReceiptViewerItem(fileNames: form.receiptFileNames, index: 0)
+                } label: {
+                    HStack(spacing: Spacing.m) {
+                        ReceiptThumbnail(fileName: photo, size: CGSize(width: 44, height: 58))
+                        Text("Check against the receipt")
+                        Spacer(minLength: 0)
+                        Image(systemName: "chevron.forward").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
+                    }
+                    .contentShape(.rect)
+                }
+                .tint(.primary)
             }
             ForEach(form.missingHomeRates(tripContext), id: \.self) { code in
                 RateRow(from: code, to: Settings.homeCurrency, text: homeRateBinding(code))

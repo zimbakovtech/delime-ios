@@ -13,8 +13,13 @@ final class Router {
         /// Add (nil purchase) or edit a purchase in a trip.
         case purchase(trip: UUID, purchase: UUID?)
         case importFile(URL?)
+        /// Scan a receipt, then open the add sheet prefilled.
+        case scan(trip: UUID)
         var id: Self { self }
     }
+
+    /// What a scan read, for the next add sheet; taken when it opens.
+    var prefill: PurchaseForm?
 
     /// Full-screen presentations (DEBUG screenshots of the receipt viewer).
     enum Cover: Identifiable, Hashable {
@@ -39,7 +44,8 @@ final class Router {
         case .settle, .history, .markPaid: show(trip.map { [.trip($0), .settle($0)] } ?? [])
         case .newTrip: sheet = .tripEditor(nil)
         case .editTrip: sheet = trip.map { .tripEditor($0) }
-        case .purchase, .scan: if let trip { show([.trip(trip)]); sheet = .purchase(trip: trip, purchase: nil) }
+        case .purchase: if let trip { show([.trip(trip)]); sheet = .purchase(trip: trip, purchase: nil) }
+        case .scan: if let trip { show([.trip(trip)]); sheet = .scan(trip: trip) }
         case .editPurchase:
             if let trip { show([.trip(trip)]); sheet = .purchase(trip: trip, purchase: firstPurchase(in: trip)) }
         case .receipt:

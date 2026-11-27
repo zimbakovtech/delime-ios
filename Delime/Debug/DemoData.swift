@@ -134,6 +134,12 @@ enum DemoData {
         return (try? Data(text.utf8).write(to: url, options: .atomic)).map { url }
     }
 
+    /// The bundled sample for "Open the receipt scan" (drawn in DEBUG, so Release carries no sample).
+    static var sampleReceipt: Data? {
+        receiptImage(lines: ["TAVERNA TO LIMANAKI", "Limenaria, Thassos", "", "Choriatiki          9,50", "Kalamarakia        14,00",
+                             "Souvlaki x2        12,00", "Mythos x3          13,50", "", "SYNOLO       49,00 EUR", "", "11/09/2026 21:47"])
+    }
+
     enum Split {
         case equal([Person]), exact([(Person, Int64)]), percent([(Person, Int64)]), shares([(Person, Int64)])
 

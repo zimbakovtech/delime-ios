@@ -18,6 +18,7 @@ struct RootView: View {
             case .tripEditor(let id): TripEditorSheet(tripID: id)
             case .purchase(let trip, let purchase): PurchaseEditorSheet(tripID: trip, purchaseID: purchase)
             case .importFile(let url): ImportSheet(url: url)
+            case .scan(let trip): ScanFlowSheet(tripID: trip)
             }
         }
         .fullScreenCover(item: $router.cover) { cover in

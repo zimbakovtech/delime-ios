@@ -4,10 +4,13 @@ import Foundation
 public struct ReceiptGuess: Equatable, Sendable {
     public var total: Money?
     public var date: Date?
+    /// The total came from a line with a total keyword, not just the largest amount.
+    public var totalFromKeyword: Bool
 
-    public init(total: Money?, date: Date?) {
+    public init(total: Money?, date: Date?, totalFromKeyword: Bool = false) {
         self.total = total
         self.date = date
+        self.totalFromKeyword = totalFromKeyword
     }
 }
 
@@ -28,9 +31,15 @@ public enum ReceiptTextParser {
                 keywordTotals.append(next) // "TOTAL" on one line, the amount on the next
             }
         }
-        let total = keywordTotals.max { $0.minorUnits < $1.minorUnits }
-            ?? amounts.joined().max { $0.minorUnits < $1.minorUnits }
-        return ReceiptGuess(total: total, date: date(in: text, timeZone: timeZone))
+        let keyword = keywordTotals.max { $0.minorUnits < $1.minorUnits }
+        let total = keyword ?? amounts.joined().max { $0.minorUnits < $1.minorUnits }
+        return ReceiptGuess(total: total, date: date(in: text, timeZone: timeZone), totalFromKeyword: keyword != nil)
+    }
+
+    /// Every money-looking amount printed on the receipt, in its currency (to check a total read elsewhere).
+    public static func printedAmounts(in text: String, defaultCurrency: String) -> Set<Money> {
+        let currency = self.currency(in: text) ?? defaultCurrency.uppercased()
+        return Set(text.components(separatedBy: .newlines).flatMap { amounts(in: $0, currency: currency) })
     }
 
     /// Words that mark the total (folded: uppercase, no accents), in Macedonian, English, German,

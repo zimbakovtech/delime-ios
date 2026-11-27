@@ -61,4 +61,9 @@ Calls made by Claude ("your call" or not covered by `KICKOFF.md`), with the reas
 | 55 | 2026-11-27 | Notification permission is asked when automatic backup is turned on; tests turn the request off | The backup warning is the only notification; a test run must not leave the system prompt pending on the simulator. |
 | 56 | 2026-11-27 | Backups carry the typed rates only (not the EUR 61.5 default) | A restored phone with MKD home gets the default again from Settings; a stored default would freeze it. |
 | 57 | 2026-11-27 | Pushed Settings pages use inline titles | "Backup and data" truncated as a large title at AX5. |
+| 58 | 2026-11-27 | A scanned total comes from a total-keyword line when there is one; otherwise the model's total is used only if that amount is printed on the receipt; otherwise the largest printed amount | In the simulator the on-device model read the merchant right but returned €76.50 for a receipt totalling €49.00. A wrong total prefilled with confidence is worse than none. |
+| 59 | 2026-11-27 | An all-caps merchant from a receipt becomes title case ("Taverna To Limanaki") | Receipts print in capitals; the purchase list uses normal case. Mixed-case names stay as read. |
+| 60 | 2026-11-27 | A scanned purchase shows its receipt right under the amount ("Check against the receipt") | The owner confirms the read total against the photo without scrolling. |
+| 61 | 2026-11-27 | The sample receipt for DEBUG is drawn in code rather than bundled | Release then carries no sample image; the result is the same for the scan flow. |
+| 62 | 2026-11-27 | "Scan receipt" is in the trip's add button long-press menu (and its VoiceOver actions) and in the add sheet; a tap on the add button still adds a purchase | Adding stays one tap (goal 2); scanning is one long-press away. |
 
